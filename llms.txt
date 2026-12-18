@@ -21,6 +21,7 @@
 - [Price Estimator](https://shebienterprises.com/products/tools/estimator/): Multi-line package estimate tool
 - [MS Fabrication Builder](https://shebienterprises.com/products/tools/ms-fabrication/): Custom bracket/plate costing
 - [Product Quote](https://shebienterprises.com/products/tools/quote/): Request formal supply/fabrication quote
+- [Export & Import Guide](https://shebienterprises.com/products/export-import/): International documents, clearance certificates and Incoterms
 - [Projects / Portfolio](https://shebienterprises.com/portfolio/): Completed facade work
 - [Contact](https://shebienterprises.com/contact/): Quotes and enquiries
 - [Blog](https://shebienterprises.com/blog/): Technical guides for Mumbai facades
@@ -39,6 +40,7 @@
 - [Price Estimator](https://shebienterprises.com/products/tools/estimator/)
 - [MS Fabrication Builder](https://shebienterprises.com/products/tools/ms-fabrication/)
 - [Custom Product Quote](https://shebienterprises.com/products/tools/quote/)
+- [Export & Import Guide](https://shebienterprises.com/products/export-import/)
 
 ### System libraries
 - [ACP Systems](https://shebienterprises.com/products/systems/acp/)

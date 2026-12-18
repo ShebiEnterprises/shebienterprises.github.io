@@ -96,6 +96,12 @@ export function SiteFooter() {
                     <a href="/products/">Products Catalog</a>
                   </li>
                   <li>
+                    <a href="/products/export-import/">Export &amp; Import</a>
+                  </li>
+                  <li>
+                    <a href="/products/tools/estimator/">Price Estimator</a>
+                  </li>
+                  <li>
                     <a href="/portfolio/">Our Projects</a>
                   </li>
                   <li>
