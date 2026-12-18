@@ -278,9 +278,20 @@ p {
   font-family: var(--font-accent);
   font-weight: 500;
   font-size: 0.9rem;
+  line-height: 1;
   text-decoration: none;
   color: var(--white);
   transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+}
+
+.navbar-links .nav-dropdown > a i {
+  font-size: 0.65em;
+  line-height: 1;
+  margin-left: 0.35em;
+  position: relative;
+  top: 0;
 }
 
 .navbar.scrolled .navbar-links > a,
@@ -299,6 +310,8 @@ p {
 
 .nav-dropdown {
   position: relative;
+  display: flex;
+  align-items: center;
 }
 
 .dropdown-menu {
