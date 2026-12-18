@@ -5,7 +5,7 @@ import { getItems } from "@/lib/data";
 export const metadata = {
   title: "Package price estimator",
   description:
-    "Build an indicative façade/cladding material estimate using Shebi pricing (market high + 30%) with wastage, freight and GST.",
+    "Build an indicative façade and cladding material estimate with wastage, freight and GST, then request a formal quote.",
 };
 
 export default function EstimatorPage() {
@@ -17,12 +17,12 @@ export default function EstimatorPage() {
         <span>/</span>
         <span>Estimator</span>
       </nav>
-      <section className="hero">
+      <section className="catalog-hero">
         <p className="eyebrow">Interactive tool</p>
         <h1>Price estimator</h1>
         <p>
-          Add item guides, set quantities, then layer wastage, freight and GST.
-          Totals use Shebi indicative sell rates.
+          Add products, set quantities, then layer wastage, freight and GST for an
+          indicative package total.
         </p>
       </section>
       <EstimatorTool items={items} />

@@ -30,7 +30,7 @@ export async function generateMetadata({
   if (!item) return {};
   return {
     title: `${item.item} supplier pricing Mumbai`,
-    description: `${item.item} for ${item.trade.toLowerCase()} — market ${inr(item.pricing.marketMin)}–${inr(item.pricing.marketMax)}, Shebi indicative ${inr(item.pricing.shebiPrice)} per ${item.unit}.`,
+    description: `${item.item} for ${item.trade.toLowerCase()} — indicative price ${inr(item.pricing.shebiPrice)} per ${item.unit}. Request a formal quote for project rates.`,
   };
 }
 
@@ -115,16 +115,15 @@ export default async function ItemPage({
         <span>{item.item}</span>
       </nav>
 
-      <section className="hero">
+      <section className="catalog-hero">
         <p className="eyebrow">Shebi Enterprises · {item.category}</p>
         <h1>{item.item}</h1>
         <p>
-          Indicative supply guide with {item.skuCount} commercial variants. Filter
-          specs below, review market bands, and use Shebi price (market high + 30%)
-          for budget planning.
+          Supply guide with {item.skuCount} commercial variants. Filter specs below
+          and use indicative prices for budget planning — confirm on formal quote.
         </p>
         <PriceBand pricing={item.pricing} />
-        <div className="hero__actions">
+        <div className="catalog-hero__actions">
           <Link href="/tools/quote/" className="btn btn-primary">
             Request exact quote
           </Link>

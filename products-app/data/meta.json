@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T16:55:38.219220+00:00",
+  "generatedAt": "2026-12-18T17:07:00.983555+00:00",
   "source": "Shebi_Enterprises_Procurement_BOQ_Tender_Library_v11.xlsx",
   "currency": "INR",
   "marginRule": "shebiPrice = marketMax * 1.30",
@@ -7,6 +7,6 @@
   "skuCount": 7662,
   "itemCount": 169,
   "tradeCount": 10,
-  "disclaimer": "All rates are indicative budget proxies for planning. Shebi Enterprises sell price is market high + 30%. Confirm pack, GST, freight, brand and lead time on formal quotation.",
+  "disclaimer": "All catalog rates are indicative for planning. Confirm pack, GST, freight, brand and lead time on formal quotation.",
   "siteBase": "https://shebienterprises.com/products"
 }

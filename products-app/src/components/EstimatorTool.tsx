@@ -10,7 +10,7 @@ type Line = {
   itemPath: string;
   label: string;
   unit: string;
-  shebi: number;
+  price: number;
   qty: number;
 };
 
@@ -44,13 +44,13 @@ export function EstimatorTool({ items }: Props) {
         itemPath: item.path,
         label: `${item.item} (${item.trade})`,
         unit: item.unit,
-        shebi: item.pricing.shebiPrice!,
+        price: item.pricing.shebiPrice!,
         qty: 10,
       },
     ]);
   }
 
-  const material = lines.reduce((s, l) => s + l.shebi * l.qty, 0);
+  const material = lines.reduce((s, l) => s + l.price * l.qty, 0);
   const wastageAmt = material * (wastage / 100);
   const sub = material + wastageAmt;
   const freightAmt = sub * (freight / 100);
@@ -81,7 +81,7 @@ export function EstimatorTool({ items }: Props) {
           >
             <h3>{item.item}</h3>
             <p>
-              {item.trade} · Shebi {inr(item.pricing.shebiPrice)}
+              {item.trade} · {inr(item.pricing.shebiPrice)}
             </p>
           </button>
         ))}
@@ -120,7 +120,7 @@ export function EstimatorTool({ items }: Props) {
             <tr>
               <th>Line</th>
               <th>Qty</th>
-              <th>Shebi / unit</th>
+              <th>Price / unit</th>
               <th>Line total</th>
               <th />
             </tr>
@@ -152,8 +152,8 @@ export function EstimatorTool({ items }: Props) {
                   />{" "}
                   {l.unit}
                 </td>
-                <td>{inr(l.shebi)}</td>
-                <td>{inr(l.shebi * l.qty)}</td>
+                <td>{inr(l.price)}</td>
+                <td>{inr(l.price * l.qty)}</td>
                 <td>
                   <button
                     type="button"
@@ -172,7 +172,7 @@ export function EstimatorTool({ items }: Props) {
       <div className="sku-explorer__summary" style={{ marginTop: "1rem" }}>
         <div>
           <p className="eyebrow">Breakdown</p>
-          <p>Material (Shebi): {inr(material)}</p>
+          <p>Material: {inr(material)}</p>
           <p>Wastage: {inr(wastageAmt)}</p>
           <p>Freight: {inr(freightAmt)}</p>
           <p>GST: {inr(gstAmt)}</p>

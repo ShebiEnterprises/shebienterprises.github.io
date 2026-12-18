@@ -15,7 +15,8 @@ export default function HomePage() {
           "@context": "https://schema.org",
           "@type": "CollectionPage",
           name: "Shebi Enterprises Products Catalog",
-          description: meta.disclaimer,
+          description:
+            "Supply catalog for façade, cladding and fabrication materials with indicative pricing.",
           url: absoluteUrl("/"),
           isPartOf: {
             "@type": "WebSite",
@@ -25,16 +26,17 @@ export default function HomePage() {
         }}
       />
 
-      <section className="hero">
+      <section className="catalog-hero">
         <p className="eyebrow">Shebi Enterprises · Mumbai</p>
         <h1>Products for façades, cladding &amp; custom fabrication</h1>
         <p>
-          Search {meta.skuCount.toLocaleString("en-IN")} SKUs across {meta.tradeCount} trades.
-          Every line shows market min, avg and max — Shebi sell price is market high + 30%.
+          Browse {meta.skuCount.toLocaleString("en-IN")} SKUs across {meta.tradeCount}{" "}
+          trades. Indicative prices are shown for planning — request a formal quote for
+          your project.
         </p>
-        <div className="hero__actions">
+        <div className="catalog-hero__actions">
           <Link href="/tools/estimator/" className="btn btn-primary">
-            Open estimator
+            Get pricing &amp; estimate
           </Link>
           <Link href="/tools/ms-fabrication/" className="btn btn-ghost">
             MS fabrication builder
@@ -67,7 +69,7 @@ export default function HomePage() {
         <div className="tool-grid">
           <Link href="/systems/acp/" className="tool-card">
             <h3>ACP systems</h3>
-            <p>Panels, subframe and accessories with indicative bands.</p>
+            <p>Panels, subframe and accessories with indicative pricing.</p>
           </Link>
           <Link href="/systems/glazing/" className="tool-card">
             <h3>Glazing systems</h3>
@@ -79,14 +81,14 @@ export default function HomePage() {
           </Link>
           <Link href="/tools/ms-fabrication/" className="tool-card">
             <h3>Custom MS fab</h3>
-            <p>Build L/Z brackets and plates with live Shebi sell pricing.</p>
+            <p>Build L/Z brackets and plates with live pricing.</p>
           </Link>
         </div>
       </section>
 
       <section className="section">
         <h2>Find a product</h2>
-        <p>Filter the SEO item library, then open a guide with SKU matrix and Shebi totals.</p>
+        <p>Filter the product library, then open a guide with SKU options and pricing.</p>
         <CatalogSearch items={items} trades={trades} />
       </section>
     </>

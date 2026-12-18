@@ -50,11 +50,11 @@ export default async function SystemPage({
         <span>/</span>
         <span>{pack.name}</span>
       </nav>
-      <section className="hero">
+      <section className="catalog-hero">
         <p className="eyebrow">System library</p>
         <h1>{pack.name}</h1>
         <p>{pack.description}</p>
-        <div className="hero__actions">
+        <div className="catalog-hero__actions">
           <Link href="/systems/acp/" className="btn btn-ghost">
             ACP
           </Link>
@@ -74,10 +74,7 @@ export default async function SystemPage({
               <tr>
                 <th>Component</th>
                 <th>Unit</th>
-                <th>Min</th>
-                <th>Avg</th>
-                <th>Max</th>
-                <th>Shebi</th>
+                <th>Price</th>
               </tr>
             </thead>
             <tbody>
@@ -88,9 +85,6 @@ export default async function SystemPage({
                     <div className="muted">{c.requiredSpec}</div>
                   </td>
                   <td>{c.unit}</td>
-                  <td>{inr(c.pricing.marketMin)}</td>
-                  <td>{inr(c.pricing.marketAvg)}</td>
-                  <td>{inr(c.pricing.marketMax)}</td>
                   <td>
                     <strong>{inr(c.pricing.shebiPrice)}</strong>
                   </td>
@@ -101,7 +95,7 @@ export default async function SystemPage({
         </div>
       </section>
       <section className="section">
-        <h2>Price posture</h2>
+        <h2>Component pricing</h2>
         <div className="item-grid">
           {pack.components.slice(0, 6).map((c) => (
             <div key={c.component} className="item-card">

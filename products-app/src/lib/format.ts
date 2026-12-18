@@ -15,6 +15,6 @@ export function shebiFromMax(max: number | null | undefined, factor = 1.3): numb
 }
 
 export function priceLabel(p: Pricing | null | undefined): string {
-  if (!p) return "Quote required";
-  return `Min ${inr(p.marketMin)} · Avg ${inr(p.marketAvg)} · Max ${inr(p.marketMax)}`;
+  if (!p || p.shebiPrice == null) return "Quote required";
+  return inr(p.shebiPrice);
 }

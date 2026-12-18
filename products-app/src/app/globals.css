@@ -31,14 +31,14 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
+.products-body {
   margin: 0;
   color: var(--ink);
   font-family: var(--font-body);
   background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(201, 168, 76, 0.18), transparent 55%),
-    radial-gradient(900px 500px at 100% 0%, rgba(27, 43, 75, 0.16), transparent 50%),
-    linear-gradient(180deg, #efebe3 0%, var(--paper) 40%, #e7e2d8 100%);
+    radial-gradient(1200px 600px at 10% -10%, rgba(201, 168, 76, 0.12), transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, rgba(27, 43, 75, 0.1), transparent 50%),
+    linear-gradient(180deg, #f7f5f1 0%, var(--paper) 45%, #efebe3 100%);
   min-height: 100vh;
 }
 
@@ -60,93 +60,18 @@ a {
   padding: 1.5rem 0 4rem;
 }
 
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  backdrop-filter: blur(14px);
-  background: rgba(243, 241, 236, 0.86);
-  border-bottom: 1px solid var(--line);
+.catalog-main {
+  padding-top: 1rem;
 }
 
-.site-header__inner {
-  width: min(1120px, calc(100% - 2rem));
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.85rem 0;
-}
-
-.site-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.site-brand__mark {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  background: var(--navy);
-  color: var(--gold);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.site-brand__text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
-}
-
-.site-brand__text strong {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  color: var(--navy);
-}
-
-.site-brand__text small {
-  color: var(--muted);
-  font-size: 0.75rem;
-}
-
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1rem;
-  align-items: center;
-  font-size: 0.92rem;
-}
-
-.site-nav a {
-  color: var(--navy);
-  opacity: 0.85;
-}
-
-.site-nav a:hover {
-  opacity: 1;
-  color: var(--gold);
-}
-
-.site-nav__home {
-  padding: 0.35rem 0.7rem;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--white);
-}
-
-.hero {
+.catalog-hero {
   display: grid;
   gap: 1.25rem;
   padding: 2.2rem 0 1.5rem;
   animation: rise 0.7s ease both;
 }
 
-.hero h1 {
+.catalog-hero h1 {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 5vw, 3.6rem);
@@ -155,48 +80,30 @@ a {
   max-width: 14ch;
 }
 
-.hero p {
+.catalog-hero p {
   margin: 0;
   max-width: 52ch;
   color: var(--muted);
   font-size: 1.05rem;
 }
 
-.hero__actions {
+.catalog-hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
 }
 
-.btn {
+.catalog-main .btn-ghost {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
   padding: 0.75rem 1.15rem;
   border-radius: 999px;
-  border: 1px solid transparent;
-  font-weight: 600;
-  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
-}
-
-.btn:hover {
-  transform: translateY(-1px);
-}
-
-.btn-primary {
-  background: var(--navy);
-  color: var(--white);
-}
-
-.btn-primary:hover {
-  background: var(--navy-deep);
-}
-
-.btn-ghost {
+  border: 1px solid var(--line);
   background: transparent;
-  border-color: var(--line);
   color: var(--navy);
+  font-weight: 600;
 }
 
 .eyebrow {
@@ -285,33 +192,8 @@ a {
   letter-spacing: 0.06em;
 }
 
-.price-band {
+.price-display {
   margin-top: 0.85rem;
-  display: grid;
-  gap: 0.55rem;
-}
-
-.price-band__market {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  font-size: 0.78rem;
-  color: var(--muted);
-}
-
-.price-band__market span {
-  background: var(--paper-2);
-  padding: 0.2rem 0.45rem;
-  border-radius: 999px;
-}
-
-.price-band__market em {
-  font-style: normal;
-  opacity: 0.7;
-  margin-right: 0.2rem;
-}
-
-.price-band__shebi {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -321,21 +203,22 @@ a {
   background: linear-gradient(135deg, var(--navy), #243964);
   color: var(--white);
   animation: shebiPulse 1.2s ease both;
+  max-width: 280px;
 }
 
-.price-band__shebi-label {
+.price-display__label {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--gold-soft);
 }
 
-.price-band__shebi strong {
+.price-display strong {
   font-size: 1.05rem;
 }
 
-.price-band--compact .price-band__market {
-  display: none;
+.price-display--compact {
+  max-width: none;
 }
 
 .catalog-search__controls,
@@ -484,39 +367,6 @@ a {
   color: var(--navy);
 }
 
-.site-footer {
-  margin-top: auto;
-  border-top: 1px solid var(--line);
-  background: var(--navy-deep);
-  color: rgba(255, 252, 247, 0.86);
-  padding: 2rem 0 1.5rem;
-}
-
-.site-footer__inner {
-  width: min(1120px, calc(100% - 2rem));
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.site-footer__links {
-  display: flex;
-  gap: 1rem;
-}
-
-.site-footer__links a {
-  color: var(--gold-soft);
-}
-
-.site-footer__disclaimer {
-  width: min(1120px, calc(100% - 2rem));
-  margin: 1.25rem auto 0;
-  font-size: 0.78rem;
-  opacity: 0.7;
-}
-
 .reveal {
   animation: rise 0.55s ease both;
 }
@@ -544,16 +394,11 @@ a {
 }
 
 @media (max-width: 720px) {
-  .site-header__inner {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
   .sku-explorer__summary {
     grid-template-columns: 1fr;
   }
 
-  .hero h1 {
+  .catalog-hero h1 {
     max-width: none;
   }
 }

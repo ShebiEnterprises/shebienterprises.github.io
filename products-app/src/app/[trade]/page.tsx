@@ -52,12 +52,12 @@ export default async function TradePage({
         <span>/</span>
         <span>{trade.name}</span>
       </nav>
-      <section className="hero">
+      <section className="catalog-hero">
         <p className="eyebrow">Trade hub</p>
         <h1>{trade.name}</h1>
         <p>
-          {trade.description} {trade.count.toLocaleString("en-IN")} SKUs with market
-          bands and Shebi pricing (max + 30%).
+          {trade.description} {trade.count.toLocaleString("en-IN")} SKUs with
+          indicative pricing for planning.
         </p>
       </section>
 

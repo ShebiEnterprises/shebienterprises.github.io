@@ -5,7 +5,7 @@ import { getCustomFabTemplates } from "@/lib/data";
 export const metadata = {
   title: "Custom MS fabrication builder",
   description:
-    "Interactive MS/SS bracket and plate costing with market band and Shebi sell price at max + 30%.",
+    "Interactive MS and SS bracket and plate costing with indicative pricing for custom fabrication.",
 };
 
 export default function MsFabPage() {
@@ -17,12 +17,12 @@ export default function MsFabPage() {
         <span>/</span>
         <span>MS fabrication</span>
       </nav>
-      <section className="hero">
+      <section className="catalog-hero">
         <p className="eyebrow">Custom fabrication</p>
         <h1>MS fabrication builder</h1>
         <p>
-          Size blanks, holes, bends and weld length. Review min / avg / max sell
-          band, then Shebi price at market-max path + 30%.
+          Size blanks, holes, bends and weld length to calculate an indicative piece
+          and order price.
         </p>
       </section>
       <MsFabBuilder templates={templates} />
