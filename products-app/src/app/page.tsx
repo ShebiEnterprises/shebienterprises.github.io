@@ -46,7 +46,7 @@ export default function HomePage() {
         <h1>Products for façades, cladding &amp; custom fabrication</h1>
         <p>
           Browse {meta.skuCount.toLocaleString("en-IN")} SKUs across {meta.tradeCount}{" "}
-          trades. Indicative prices are shown for planning — request a formal quote for
+          trades. Indicative prices are shown for planning - request a formal quote for
           your project.
         </p>
         <div className="catalog-hero__actions">

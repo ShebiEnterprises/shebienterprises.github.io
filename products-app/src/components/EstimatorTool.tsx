@@ -384,7 +384,7 @@ export function EstimatorTool({ items, fabTemplates }: Props) {
               {filtered.length > 1 && (
                 <label className="field" style={{ marginBottom: "1rem" }}>
                   <span>
-                    Matching SKUs ({filtered.length}) — pick exact option
+                    Matching SKUs ({filtered.length}) - pick exact option
                   </span>
                   <select
                     value={activeSku?.skuId || ""}
