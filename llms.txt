@@ -30,6 +30,8 @@
 - Sitemap index: https://shebienterprises.com/sitemap.xml
 - Site pages sitemap: https://shebienterprises.com/sitemap-pages.xml
 - Full product sitemap (trades, categories, item guides, tools, systems): https://shebienterprises.com/products/sitemap.xml
+- Products Open Graph image: https://shebienterprises.com/img/social/og-products.jpg
+- Products web manifest: https://shebienterprises.com/products/manifest.webmanifest
 - Catalog prices are indicative for planning; request a formal quote for project rates
 
 ### Product tools

@@ -7,6 +7,7 @@ import {
   getItemsForCategory,
   getTrade,
 } from "@/lib/data";
+import { productOg } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getCategories().map((c) => ({
@@ -25,10 +26,11 @@ export async function generateMetadata({
     (c) => c.tradeSlug === trade && c.slug === category,
   );
   if (!cat) return {};
-  return {
-    title: `${cat.name} | ${cat.trade}`,
-    description: `Indicative Shebi supply pricing for ${cat.name} under ${cat.trade}.`,
-  };
+  return productOg({
+    title: `${cat.name} | ${cat.trade} products`,
+    description: `Indicative supply pricing for ${cat.name} under ${cat.trade} from Shebi Enterprises, Mumbai.`,
+    path: `/${cat.tradeSlug}/${cat.slug}/`,
+  });
 }
 
 export default async function CategoryPage({

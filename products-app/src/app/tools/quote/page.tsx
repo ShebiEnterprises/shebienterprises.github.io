@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { QuoteForm } from "@/components/QuoteForm";
+import { productOg } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = productOg({
   title: "Request a custom product quote",
   description:
     "Request project-specific supply or fabrication pricing from Shebi Enterprises, Mumbai.",
-};
+  path: "/tools/quote/",
+});
 
 export default function QuotePage() {
   return (

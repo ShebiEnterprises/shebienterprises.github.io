@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { CatalogSearch } from "@/components/CatalogSearch";
 import { JsonLd } from "@/components/JsonLd";
 import { getItems, getMeta, getTrades, absoluteUrl } from "@/lib/data";
+import { productOg } from "@/lib/seo";
+
+export const metadata: Metadata = productOg({
+  title: "Shebi Products | Façade Supply Catalog & Estimator Mumbai",
+  description:
+    "Browse fasteners, brackets, ACP, glazing and stone products, build package estimates, or open the MS fabrication builder from Shebi Enterprises.",
+  path: "/",
+});
 
 export default function HomePage() {
   const trades = getTrades();
@@ -22,6 +31,10 @@ export default function HomePage() {
             "@type": "WebSite",
             name: "Shebi Enterprises",
             url: "https://shebienterprises.com/",
+          },
+          primaryImageOfPage: {
+            "@type": "ImageObject",
+            url: "https://shebienterprises.com/img/social/og-products.jpg",
           },
         }}
       />

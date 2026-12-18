@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { MsFabBuilder } from "@/components/MsFabBuilder";
 import { getCustomFabTemplates } from "@/lib/data";
+import { productOg } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = productOg({
   title: "Custom MS fabrication builder",
   description:
     "Interactive MS and SS bracket and plate costing with indicative pricing for custom fabrication.",
-};
+  path: "/tools/ms-fabrication/",
+});
 
 export default function MsFabPage() {
   const templates = getCustomFabTemplates();
