@@ -1,0 +1,212 @@
+[
+  {
+    "operation": "MS laser cutting",
+    "scope": "IS2062/MS plate 1-10mm",
+    "uom": "kg",
+    "pricing": {
+      "marketMin": 7.0,
+      "marketAvg": 25.0,
+      "marketMax": 90.0,
+      "shebiPrice": 117.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "rateBasis": "Published listings span ₹7/kg and ₹25/kg; current Mumbai service rate may be higher; use drawing/quantity quote",
+    "conditions": "Published range/benchmark; confirm minimum job charge"
+  },
+  {
+    "operation": "MS profile/plasma cutting",
+    "scope": "MS plate/profile",
+    "uom": "kg",
+    "pricing": {
+      "marketMin": 20.0,
+      "marketAvg": 25.0,
+      "marketMax": 63.0,
+      "shebiPrice": 81.9,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "rateBasis": "IndiaMART listings ₹20/kg plasma and ₹63/kg profile plate cutting",
+    "conditions": "Published listing; technique varies"
+  },
+  {
+    "operation": "SS laser cutting",
+    "scope": "SS sheet/plate",
+    "uom": "kg",
+    "pricing": {
+      "marketMin": 10.0,
+      "marketAvg": 15.0,
+      "marketMax": 30.0,
+      "shebiPrice": 39.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "rateBasis": "IndiaMART Mumbai listing ₹10-15/kg; thickness and pierces matter",
+    "conditions": "Published listing; confirm minimum"
+  },
+  {
+    "operation": "Aluminium laser cutting",
+    "scope": "Aluminium sheet",
+    "uom": "sqft",
+    "pricing": {
+      "marketMin": 100.0,
+      "marketAvg": 150.0,
+      "marketMax": 200.0,
+      "shebiPrice": 260.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "rateBasis": "IndiaMART Mumbai listing ₹200/sqft; low/high are planning band",
+    "conditions": "Published high observation plus budget band"
+  },
+  {
+    "operation": "CNC sheet bending",
+    "scope": "MS/SS/Aluminium",
+    "uom": "kg",
+    "pricing": {
+      "marketMin": 80.0,
+      "marketAvg": 150.0,
+      "marketMax": 250.0,
+      "shebiPrice": 325.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "rateBasis": "Budget proxy; IndiaMART service often quote-based",
+    "conditions": "Budget proxy; count bends and setup"
+  },
+  {
+    "operation": "MS fabrication",
+    "scope": "Welded structural fabrication",
+    "uom": "kg",
+    "pricing": {
+      "marketMin": 70.0,
+      "marketAvg": 95.0,
+      "marketMax": 140.0,
+      "shebiPrice": 182.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "rateBasis": "Mumbai listing ₹95/kg; range around complexity",
+    "conditions": "Published benchmark; not all façade brackets equivalent"
+  },
+  {
+    "operation": "SS fabrication",
+    "scope": "SS304 welded fabrication",
+    "uom": "kg",
+    "pricing": {
+      "marketMin": 350.0,
+      "marketAvg": 465.0,
+      "marketMax": 650.0,
+      "shebiPrice": 845.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "rateBasis": "Mumbai IndiaMART listing ₹465/kg for SS304 fabrication",
+    "conditions": "Published listing; high MOQ 2000kg"
+  },
+  {
+    "operation": "Hot dip galvanizing",
+    "scope": "MS fabrication",
+    "uom": "kg",
+    "pricing": {
+      "marketMin": 15.0,
+      "marketAvg": 20.0,
+      "marketMax": 25.0,
+      "shebiPrice": 32.5,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "rateBasis": "Mumbai listing ₹15/kg; budget upper band",
+    "conditions": "Published listing at ₹15/kg"
+  },
+  {
+    "operation": "Powder coating",
+    "scope": "MS/Aluminium exterior",
+    "uom": "sqm",
+    "pricing": {
+      "marketMin": 120.0,
+      "marketAvg": 220.0,
+      "marketMax": 400.0,
+      "shebiPrice": 520.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "rateBasis": "Budget proxy; pretreatment and DFT affect cost",
+    "conditions": "Budget proxy; get batch quotation"
+  },
+  {
+    "operation": "Design/CAD drawing",
+    "scope": "2D fabrication drawing",
+    "uom": "hour",
+    "pricing": {
+      "marketMin": 500.0,
+      "marketAvg": 900.0,
+      "marketMax": 1800.0,
+      "shebiPrice": 2340.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "rateBasis": "Budget proxy; drawing complexity and revision count",
+    "conditions": "Modelled professional service estimate"
+  },
+  {
+    "operation": "3D CAD / fabrication detailing",
+    "scope": "Assembly model + BOM",
+    "uom": "hour",
+    "pricing": {
+      "marketMin": 900.0,
+      "marketAvg": 1600.0,
+      "marketMax": 3000.0,
+      "shebiPrice": 3900.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "rateBasis": "Budget proxy; model complexity and deliverables",
+    "conditions": "Modelled professional service estimate"
+  },
+  {
+    "operation": "Welding job work",
+    "scope": "MS/SS joint welding",
+    "uom": "metre",
+    "pricing": {
+      "marketMin": 80.0,
+      "marketAvg": 180.0,
+      "marketMax": 400.0,
+      "shebiPrice": 520.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "rateBasis": "Budget proxy; process, position, weld size and access",
+    "conditions": "Budget proxy; separate weld prep and NDT"
+  },
+  {
+    "operation": "Drilling / tapping",
+    "scope": "Per hole",
+    "uom": "hole",
+    "pricing": {
+      "marketMin": 8.0,
+      "marketAvg": 20.0,
+      "marketMax": 60.0,
+      "shebiPrice": 78.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "rateBasis": "Budget proxy; diameter, material and thickness",
+    "conditions": "Budget proxy; setup minimum may apply"
+  },
+  {
+    "operation": "Grinding / deburring",
+    "scope": "Per cut edge / component",
+    "uom": "piece",
+    "pricing": {
+      "marketMin": 5.0,
+      "marketAvg": 20.0,
+      "marketMax": 80.0,
+      "shebiPrice": 104.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "rateBasis": "Budget proxy; edge length and finish",
+    "conditions": "Budget proxy"
+  }
+]

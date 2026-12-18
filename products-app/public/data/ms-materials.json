@@ -1,0 +1,686 @@
+[
+  {
+    "tradeApplication": "Stone/ACP framing",
+    "family": "HR sheet/plate",
+    "description": "MS HR plate 3mm",
+    "grade": "IS 2062 E250",
+    "sectionSizeMm": "1220x2440",
+    "thicknessMm": 3.0,
+    "weightKgM": null,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 47.0,
+      "marketAvg": 53.5,
+      "marketMax": 60.0,
+      "shebiPrice": 78.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Base plates, cleats, gussets and bracket blanks; confirm thickness and grade."
+  },
+  {
+    "tradeApplication": "Stone/ACP framing",
+    "family": "HR plate",
+    "description": "MS plate 6mm",
+    "grade": "IS 2062 E250/E350",
+    "sectionSizeMm": "1220x2440",
+    "thicknessMm": 6.0,
+    "weightKgM": null,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 47.0,
+      "marketAvg": 53.5,
+      "marketMax": 60.0,
+      "shebiPrice": 78.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Base plates, stiffeners and fabricated brackets."
+  },
+  {
+    "tradeApplication": "Stone/ACP framing",
+    "family": "HR plate",
+    "description": "MS plate 8mm",
+    "grade": "IS 2062 E250/E350",
+    "sectionSizeMm": "1220x2440",
+    "thicknessMm": 8.0,
+    "weightKgM": null,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 47.0,
+      "marketAvg": 53.5,
+      "marketMax": 60.0,
+      "shebiPrice": 78.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Bracket plates; price is per kg, not per cut piece."
+  },
+  {
+    "tradeApplication": "Stone/ACP framing",
+    "family": "HR plate",
+    "description": "MS plate 10mm",
+    "grade": "IS 2062 E250/E350",
+    "sectionSizeMm": "1220x2440",
+    "thicknessMm": 10.0,
+    "weightKgM": null,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 47.0,
+      "marketAvg": 53.5,
+      "marketMax": 60.0,
+      "shebiPrice": 78.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Heavy cleats, base plates, stiffeners."
+  },
+  {
+    "tradeApplication": "Stone/ACP framing",
+    "family": "HR plate",
+    "description": "MS plate 12mm",
+    "grade": "IS 2062 E250/E350",
+    "sectionSizeMm": "1220x2440",
+    "thicknessMm": 12.0,
+    "weightKgM": null,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 47.0,
+      "marketAvg": 53.5,
+      "marketMax": 60.0,
+      "shebiPrice": 78.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Heavy brackets and connection plates."
+  },
+  {
+    "tradeApplication": "ACP/curtain wall subframe",
+    "family": "CR/HR sheet",
+    "description": "MS sheet 1.2mm",
+    "grade": "CRCA / IS 513 or HR E250",
+    "sectionSizeMm": "1220x2440",
+    "thicknessMm": 1.2,
+    "weightKgM": null,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 55.0,
+      "marketAvg": 60.0,
+      "marketMax": 68.0,
+      "shebiPrice": 88.4,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Only where engineered system permits; corrosion protection mandatory."
+  },
+  {
+    "tradeApplication": "ACP/curtain wall subframe",
+    "family": "CR/HR sheet",
+    "description": "MS sheet 2mm",
+    "grade": "IS 2062 E250 / HR",
+    "sectionSizeMm": "1220x2440",
+    "thicknessMm": 2.0,
+    "weightKgM": null,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 52.0,
+      "marketAvg": 60.0,
+      "marketMax": 68.0,
+      "shebiPrice": 88.4,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Light cleats, folded brackets, secondary supports."
+  },
+  {
+    "tradeApplication": "ACP/curtain wall subframe",
+    "family": "HR sheet",
+    "description": "MS sheet 3mm",
+    "grade": "IS 2062 E250",
+    "sectionSizeMm": "1220x2440",
+    "thicknessMm": 3.0,
+    "weightKgM": null,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 52.0,
+      "marketAvg": 56.0,
+      "marketMax": 63.0,
+      "shebiPrice": 81.9,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Sheet price per kg; confirm mill certificate."
+  },
+  {
+    "tradeApplication": "ACP/curtain wall subframe",
+    "family": "HR sheet",
+    "description": "MS sheet 4mm",
+    "grade": "IS 2062 E250",
+    "sectionSizeMm": "1220x2440",
+    "thicknessMm": 4.0,
+    "weightKgM": null,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 52.0,
+      "marketAvg": 56.0,
+      "marketMax": 63.0,
+      "shebiPrice": 81.9,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Fabricated cleats and plates."
+  },
+  {
+    "tradeApplication": "ACP/curtain wall subframe",
+    "family": "HR sheet",
+    "description": "MS sheet 5mm",
+    "grade": "IS 2062 E250",
+    "sectionSizeMm": "1220x2440",
+    "thicknessMm": 5.0,
+    "weightKgM": null,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 52.0,
+      "marketAvg": 56.0,
+      "marketMax": 63.0,
+      "shebiPrice": 81.9,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Sheet/plate transition varies by mill."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS angle",
+    "description": "Equal angle 40x40x5",
+    "grade": "IS 2062 E250",
+    "sectionSizeMm": "40x40",
+    "thicknessMm": 5.0,
+    "weightKgM": 2.94,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 45.0,
+      "marketAvg": 52.0,
+      "marketMax": 68.0,
+      "shebiPrice": 88.4,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Secondary framing, cleats and support frames."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS angle",
+    "description": "Equal angle 50x50x6",
+    "grade": "IS 2062 E250",
+    "sectionSizeMm": "50x50",
+    "thicknessMm": 6.0,
+    "weightKgM": 4.47,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 45.0,
+      "marketAvg": 52.0,
+      "marketMax": 68.0,
+      "shebiPrice": 88.4,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Common support angle; theoretical kg/m should be checked against mill table."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS angle",
+    "description": "Equal angle 65x65x6",
+    "grade": "IS 2062 E250",
+    "sectionSizeMm": "65x65",
+    "thicknessMm": 6.0,
+    "weightKgM": 5.91,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 45.0,
+      "marketAvg": 52.0,
+      "marketMax": 68.0,
+      "shebiPrice": 88.4,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Primary/secondary framing."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS angle",
+    "description": "Equal angle 75x75x6",
+    "grade": "IS 2062 E250",
+    "sectionSizeMm": "75x75",
+    "thicknessMm": 6.0,
+    "weightKgM": 6.85,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 45.0,
+      "marketAvg": 52.0,
+      "marketMax": 68.0,
+      "shebiPrice": 88.4,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Primary/secondary framing."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS angle",
+    "description": "Equal angle 50x50x5",
+    "grade": "IS 2062 E250",
+    "sectionSizeMm": "50x50",
+    "thicknessMm": 5.0,
+    "weightKgM": 3.77,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 45.0,
+      "marketAvg": 52.0,
+      "marketMax": 68.0,
+      "shebiPrice": 88.4,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Light support framing; verify exact section mass."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS channel",
+    "description": "ISMC 75x40",
+    "grade": "IS 2062 E250/B",
+    "sectionSizeMm": "75x40",
+    "thicknessMm": 4.8,
+    "weightKgM": 7.14,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 49.0,
+      "marketAvg": 54.0,
+      "marketMax": 59.0,
+      "shebiPrice": 76.7,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Secondary/primary façade framing; listing provides 7.14 kg/m."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS channel",
+    "description": "ISMC 100x50",
+    "grade": "IS 2062 E250/B",
+    "sectionSizeMm": "100x50",
+    "thicknessMm": 5.0,
+    "weightKgM": 9.56,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 49.0,
+      "marketAvg": 55.0,
+      "marketMax": 59.0,
+      "shebiPrice": 76.7,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Common support channel; listing provides 9.56 kg/m."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS channel",
+    "description": "ISMC 125x65",
+    "grade": "IS 2062 E250",
+    "sectionSizeMm": "125x65",
+    "thicknessMm": 5.3,
+    "weightKgM": 13.1,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 49.0,
+      "marketAvg": 55.0,
+      "marketMax": 59.0,
+      "shebiPrice": 76.7,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Heavier façade support; listing provides 13.1 kg/m."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS channel",
+    "description": "ISMC 150x75",
+    "grade": "IS 2062 E250",
+    "sectionSizeMm": "150x75",
+    "thicknessMm": 5.7,
+    "weightKgM": 16.8,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 49.0,
+      "marketAvg": 55.0,
+      "marketMax": 59.0,
+      "shebiPrice": 76.7,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Heavier support frame; listing provides 16.8 kg/m."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS channel",
+    "description": "ISMC 200x75",
+    "grade": "IS 2062 E250",
+    "sectionSizeMm": "200x75",
+    "thicknessMm": 6.2,
+    "weightKgM": 22.3,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 49.0,
+      "marketAvg": 55.0,
+      "marketMax": 59.0,
+      "shebiPrice": 76.7,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Primary support frame."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS hollow section",
+    "description": "SHS 25x25x2",
+    "grade": "IS 4923 YST 210/240",
+    "sectionSizeMm": "25x25",
+    "thicknessMm": 2.0,
+    "weightKgM": 1.39,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 55.0,
+      "marketAvg": 62.0,
+      "marketMax": 80.0,
+      "shebiPrice": 104.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Light subframe; confirm actual wall thickness and kg/m."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS hollow section",
+    "description": "SHS 40x40x2",
+    "grade": "IS 4923 YST 210/240",
+    "sectionSizeMm": "40x40",
+    "thicknessMm": 2.0,
+    "weightKgM": 2.39,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 55.0,
+      "marketAvg": 62.0,
+      "marketMax": 80.0,
+      "shebiPrice": 104.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Secondary framing."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS hollow section",
+    "description": "SHS 40x40x3",
+    "grade": "IS 4923 YST 210/240",
+    "sectionSizeMm": "40x40",
+    "thicknessMm": 3.0,
+    "weightKgM": 3.49,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 55.0,
+      "marketAvg": 62.0,
+      "marketMax": 80.0,
+      "shebiPrice": 104.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Common façade framing; verify mill kg/m."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS hollow section",
+    "description": "SHS 50x50x3",
+    "grade": "IS 4923 YST 210/240",
+    "sectionSizeMm": "50x50",
+    "thicknessMm": 3.0,
+    "weightKgM": 4.43,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 55.0,
+      "marketAvg": 62.0,
+      "marketMax": 80.0,
+      "shebiPrice": 104.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Secondary/primary framing."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS hollow section",
+    "description": "SHS 50x50x4",
+    "grade": "IS 4923 YST 210/240",
+    "sectionSizeMm": "50x50",
+    "thicknessMm": 4.0,
+    "weightKgM": 5.78,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 55.0,
+      "marketAvg": 62.0,
+      "marketMax": 80.0,
+      "shebiPrice": 104.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Primary framing."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS hollow section",
+    "description": "RHS 50x25x2",
+    "grade": "IS 4923 YST 210/240",
+    "sectionSizeMm": "50x25",
+    "thicknessMm": 2.0,
+    "weightKgM": 2.23,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 55.0,
+      "marketAvg": 62.0,
+      "marketMax": 80.0,
+      "shebiPrice": 104.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Secondary framing; orientation affects stiffness."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS hollow section",
+    "description": "RHS 60x40x3",
+    "grade": "IS 4923 YST 210/240",
+    "sectionSizeMm": "60x40",
+    "thicknessMm": 3.0,
+    "weightKgM": 4.43,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 55.0,
+      "marketAvg": 62.0,
+      "marketMax": 80.0,
+      "shebiPrice": 104.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Primary/secondary framing."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS hollow section",
+    "description": "RHS 75x50x3.2",
+    "grade": "IS 4923 YST 240",
+    "sectionSizeMm": "75x50",
+    "thicknessMm": 3.2,
+    "weightKgM": 5.97,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 55.0,
+      "marketAvg": 62.0,
+      "marketMax": 80.0,
+      "shebiPrice": 104.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Structural RHS; check actual mill section table."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS flat",
+    "description": "Flat 25x5",
+    "grade": "IS 2062 E250",
+    "sectionSizeMm": "25x5",
+    "thicknessMm": 5.0,
+    "weightKgM": 0.98,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 52.0,
+      "marketAvg": 56.0,
+      "marketMax": 63.0,
+      "shebiPrice": 81.9,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Straps, packers and small cleats."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS flat",
+    "description": "Flat 40x6",
+    "grade": "IS 2062 E250",
+    "sectionSizeMm": "40x6",
+    "thicknessMm": 6.0,
+    "weightKgM": 1.88,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 52.0,
+      "marketAvg": 56.0,
+      "marketMax": 63.0,
+      "shebiPrice": 81.9,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Straps and bracket blanks."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS flat",
+    "description": "Flat 50x6",
+    "grade": "IS 2062 E250",
+    "sectionSizeMm": "50x6",
+    "thicknessMm": 6.0,
+    "weightKgM": 2.36,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 52.0,
+      "marketAvg": 56.0,
+      "marketMax": 63.0,
+      "shebiPrice": 81.9,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Tie straps, cleats and fabrication blanks."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS round bar",
+    "description": "Round 10mm",
+    "grade": "IS 2062 / commercial",
+    "sectionSizeMm": "Ø10",
+    "thicknessMm": 10.0,
+    "weightKgM": 0.617,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 52.0,
+      "marketAvg": 58.0,
+      "marketMax": 65.0,
+      "shebiPrice": 84.5,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Tie rods/pins only if design allows; not a substitute for certified anchors."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS round bar",
+    "description": "Round 12mm",
+    "grade": "IS 2062 / commercial",
+    "sectionSizeMm": "Ø12",
+    "thicknessMm": 12.0,
+    "weightKgM": 0.888,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 52.0,
+      "marketAvg": 58.0,
+      "marketMax": 65.0,
+      "shebiPrice": 84.5,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Pins/tie rods; verify grade and corrosion protection."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS chequered plate",
+    "description": "Chequered plate 3mm",
+    "grade": "IS 2062 E250",
+    "sectionSizeMm": "1220x2440",
+    "thicknessMm": 3.0,
+    "weightKgM": null,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 65.0,
+      "marketAvg": 73.5,
+      "marketMax": 82.0,
+      "shebiPrice": 106.6,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Access platforms and maintenance walkways; not standard façade support."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS beam",
+    "description": "ISMB 100",
+    "grade": "IS 2062 E250",
+    "sectionSizeMm": "100 section",
+    "thicknessMm": 0.0,
+    "weightKgM": 11.5,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 52.0,
+      "marketAvg": 60.0,
+      "marketMax": 68.0,
+      "shebiPrice": 88.4,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Primary structural support; engineer to specify."
+  },
+  {
+    "tradeApplication": "Stone/ACP subframe",
+    "family": "MS beam",
+    "description": "ISMB 150",
+    "grade": "IS 2062 E250",
+    "sectionSizeMm": "150 section",
+    "thicknessMm": 0.0,
+    "weightKgM": 14.0,
+    "unit": "kg",
+    "pricing": {
+      "marketMin": 52.0,
+      "marketAvg": 62.0,
+      "marketMax": 68.0,
+      "shebiPrice": 88.4,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "notes": "Primary structural support; verify section mass."
+  }
+]

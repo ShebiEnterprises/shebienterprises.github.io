@@ -1,0 +1,1355 @@
+{
+  "acp": {
+    "slug": "acp",
+    "name": "ACP Systems",
+    "description": "Aluminium composite panel components, subframe and accessories for façade packages.",
+    "components": [
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "ACP cassette panel",
+        "variants": "3/4/6mm panel or profile-specific",
+        "brands": "Aludecor/VIVA/AluWall/Alstrong/Eurobond/Hilti/Sika/Dow/3M",
+        "unit": "sqft / kg / piece / m",
+        "requiredSpec": "Record exact alloy, skin thickness, core, coating, fire class, dimension and system drawing",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "FR ACP cassette",
+        "variants": "3/4/6mm panel or profile-specific",
+        "brands": "Aludecor/VIVA/AluWall/Alstrong/Eurobond/Hilti/Sika/Dow/3M",
+        "unit": "sqft / kg / piece / m",
+        "requiredSpec": "Record exact alloy, skin thickness, core, coating, fire class, dimension and system drawing",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "Solid aluminium cassette",
+        "variants": "3/4/6mm panel or profile-specific",
+        "brands": "Aludecor/VIVA/AluWall/Alstrong/Eurobond/Hilti/Sika/Dow/3M",
+        "unit": "sqft / kg / piece / m",
+        "requiredSpec": "Record exact alloy, skin thickness, core, coating, fire class, dimension and system drawing",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "Perimeter extrusion",
+        "variants": "3/4/6mm panel or profile-specific",
+        "brands": "Aludecor/VIVA/AluWall/Alstrong/Eurobond/Hilti/Sika/Dow/3M",
+        "unit": "sqft / kg / piece / m",
+        "requiredSpec": "Record exact alloy, skin thickness, core, coating, fire class, dimension and system drawing",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "Omega stiffener",
+        "variants": "3/4/6mm panel or profile-specific",
+        "brands": "Aludecor/VIVA/AluWall/Alstrong/Eurobond/Hilti/Sika/Dow/3M",
+        "unit": "sqft / kg / piece / m",
+        "requiredSpec": "Record exact alloy, skin thickness, core, coating, fire class, dimension and system drawing",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "Z rail",
+        "variants": "3/4/6mm panel or profile-specific",
+        "brands": "Aludecor/VIVA/AluWall/Alstrong/Eurobond/Hilti/Sika/Dow/3M",
+        "unit": "sqft / kg / piece / m",
+        "requiredSpec": "Record exact alloy, skin thickness, core, coating, fire class, dimension and system drawing",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "L angle",
+        "variants": "3/4/6mm panel or profile-specific",
+        "brands": "Aludecor/VIVA/AluWall/Alstrong/Eurobond/Hilti/Sika/Dow/3M",
+        "unit": "sqft / kg / piece / m",
+        "requiredSpec": "Record exact alloy, skin thickness, core, coating, fire class, dimension and system drawing",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "Corner extrusion",
+        "variants": "3/4/6mm panel or profile-specific",
+        "brands": "Aludecor/VIVA/AluWall/Alstrong/Eurobond/Hilti/Sika/Dow/3M",
+        "unit": "sqft / kg / piece / m",
+        "requiredSpec": "Record exact alloy, skin thickness, core, coating, fire class, dimension and system drawing",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "Base channel",
+        "variants": "3/4/6mm panel or profile-specific",
+        "brands": "Aludecor/VIVA/AluWall/Alstrong/Eurobond/Hilti/Sika/Dow/3M",
+        "unit": "sqft / kg / piece / m",
+        "requiredSpec": "Record exact alloy, skin thickness, core, coating, fire class, dimension and system drawing",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "Top channel",
+        "variants": "3/4/6mm panel or profile-specific",
+        "brands": "Aludecor/VIVA/AluWall/Alstrong/Eurobond/Hilti/Sika/Dow/3M",
+        "unit": "sqft / kg / piece / m",
+        "requiredSpec": "Record exact alloy, skin thickness, core, coating, fire class, dimension and system drawing",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "Aluminium cleat",
+        "variants": "3/4/6mm panel or profile-specific",
+        "brands": "Aludecor/VIVA/AluWall/Alstrong/Eurobond/Hilti/Sika/Dow/3M",
+        "unit": "sqft / kg / piece / m",
+        "requiredSpec": "Record exact alloy, skin thickness, core, coating, fire class, dimension and system drawing",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "Panel stiffener",
+        "variants": "3/4/6mm panel or profile-specific",
+        "brands": "Aludecor/VIVA/AluWall/Alstrong/Eurobond/Hilti/Sika/Dow/3M",
+        "unit": "sqft / kg / piece / m",
+        "requiredSpec": "Record exact alloy, skin thickness, core, coating, fire class, dimension and system drawing",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "Rivet",
+        "variants": "3/4/6mm panel or profile-specific",
+        "brands": "Aludecor/VIVA/AluWall/Alstrong/Eurobond/Hilti/Sika/Dow/3M",
+        "unit": "sqft / kg / piece / m",
+        "requiredSpec": "Record exact alloy, skin thickness, core, coating, fire class, dimension and system drawing",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "Self drilling screw",
+        "variants": "3/4/6mm panel or profile-specific",
+        "brands": "Aludecor/VIVA/AluWall/Alstrong/Eurobond/Hilti/Sika/Dow/3M",
+        "unit": "sqft / kg / piece / m",
+        "requiredSpec": "Record exact alloy, skin thickness, core, coating, fire class, dimension and system drawing",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "EPDM washer",
+        "variants": "3/4/6mm panel or profile-specific",
+        "brands": "Aludecor/VIVA/AluWall/Alstrong/Eurobond/Hilti/Sika/Dow/3M",
+        "unit": "sqft / kg / piece / m",
+        "requiredSpec": "Record exact alloy, skin thickness, core, coating, fire class, dimension and system drawing",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "VHB tape",
+        "variants": "3/4/6mm panel or profile-specific",
+        "brands": "Aludecor/VIVA/AluWall/Alstrong/Eurobond/Hilti/Sika/Dow/3M",
+        "unit": "sqft / kg / piece / m",
+        "requiredSpec": "Record exact alloy, skin thickness, core, coating, fire class, dimension and system drawing",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "Structural silicone",
+        "variants": "3/4/6mm panel or profile-specific",
+        "brands": "Aludecor/VIVA/AluWall/Alstrong/Eurobond/Hilti/Sika/Dow/3M",
+        "unit": "sqft / kg / piece / m",
+        "requiredSpec": "Record exact alloy, skin thickness, core, coating, fire class, dimension and system drawing",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "Weather silicone",
+        "variants": "3/4/6mm panel or profile-specific",
+        "brands": "Aludecor/VIVA/AluWall/Alstrong/Eurobond/Hilti/Sika/Dow/3M",
+        "unit": "sqft / kg / piece / m",
+        "requiredSpec": "Record exact alloy, skin thickness, core, coating, fire class, dimension and system drawing",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "Backer rod",
+        "variants": "3/4/6mm panel or profile-specific",
+        "brands": "Aludecor/VIVA/AluWall/Alstrong/Eurobond/Hilti/Sika/Dow/3M",
+        "unit": "sqft / kg / piece / m",
+        "requiredSpec": "Record exact alloy, skin thickness, core, coating, fire class, dimension and system drawing",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "Breather membrane",
+        "variants": "3/4/6mm panel or profile-specific",
+        "brands": "Aludecor/VIVA/AluWall/Alstrong/Eurobond/Hilti/Sika/Dow/3M",
+        "unit": "sqft / kg / piece / m",
+        "requiredSpec": "Record exact alloy, skin thickness, core, coating, fire class, dimension and system drawing",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "Aluminium M channel",
+        "variants": "6063; 25x12x1.5mm; 12ft",
+        "brands": "Navkar Aluminium / local extrusion",
+        "unit": "kg",
+        "requiredSpec": "₹345/kg IndiaMART listing",
+        "pricing": {
+          "marketMin": 345.0,
+          "marketAvg": 345.0,
+          "marketMax": 345.0,
+          "shebiPrice": 448.5,
+          "currency": "INR",
+          "status": "Priced – verify"
+        },
+        "notes": "6063 25x12x1.5mm 12ft; ₹/kg"
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "Aluminium C/U/G channels",
+        "variants": "6063/6061; 1-2mm; profile drawing",
+        "brands": "Local extrusion suppliers",
+        "unit": "kg",
+        "requiredSpec": "₹240-435/kg observed across listings",
+        "pricing": {
+          "marketMin": 240.0,
+          "marketAvg": 360.0,
+          "marketMax": 460.0,
+          "shebiPrice": 598.0,
+          "currency": "INR",
+          "status": "Priced – verify"
+        },
+        "notes": "Different sections/grades/finishes"
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "Architectural aluminium extrusion",
+        "variants": "6063; mill/coated/anodised",
+        "brands": "R K Aluminium / local extruders",
+        "unit": "kg",
+        "requiredSpec": "₹260-460/kg observed",
+        "pricing": {
+          "marketMin": 240.0,
+          "marketAvg": 360.0,
+          "marketMax": 460.0,
+          "shebiPrice": 598.0,
+          "currency": "INR",
+          "status": "Priced – verify"
+        },
+        "notes": "Different sections/grades/finishes"
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "Aluminium cleat/bracket blank",
+        "variants": "6063 plate; 3-6mm",
+        "brands": "Local plate suppliers/fabricators",
+        "unit": "kg",
+        "requiredSpec": "₹300-380/kg raw plate",
+        "pricing": {
+          "marketMin": 300.0,
+          "marketAvg": 350.0,
+          "marketMax": 380.0,
+          "shebiPrice": 494.0,
+          "currency": "INR",
+          "status": "Priced – verify"
+        },
+        "notes": "Raw 6063 plate only; fabrication extra"
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "MS cleat / subframe bracket blank",
+        "variants": "E250/E350A; 3-12mm",
+        "brands": "Mumbai stockists",
+        "unit": "kg",
+        "requiredSpec": "₹47-60/kg raw plate",
+        "pricing": {
+          "marketMin": 47.0,
+          "marketAvg": 53.5,
+          "marketMax": 60.0,
+          "shebiPrice": 78.0,
+          "currency": "INR",
+          "status": "Priced – verify"
+        },
+        "notes": "MS plate only; fabrication/coating extra"
+      },
+      {
+        "system": "ACP Systems",
+        "systemSlug": "acp",
+        "component": "ACP fabrication / installation service",
+        "variants": "4mm ACP; installation-only or service listings",
+        "brands": "Local ACP fabricators",
+        "unit": "sqft",
+        "requiredSpec": "₹220-350/sqft listings; scope differs",
+        "pricing": {
+          "marketMin": 220.0,
+          "marketAvg": 275.0,
+          "marketMax": 350.0,
+          "shebiPrice": 455.0,
+          "currency": "INR",
+          "status": "Priced – verify"
+        },
+        "notes": "Scope mix; installation-only vs service"
+      }
+    ]
+  },
+  "glazing": {
+    "slug": "glazing",
+    "name": "Glazing Systems",
+    "description": "Curtain wall, glass build-ups, hardware and sealants for glazing packages.",
+    "components": [
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Curtain wall mullion",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Curtain wall transom",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Pressure plate",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Snap cap",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Thermal break",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "EPDM wedge gasket",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Setting block",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Structural silicone",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Weather silicone",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Spider fitting",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Routel fitting",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Patch fitting",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Glass clamp",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "D handle",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Floor spring",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Door closer",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Glass door lock",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "U channel",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Glass fin connector",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "IGU spacer",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Glass tape",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Backer rod",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Fire-rated glazing seal",
+        "variants": "6/8/10/12/15/19mm glass compatibility; profile dimensions vary",
+        "brands": "Saint-Gobain/AIS/Guardian/AGC/Dorma/Ozone/Kinlong/Sika/Dow/Tremco",
+        "unit": "piece / m / sqft / cartridge",
+        "requiredSpec": "Glass build-up, system series, load, finish, sealant compatibility, certification",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "EPDM gasket profile",
+        "variants": "S/D/P/wedge profile; 40-70 Shore A",
+        "brands": "A G Rubber / Aluron / local extruders",
+        "unit": "m",
+        "requiredSpec": "₹20-50/m observed",
+        "pricing": {
+          "marketMin": 20.0,
+          "marketAvg": 34.0,
+          "marketMax": 50.0,
+          "shebiPrice": 65.0,
+          "currency": "INR",
+          "status": "Priced – verify"
+        },
+        "notes": "Different profiles; do not mix with kg rates"
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "EPDM rubber profile raw price",
+        "variants": "EPDM; 4-6mm examples",
+        "brands": "Local rubber extruders",
+        "unit": "kg",
+        "requiredSpec": "₹45-150/kg observed",
+        "pricing": {
+          "marketMin": 45.0,
+          "marketAvg": 90.0,
+          "marketMax": 150.0,
+          "shebiPrice": 195.0,
+          "currency": "INR",
+          "status": "Priced – verify"
+        },
+        "notes": "Per kg; convert only with kg/m"
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Architectural aluminium glazing extrusion",
+        "variants": "6063; mullion/transom/pressure plate",
+        "brands": "Local extrusion suppliers",
+        "unit": "kg",
+        "requiredSpec": "₹260-460/kg observed",
+        "pricing": {
+          "marketMin": 240.0,
+          "marketAvg": 360.0,
+          "marketMax": 460.0,
+          "shebiPrice": 598.0,
+          "currency": "INR",
+          "status": "Priced – verify"
+        },
+        "notes": "Different sections/grades/finishes"
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Aluminium pressure plate / cap",
+        "variants": "6063; system-specific extrusion",
+        "brands": "Local extrusion suppliers",
+        "unit": "kg",
+        "requiredSpec": "₹260-460/kg material benchmark",
+        "pricing": {
+          "marketMin": 240.0,
+          "marketAvg": 360.0,
+          "marketMax": 460.0,
+          "shebiPrice": 598.0,
+          "currency": "INR",
+          "status": "Priced – verify"
+        },
+        "notes": "Different sections/grades/finishes"
+      },
+      {
+        "system": "Glazing Systems",
+        "systemSlug": "glazing",
+        "component": "Spider glazing service system",
+        "variants": "SS spider + toughened glass system",
+        "brands": "DC Glass Designs",
+        "unit": "sqft",
+        "requiredSpec": "₹750-850/sqft listing",
+        "pricing": {
+          "marketMin": 750.0,
+          "marketAvg": 800.0,
+          "marketMax": 850.0,
+          "shebiPrice": 1105.0,
+          "currency": "INR",
+          "status": "Priced – verify"
+        },
+        "notes": "System/service price not fitting-only"
+      }
+    ]
+  },
+  "stone": {
+    "slug": "stone",
+    "name": "Stone Cladding Systems",
+    "description": "Kerf clamps, brackets, anchors and consumables for stone dry and wet cladding.",
+    "components": [
+      {
+        "system": "Stone Cladding Systems",
+        "systemSlug": "stone",
+        "component": "Kerf clamp",
+        "variants": "SS304 / SS316 / HDG; widths 25/30/40/50/60/75/100mm; thickness 3/4/5/6/8/10/12mm",
+        "brands": "Hilti/fischer/Rawlplug/Würth/local fabricators",
+        "unit": "piece / set / kg",
+        "requiredSpec": "Record complete BOM, material certificate, dimensions, slots, welds and load rating",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Stone Cladding Systems",
+        "systemSlug": "stone",
+        "component": "Dowel pin",
+        "variants": "SS304 / SS316 / HDG; widths 25/30/40/50/60/75/100mm; thickness 3/4/5/6/8/10/12mm",
+        "brands": "Hilti/fischer/Rawlplug/Würth/local fabricators",
+        "unit": "piece / set / kg",
+        "requiredSpec": "Record complete BOM, material certificate, dimensions, slots, welds and load rating",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Stone Cladding Systems",
+        "systemSlug": "stone",
+        "component": "Undercut anchor",
+        "variants": "SS304 / SS316 / HDG; widths 25/30/40/50/60/75/100mm; thickness 3/4/5/6/8/10/12mm",
+        "brands": "Hilti/fischer/Rawlplug/Würth/local fabricators",
+        "unit": "piece / set / kg",
+        "requiredSpec": "Record complete BOM, material certificate, dimensions, slots, welds and load rating",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Stone Cladding Systems",
+        "systemSlug": "stone",
+        "component": "L bracket",
+        "variants": "SS304 / SS316 / HDG; widths 25/30/40/50/60/75/100mm; thickness 3/4/5/6/8/10/12mm",
+        "brands": "Hilti/fischer/Rawlplug/Würth/local fabricators",
+        "unit": "piece / set / kg",
+        "requiredSpec": "Record complete BOM, material certificate, dimensions, slots, welds and load rating",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Stone Cladding Systems",
+        "systemSlug": "stone",
+        "component": "Z bracket",
+        "variants": "SS304 / SS316 / HDG; widths 25/30/40/50/60/75/100mm; thickness 3/4/5/6/8/10/12mm",
+        "brands": "Hilti/fischer/Rawlplug/Würth/local fabricators",
+        "unit": "piece / set / kg",
+        "requiredSpec": "Record complete BOM, material certificate, dimensions, slots, welds and load rating",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Stone Cladding Systems",
+        "systemSlug": "stone",
+        "component": "T bracket",
+        "variants": "SS304 / SS316 / HDG; widths 25/30/40/50/60/75/100mm; thickness 3/4/5/6/8/10/12mm",
+        "brands": "Hilti/fischer/Rawlplug/Würth/local fabricators",
+        "unit": "piece / set / kg",
+        "requiredSpec": "Record complete BOM, material certificate, dimensions, slots, welds and load rating",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Stone Cladding Systems",
+        "systemSlug": "stone",
+        "component": "Shelf angle",
+        "variants": "SS304 / SS316 / HDG; widths 25/30/40/50/60/75/100mm; thickness 3/4/5/6/8/10/12mm",
+        "brands": "Hilti/fischer/Rawlplug/Würth/local fabricators",
+        "unit": "piece / set / kg",
+        "requiredSpec": "Record complete BOM, material certificate, dimensions, slots, welds and load rating",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Stone Cladding Systems",
+        "systemSlug": "stone",
+        "component": "Stone restraint clip",
+        "variants": "SS304 / SS316 / HDG; widths 25/30/40/50/60/75/100mm; thickness 3/4/5/6/8/10/12mm",
+        "brands": "Hilti/fischer/Rawlplug/Würth/local fabricators",
+        "unit": "piece / set / kg",
+        "requiredSpec": "Record complete BOM, material certificate, dimensions, slots, welds and load rating",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Stone Cladding Systems",
+        "systemSlug": "stone",
+        "component": "Stone hook",
+        "variants": "SS304 / SS316 / HDG; widths 25/30/40/50/60/75/100mm; thickness 3/4/5/6/8/10/12mm",
+        "brands": "Hilti/fischer/Rawlplug/Würth/local fabricators",
+        "unit": "piece / set / kg",
+        "requiredSpec": "Record complete BOM, material certificate, dimensions, slots, welds and load rating",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Stone Cladding Systems",
+        "systemSlug": "stone",
+        "component": "Support plate",
+        "variants": "SS304 / SS316 / HDG; widths 25/30/40/50/60/75/100mm; thickness 3/4/5/6/8/10/12mm",
+        "brands": "Hilti/fischer/Rawlplug/Würth/local fabricators",
+        "unit": "piece / set / kg",
+        "requiredSpec": "Record complete BOM, material certificate, dimensions, slots, welds and load rating",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Stone Cladding Systems",
+        "systemSlug": "stone",
+        "component": "M10/M12 anchor",
+        "variants": "SS304 / SS316 / HDG; widths 25/30/40/50/60/75/100mm; thickness 3/4/5/6/8/10/12mm",
+        "brands": "Hilti/fischer/Rawlplug/Würth/local fabricators",
+        "unit": "piece / set / kg",
+        "requiredSpec": "Record complete BOM, material certificate, dimensions, slots, welds and load rating",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Stone Cladding Systems",
+        "systemSlug": "stone",
+        "component": "Air-gap spacer",
+        "variants": "SS304 / SS316 / HDG; widths 25/30/40/50/60/75/100mm; thickness 3/4/5/6/8/10/12mm",
+        "brands": "Hilti/fischer/Rawlplug/Würth/local fabricators",
+        "unit": "piece / set / kg",
+        "requiredSpec": "Record complete BOM, material certificate, dimensions, slots, welds and load rating",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Stone Cladding Systems",
+        "systemSlug": "stone",
+        "component": "Stone gasket",
+        "variants": "SS304 / SS316 / HDG; widths 25/30/40/50/60/75/100mm; thickness 3/4/5/6/8/10/12mm",
+        "brands": "Hilti/fischer/Rawlplug/Würth/local fabricators",
+        "unit": "piece / set / kg",
+        "requiredSpec": "Record complete BOM, material certificate, dimensions, slots, welds and load rating",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Quote Required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Stone Cladding Systems",
+        "systemSlug": "stone",
+        "component": "SS304 dry cladding clamp (fabricator)",
+        "variants": "5mm; 50mm width; 10mm hole; chair/L; custom size",
+        "brands": "A K Steel / local fabricators / Hilti / Fischer",
+        "unit": "piece",
+        "requiredSpec": "IndiaMART listed ₹140/pc; verify load and MTC",
+        "pricing": {
+          "marketMin": 140.0,
+          "marketAvg": 140.0,
+          "marketMax": 140.0,
+          "shebiPrice": 182.0,
+          "currency": "INR",
+          "status": "Priced – verify"
+        },
+        "notes": "SS304, 5mm, 50mm width; validate engineering"
+      },
+      {
+        "system": "Stone Cladding Systems",
+        "systemSlug": "stone",
+        "component": "SS304/SS202 stone clamp",
+        "variants": "3-6mm; 75x25mm; L/Z; 6mm hole; MOQ 500 listing",
+        "brands": "Local fabricators / Shree Ram Steel",
+        "unit": "piece",
+        "requiredSpec": "IndiaMART listed ₹150/pc; listed load up to 20kg",
+        "pricing": {
+          "marketMin": 150.0,
+          "marketAvg": 150.0,
+          "marketMax": 150.0,
+          "shebiPrice": 195.0,
+          "currency": "INR",
+          "status": "Priced – verify"
+        },
+        "notes": "MOQ 500; listed 3-6mm, 75x25mm"
+      },
+      {
+        "system": "Stone Cladding Systems",
+        "systemSlug": "stone",
+        "component": "Generic stone cladding clamp",
+        "variants": "5mm; geometry to drawing; MOQ 50",
+        "brands": "A K Steel / local fabricators",
+        "unit": "piece",
+        "requiredSpec": "IndiaMART listed ₹150/pc",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Benchmark required"
+        },
+        "notes": null
+      },
+      {
+        "system": "Stone Cladding Systems",
+        "systemSlug": "stone",
+        "component": "Slotted L bracket",
+        "variants": "MS/SS; hot dip; made to size",
+        "brands": "Maktaba / local fabrication",
+        "unit": "piece",
+        "requiredSpec": "IndiaMART listed ₹40/pc; dimensions not fixed",
+        "pricing": {
+          "marketMin": 40.0,
+          "marketAvg": 40.0,
+          "marketMax": 40.0,
+          "shebiPrice": 52.0,
+          "currency": "INR",
+          "status": "Priced – verify"
+        },
+        "notes": "Dimensions/grade to verify"
+      },
+      {
+        "system": "Stone Cladding Systems",
+        "systemSlug": "stone",
+        "component": "SS304 sheet/plate for fabricated clamps",
+        "variants": "0.5-3mm observed",
+        "brands": "Local metal stockists",
+        "unit": "kg",
+        "requiredSpec": "₹175-229/kg observed",
+        "pricing": {
+          "marketMin": 175.0,
+          "marketAvg": 200.0,
+          "marketMax": 229.0,
+          "shebiPrice": 297.7,
+          "currency": "INR",
+          "status": "Priced – verify"
+        },
+        "notes": "Raw stock price only"
+      },
+      {
+        "system": "Stone Cladding Systems",
+        "systemSlug": "stone",
+        "component": "SS316 sheet/plate",
+        "variants": "Marine grade; thickness per drawing",
+        "brands": "Local metal stockists",
+        "unit": "kg",
+        "requiredSpec": "Budget ₹260-360/kg pending current quote",
+        "pricing": {
+          "marketMin": 260.0,
+          "marketAvg": 310.0,
+          "marketMax": 360.0,
+          "shebiPrice": 468.0,
+          "currency": "INR",
+          "status": "Priced – verify"
+        },
+        "notes": "Not a published quote; obtain current supplier offer"
+      },
+      {
+        "system": "Stone Cladding Systems",
+        "systemSlug": "stone",
+        "component": "Stone kerf/undercut clamp assembly",
+        "variants": "SS304/316; thickness/slot/anchor as engineered",
+        "brands": "Local fabricators / Hilti / Fischer",
+        "unit": "piece",
+        "requiredSpec": "₹140-250/pc budget for basic fabricated bracket; anchor separate",
+        "pricing": {
+          "marketMin": null,
+          "marketAvg": null,
+          "marketMax": null,
+          "shebiPrice": null,
+          "currency": "INR",
+          "status": "Benchmark required"
+        },
+        "notes": null
+      }
+    ]
+  }
+}

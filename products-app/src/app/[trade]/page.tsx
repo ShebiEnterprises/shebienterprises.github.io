@@ -1,0 +1,100 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd";
+import { PriceBand } from "@/components/PriceBand";
+import {
+  absoluteUrl,
+  getCategoriesForTrade,
+  getItemsForTrade,
+  getTrade,
+  getTrades,
+} from "@/lib/data";
+
+export function generateStaticParams() {
+  return getTrades().map((t) => ({ trade: t.slug }));
+}
+
+export function generateMetadata({ params }: { params: Promise<{ trade: string }> }) {
+  return params.then(({ trade }) => {
+    const t = getTrade(trade);
+    if (!t) return {};
+    return {
+      title: `${t.name} supply catalog`,
+      description: t.description,
+    };
+  });
+}
+
+export default async function TradePage({
+  params,
+}: {
+  params: Promise<{ trade: string }>;
+}) {
+  const { trade: tradeSlug } = await params;
+  const trade = getTrade(tradeSlug);
+  if (!trade) notFound();
+
+  const categories = getCategoriesForTrade(tradeSlug);
+  const items = getItemsForTrade(tradeSlug);
+
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: `${trade.name} | Shebi Products`,
+          url: absoluteUrl(`/${trade.slug}/`),
+        }}
+      />
+      <nav className="breadcrumbs">
+        <Link href="/">Products</Link>
+        <span>/</span>
+        <span>{trade.name}</span>
+      </nav>
+      <section className="hero">
+        <p className="eyebrow">Trade hub</p>
+        <h1>{trade.name}</h1>
+        <p>
+          {trade.description} {trade.count.toLocaleString("en-IN")} SKUs with market
+          bands and Shebi pricing (max + 30%).
+        </p>
+      </section>
+
+      <section className="section">
+        <h2>Categories</h2>
+        <div className="trade-grid">
+          {categories.map((c) => (
+            <Link
+              key={c.slug}
+              href={`/${trade.slug}/${c.slug}/`}
+              className="trade-card"
+            >
+              <div className="trade-card__meta">
+                <span>Category</span>
+                <span>{c.count} SKUs</span>
+              </div>
+              <h3>{c.name}</h3>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <h2>Product guides</h2>
+        <div className="item-grid">
+          {items.map((item) => (
+            <Link key={item.itemSlug} href={item.path} className="item-card">
+              <div className="item-card__meta">
+                <span>{item.category}</span>
+                <span>{item.skuCount} SKUs</span>
+              </div>
+              <h3>{item.item}</h3>
+              <PriceBand pricing={item.pricing} compact />
+            </Link>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}

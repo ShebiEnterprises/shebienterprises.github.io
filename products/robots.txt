@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://shebienterprises.com
+Sitemap: https://shebienterprises.com/products/sitemap.xml
