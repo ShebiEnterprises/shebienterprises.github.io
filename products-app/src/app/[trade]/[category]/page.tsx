@@ -63,12 +63,12 @@ export default async function CategoryPage({
         <span>/</span>
         <span>{cat.name}</span>
       </nav>
-      <section className="hero">
+      <section className="catalog-hero">
         <p className="eyebrow">{trade.name}</p>
         <h1>{cat.name}</h1>
         <p>
-          {cat.count} SKUs across {items.length} product guides. Prices show market
-          min / avg / max with Shebi at market high + 30%.
+          {cat.count} SKUs across {items.length} product guides with indicative
+          pricing.
         </p>
       </section>
       <section className="section">

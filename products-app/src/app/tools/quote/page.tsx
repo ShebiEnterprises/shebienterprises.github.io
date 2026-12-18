@@ -15,12 +15,12 @@ export default function QuotePage() {
         <span>/</span>
         <span>Quote</span>
       </nav>
-      <section className="hero">
-        <p className="eyebrow">Custom quote finder</p>
+      <section className="catalog-hero">
+        <p className="eyebrow">Custom quote</p>
         <h1>Request an exact quote</h1>
         <p>
-          Catalog rates are indicative. Send drawings, BOQ lines or estimator
-          output for a formal Shebi offer including freight and lead time.
+          Catalog prices are indicative. Send drawings, BOQ lines or estimator output
+          for a formal offer including freight and lead time.
         </p>
       </section>
       <QuoteForm />

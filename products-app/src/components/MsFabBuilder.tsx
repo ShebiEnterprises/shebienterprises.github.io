@@ -74,10 +74,8 @@ export function MsFabBuilder({ templates }: Props) {
     const oh = overheadPct > 1 ? overheadPct / 100 : overheadPct;
     const pr = profitPct > 1 ? profitPct / 100 : profitPct;
     const withOh = direct * (1 + oh);
-    const sellMin = withOh * (1 + pr * 0.6);
-    const sellAvg = withOh * (1 + pr);
     const sellMax = withOh * (1 + pr * 1.35);
-    const shebi = shebiFromMax(sellMax, 1.3);
+    const price = shebiFromMax(sellMax, 1.3);
     return {
       weight,
       material,
@@ -92,11 +90,8 @@ export function MsFabBuilder({ templates }: Props) {
       packing,
       designPc,
       direct,
-      sellMin,
-      sellAvg,
-      sellMax,
-      shebi,
-      order: (shebi || 0) * qty,
+      shebi: price,
+      order: (price || 0) * qty,
     };
   }, [
     lengthMm,
@@ -192,13 +187,9 @@ export function MsFabBuilder({ templates }: Props) {
           <p className="muted">{base?.notes}</p>
         </div>
         <div>
-          <p className="eyebrow">Sell band / pc</p>
-          <p>
-            Min {inr(result.sellMin)} · Avg {inr(result.sellAvg)} · Max{" "}
-            {inr(result.sellMax)}
-          </p>
-          <div className="price-band__shebi" style={{ marginTop: "0.75rem" }}>
-            <span className="price-band__shebi-label">Shebi / pc</span>
+          <p className="eyebrow">Price / pc</p>
+          <div className="price-display" style={{ marginTop: "0.75rem" }}>
+            <span className="price-display__label">Price</span>
             <strong>{inr(result.shebi)}</strong>
           </div>
           <p className="sku-explorer__total">
@@ -207,7 +198,6 @@ export function MsFabBuilder({ templates }: Props) {
           <Link className="btn btn-primary" href="/tools/quote/">
             Request fabrication quote
           </Link>
-
         </div>
       </div>
     </div>

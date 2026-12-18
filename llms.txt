@@ -17,7 +17,7 @@
 - [Home](https://shebienterprises.com/): Company overview and services snapshot
 - [About](https://shebienterprises.com/about/): History, founder, values
 - [Services](https://shebienterprises.com/services/): Full service list
-- [Products Catalog](https://shebienterprises.com/products/): Supply library for fasteners, brackets, ACP, glazing, stone and MS fabrication with indicative Shebi pricing (market high + 30%)
+- [Products Catalog](https://shebienterprises.com/products/): Supply library for fasteners, brackets, ACP, glazing, stone and MS fabrication with indicative pricing
 - [Price Estimator](https://shebienterprises.com/products/tools/estimator/): Multi-line package estimate tool
 - [MS Fabrication Builder](https://shebienterprises.com/products/tools/ms-fabrication/): Custom bracket/plate costing
 - [Product Quote](https://shebienterprises.com/products/tools/quote/): Request formal supply/fabrication quote
@@ -29,7 +29,7 @@
 ## Products catalog notes
 - Full product sitemap: https://shebienterprises.com/products/sitemap.xml
 - Trades include fasteners, brackets, stone cladding, glazing, ACP, anchors, metalwork and consumables
-- Prices show market min / avg / max; Shebi sell price = market max × 1.30 (indicative, quote to confirm)
+- Catalog prices are indicative for planning; request a formal quote for project rates
 - System pages: /products/systems/acp/, /products/systems/glazing/, /products/systems/stone/
 
 ## Services

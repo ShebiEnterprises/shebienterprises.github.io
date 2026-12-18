@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s | Shebi Products",
   },
   description:
-    "Indicative product catalog for fasteners, brackets, ACP, glazing, stone cladding and custom MS fabrication. Market min/avg/max with Shebi pricing at market high + 30%.",
+    "Product catalog for fasteners, brackets, ACP, glazing, stone cladding and custom MS fabrication. Browse prices, build estimates and request a formal quote.",
   openGraph: {
     title: "Shebi Products | Façade Supply Catalog",
     description:
@@ -39,11 +39,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${display.variable} ${body.variable} antialiased`}>
-        <div className="site-shell" style={{ fontFamily: "var(--font-manrope), sans-serif" }}>
-          <style>{`:root { --font-display: var(--font-fraunces), Georgia, serif; --font-body: var(--font-manrope), system-ui, sans-serif; }`}</style>
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          crossOrigin="anonymous"
+        />
+        <link rel="stylesheet" href="/css/style.css" />
+        <link rel="stylesheet" href="/css/responsive.css" />
+      </head>
+      <body className={`${display.variable} ${body.variable} antialiased products-body`}>
+        <div className="site-shell">
           <SiteHeader />
-          <main className="site-main">{children}</main>
+          <main className="site-main catalog-main">{children}</main>
           <SiteFooter />
         </div>
       </body>

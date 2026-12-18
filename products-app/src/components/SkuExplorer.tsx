@@ -120,7 +120,13 @@ export function SkuExplorer({ skus, unit }: Props) {
             <p className="eyebrow">Selected SKU</p>
             <h3>{active.skuId}</h3>
             <p>
-              {[active.specs.material, active.specs.grade, active.specs.diameter, active.specs.length, active.specs.finish]
+              {[
+                active.specs.material,
+                active.specs.grade,
+                active.specs.diameter,
+                active.specs.length,
+                active.specs.finish,
+              ]
                 .filter(Boolean)
                 .join(" · ")}
             </p>
@@ -140,10 +146,7 @@ export function SkuExplorer({ skus, unit }: Props) {
             <tr>
               <th>SKU</th>
               <th>Specs</th>
-              <th>Min</th>
-              <th>Avg</th>
-              <th>Max</th>
-              <th>Shebi</th>
+              <th>Price</th>
             </tr>
           </thead>
           <tbody>
@@ -155,13 +158,16 @@ export function SkuExplorer({ skus, unit }: Props) {
               >
                 <td>{s.skuId}</td>
                 <td>
-                  {[s.specs.diameter, s.specs.length, s.specs.width, s.specs.thickness, s.specs.finish]
+                  {[
+                    s.specs.diameter,
+                    s.specs.length,
+                    s.specs.width,
+                    s.specs.thickness,
+                    s.specs.finish,
+                  ]
                     .filter(Boolean)
                     .join(" / ")}
                 </td>
-                <td>{inr(s.pricing.marketMin)}</td>
-                <td>{inr(s.pricing.marketAvg)}</td>
-                <td>{inr(s.pricing.marketMax)}</td>
                 <td>
                   <strong>{inr(s.pricing.shebiPrice)}</strong>
                 </td>
@@ -170,7 +176,9 @@ export function SkuExplorer({ skus, unit }: Props) {
           </tbody>
         </table>
         {filtered.length > 80 && (
-          <p className="muted">Showing 80 of {filtered.length} matching SKUs. Narrow filters to refine.</p>
+          <p className="muted">
+            Showing 80 of {filtered.length} matching SKUs. Narrow filters to refine.
+          </p>
         )}
       </div>
     </div>

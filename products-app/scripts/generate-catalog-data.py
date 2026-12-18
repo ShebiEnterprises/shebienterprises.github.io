@@ -126,8 +126,8 @@ def use_cases_from_notes(notes: str, item: str, trade: str) -> list[str]:
 def faqs_for_item(item: str, unit: str) -> list[dict]:
     return [
         {
-            "q": f"What is the Shebi price for {item}?",
-            "a": "Shebi Enterprises pricing is set at market high + 30% as an indicative sell rate. Final quotation depends on quantity, finish, brand and delivery location.",
+            "q": f"What is the catalog price for {item}?",
+            "a": "The price shown is an indicative Shebi Enterprises rate for planning. Final quotation depends on quantity, finish, brand and delivery location.",
         },
         {
             "q": f"What unit is {item} sold in?",
@@ -135,7 +135,7 @@ def faqs_for_item(item: str, unit: str) -> list[dict]:
         },
         {
             "q": "Are these rates fixed tender rates?",
-            "a": "No. Rates in this library are modelled budget proxies for planning. Use Request Quote for a project-specific offer.",
+            "a": "No. Catalog prices are indicative for planning. Use Request Quote for a project-specific offer.",
         },
     ]
 
@@ -568,7 +568,7 @@ def main():
         "skuCount": len(skus),
         "itemCount": len(items),
         "tradeCount": len(trades),
-        "disclaimer": "All rates are indicative budget proxies for planning. Shebi Enterprises sell price is market high + 30%. Confirm pack, GST, freight, brand and lead time on formal quotation.",
+        "disclaimer": "All catalog rates are indicative for planning. Confirm pack, GST, freight, brand and lead time on formal quotation.",
         "siteBase": "https://shebienterprises.com/products",
     }
 
