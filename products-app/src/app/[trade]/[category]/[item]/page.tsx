@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import { PriceBand } from "@/components/PriceBand";
 import { SkuExplorer } from "@/components/SkuExplorer";
 import {
   absoluteUrl,
@@ -120,9 +119,8 @@ export default async function ItemPage({
         <h1>{item.item}</h1>
         <p>
           Supply guide with {item.skuCount} commercial variants. Filter specs below
-          and use indicative prices for budget planning — confirm on formal quote.
+          to see pricing for each SKU — confirm on formal quote.
         </p>
-        <PriceBand pricing={item.pricing} />
         <div className="catalog-hero__actions">
           <Link href="/tools/quote/" className="btn btn-primary">
             Request exact quote

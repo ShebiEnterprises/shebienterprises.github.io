@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import { PriceBand } from "@/components/PriceBand";
 import {
   absoluteUrl,
   getCategoriesForTrade,
@@ -90,7 +89,6 @@ export default async function TradePage({
                 <span>{item.skuCount} SKUs</span>
               </div>
               <h3>{item.item}</h3>
-              <PriceBand pricing={item.pricing} compact />
             </Link>
           ))}
         </div>
