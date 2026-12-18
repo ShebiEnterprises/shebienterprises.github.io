@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { FabShapePreview } from "@/components/FabShapePreview";
 import { inr, shebiFromMax } from "@/lib/format";
 
 export type FabTemplate = {
@@ -36,11 +37,34 @@ function n(v: number | null | undefined, fallback = 0) {
   return v == null || Number.isNaN(v) ? fallback : v;
 }
 
+function shortLabel(type: string) {
+  return type
+    .replace(/^Custom\s+/i, "")
+    .replace(/\s+bracket$/i, "")
+    .trim();
+}
+
 export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: Props) {
-  const uniqueTypes = [...new Set(templates.map((t) => t.assemblyType))];
+  const uniqueTypes = useMemo(
+    () => [...new Set(templates.map((t) => t.assemblyType))],
+    [templates],
+  );
   const [assemblyType, setAssemblyType] = useState(uniqueTypes[0] || "");
+  const materialOptions = useMemo(
+    () => templates.filter((t) => t.assemblyType === assemblyType),
+    [templates, assemblyType],
+  );
+  const [materialKey, setMaterialKey] = useState(
+    () =>
+      `${materialOptions[0]?.material || ""}||${materialOptions[0]?.grade || ""}`,
+  );
+
   const base =
-    templates.find((t) => t.assemblyType === assemblyType) || templates[0];
+    materialOptions.find(
+      (t) => `${t.material}||${t.grade}` === materialKey,
+    ) ||
+    materialOptions[0] ||
+    templates[0];
 
   const defaults = useMemo(() => base?.defaults || {}, [base]);
   const [lengthMm, setLengthMm] = useState(n(defaults.blankLengthMm, 150));
@@ -52,7 +76,20 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
   const [weldMm, setWeldMm] = useState(n(defaults.weldLengthMm, 80));
   const [qty, setQty] = useState(n(defaults.qty, 10));
   const [rateKg, setRateKg] = useState(n(defaults.rawRateInrKg, 55));
+  const [pulseKey, setPulseKey] = useState(0);
+  const [justAdded, setJustAdded] = useState(false);
   const density = n(base?.densityKgM3, 7850);
+
+  useEffect(() => {
+    const opts = templates.filter((t) => t.assemblyType === assemblyType);
+    const next = opts[0];
+    if (!next) return;
+    setMaterialKey(`${next.material}||${next.grade}`);
+  }, [assemblyType, templates]);
+
+  useEffect(() => {
+    setPulseKey((k) => k + 1);
+  }, [lengthMm, widthMm, thicknessMm, holes, bends, weldMm, assemblyType, materialKey]);
 
   const result = useMemo(() => {
     const extra = extraPct > 1 ? extraPct / 100 : extraPct;
@@ -72,18 +109,10 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
     const packing = n(defaults.packingFreightInrPc, 10);
     const designFixed = n(defaults.designFixedInr, 1500);
     const designPc = designFixed / Math.max(1, qty);
+    const fabOps = cutting + bending + drilling + welding;
+    const finishOps = grinding + coating + consumables + qa + packing;
     const direct =
-      material +
-      cutting +
-      bending +
-      drilling +
-      welding +
-      grinding +
-      coating +
-      consumables +
-      qa +
-      packing +
-      designPc;
+      material + fabOps + finishOps + designPc;
     const overheadPct = n(defaults.overheadPct, 0.15);
     const profitPct = n(defaults.profitPct, 0.2);
     const oh = overheadPct > 1 ? overheadPct / 100 : overheadPct;
@@ -104,6 +133,8 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
       qa,
       packing,
       designPc,
+      fabOps,
+      finishOps,
       direct,
       shebi: price,
       order: (price || 0) * qty,
@@ -122,6 +153,14 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
     defaults,
   ]);
 
+  const costMax = Math.max(
+    result.material,
+    result.fabOps,
+    result.finishOps,
+    result.designPc,
+    1,
+  );
+
   function applyTemplate(type: string) {
     setAssemblyType(type);
     const t = templates.find((x) => x.assemblyType === type);
@@ -136,6 +175,13 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
     setWeldMm(n(nd.weldLengthMm, 80));
     setQty(n(nd.qty, 10));
     setRateKg(n(nd.rawRateInrKg, 55));
+  }
+
+  function applyMaterial(key: string) {
+    setMaterialKey(key);
+    const t = materialOptions.find((x) => `${x.material}||${x.grade}` === key);
+    if (!t) return;
+    if (t.defaults.rawRateInrKg != null) setRateKg(n(t.defaults.rawRateInrKg, rateKg));
   }
 
   function addLine() {
@@ -159,103 +205,302 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
       qty: Math.max(1, qty),
       weightKg: result.weight,
     });
+    setJustAdded(true);
+    window.setTimeout(() => setJustAdded(false), 1600);
   }
 
-  return (
-    <div className={embedded ? "estimator-fab" : "panel"}>
+  const controls = (
+    <>
+      {!embedded && (
+        <div className="fab-shape-rail" role="listbox" aria-label="Assembly type">
+          {uniqueTypes.map((t) => (
+            <button
+              key={t}
+              type="button"
+              role="option"
+              aria-selected={assemblyType === t}
+              className={`fab-shape-chip ${assemblyType === t ? "is-active" : ""}`}
+              onClick={() => applyTemplate(t)}
+            >
+              <span className="fab-shape-chip__glyph" aria-hidden>
+                {t.toLowerCase().includes("z")
+                  ? "Z"
+                  : t.toLowerCase().includes("plate") ||
+                      t.toLowerCase().includes("gusset") ||
+                      t.toLowerCase().includes("cleat")
+                    ? "▭"
+                    : "L"}
+              </span>
+              <span>{shortLabel(t)}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className="form-grid">
-        <label className="field">
-          <span>Assembly</span>
-          <select value={assemblyType} onChange={(e) => applyTemplate(e.target.value)}>
-            {uniqueTypes.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="field">
-          <span>Blank L (mm)</span>
-          <input type="number" value={lengthMm} onChange={(e) => setLengthMm(+e.target.value)} />
-        </label>
-        <label className="field">
-          <span>Blank W (mm)</span>
-          <input type="number" value={widthMm} onChange={(e) => setWidthMm(+e.target.value)} />
-        </label>
-        <label className="field">
-          <span>Thickness (mm)</span>
+        {embedded && (
+          <label className="field">
+            <span>Assembly</span>
+            <select value={assemblyType} onChange={(e) => applyTemplate(e.target.value)}>
+              {uniqueTypes.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        {materialOptions.length > 1 && (
+          <label className="field" style={{ gridColumn: embedded ? undefined : "1 / -1" }}>
+            <span>Material / grade</span>
+            <select value={materialKey} onChange={(e) => applyMaterial(e.target.value)}>
+              {materialOptions.map((t) => (
+                <option key={`${t.material}-${t.grade}`} value={`${t.material}||${t.grade}`}>
+                  {t.material} · {t.grade}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+      </div>
+
+      <div className={embedded ? "form-grid" : "fab-sliders"}>
+        <label className="field fab-slider">
+          <span>
+            Blank L <strong>{lengthMm} mm</strong>
+          </span>
           <input
-            type="number"
+            type="range"
+            min={40}
+            max={400}
+            step={5}
+            value={lengthMm}
+            onChange={(e) => setLengthMm(+e.target.value)}
+          />
+          {embedded && (
+            <input type="number" value={lengthMm} onChange={(e) => setLengthMm(+e.target.value)} />
+          )}
+        </label>
+        <label className="field fab-slider">
+          <span>
+            Blank W <strong>{widthMm} mm</strong>
+          </span>
+          <input
+            type="range"
+            min={40}
+            max={300}
+            step={5}
+            value={widthMm}
+            onChange={(e) => setWidthMm(+e.target.value)}
+          />
+          {embedded && (
+            <input type="number" value={widthMm} onChange={(e) => setWidthMm(+e.target.value)} />
+          )}
+        </label>
+        <label className="field fab-slider">
+          <span>
+            Thickness <strong>{thicknessMm} mm</strong>
+          </span>
+          <input
+            type="range"
+            min={2}
+            max={20}
+            step={0.5}
             value={thicknessMm}
             onChange={(e) => setThicknessMm(+e.target.value)}
           />
+          {embedded && (
+            <input
+              type="number"
+              value={thicknessMm}
+              onChange={(e) => setThicknessMm(+e.target.value)}
+            />
+          )}
         </label>
-        <label className="field">
-          <span>Holes</span>
-          <input type="number" value={holes} onChange={(e) => setHoles(+e.target.value)} />
+        <label className="field fab-slider">
+          <span>
+            Holes <strong>{holes}</strong>
+          </span>
+          <input
+            type="range"
+            min={0}
+            max={12}
+            step={1}
+            value={holes}
+            onChange={(e) => setHoles(+e.target.value)}
+          />
         </label>
-        <label className="field">
-          <span>Bends</span>
-          <input type="number" value={bends} onChange={(e) => setBends(+e.target.value)} />
+        <label className="field fab-slider">
+          <span>
+            Bends <strong>{bends}</strong>
+          </span>
+          <input
+            type="range"
+            min={0}
+            max={6}
+            step={1}
+            value={bends}
+            onChange={(e) => setBends(+e.target.value)}
+          />
         </label>
-        <label className="field">
-          <span>Weld length (mm)</span>
-          <input type="number" value={weldMm} onChange={(e) => setWeldMm(+e.target.value)} />
+        <label className="field fab-slider">
+          <span>
+            Weld length <strong>{weldMm} mm</strong>
+          </span>
+          <input
+            type="range"
+            min={0}
+            max={400}
+            step={10}
+            value={weldMm}
+            onChange={(e) => setWeldMm(+e.target.value)}
+          />
         </label>
-        <label className="field">
-          <span>Raw rate ₹/kg</span>
-          <input type="number" value={rateKg} onChange={(e) => setRateKg(+e.target.value)} />
+        <label className="field fab-slider">
+          <span>
+            Raw rate <strong>₹{rateKg}/kg</strong>
+          </span>
+          <input
+            type="range"
+            min={35}
+            max={280}
+            step={5}
+            value={rateKg}
+            onChange={(e) => setRateKg(+e.target.value)}
+          />
         </label>
-        <label className="field">
-          <span>Quantity</span>
-          <input type="number" value={qty} onChange={(e) => setQty(+e.target.value)} />
+        <label className="field fab-slider">
+          <span>
+            Quantity <strong>{qty}</strong>
+          </span>
+          <input
+            type="range"
+            min={1}
+            max={200}
+            step={1}
+            value={qty}
+            onChange={(e) => setQty(+e.target.value)}
+          />
         </label>
       </div>
+    </>
+  );
 
-      <div className="sku-explorer__summary">
-        <div>
-          <p className="eyebrow">
-            {base?.material} {base?.grade}
-          </p>
-          <p>Est. weight / pc: {result.weight.toFixed(3)} kg</p>
-          <p>Material: {inr(result.material)}</p>
-          <p>
-            Cutting / bend / drill / weld:{" "}
-            {inr(result.cutting + result.bending + result.drilling + result.welding)}
-          </p>
-          <p>Coating + QA + packing: {inr(result.coating + result.qa + result.packing)}</p>
-          <p className="muted">{base?.notes}</p>
-        </div>
-        <div>
-          <p className="eyebrow">Price / pc</p>
-          <div className="price-display" style={{ marginTop: "0.75rem" }}>
-            <span className="price-display__label">Price</span>
-            <strong>{inr(result.shebi)}</strong>
+  const summary = (
+    <div className={`sku-explorer__summary ${!embedded ? "fab-live-board" : ""}`}>
+      <div>
+        <p className="eyebrow">
+          {base?.material} {base?.grade}
+        </p>
+        <p>Est. weight / pc: {result.weight.toFixed(3)} kg</p>
+        {!embedded && (
+          <div className="fab-cost-bars" aria-hidden>
+            {[
+              { label: "Material", value: result.material },
+              { label: "Cut / bend / drill / weld", value: result.fabOps },
+              { label: "Finish + QA + pack", value: result.finishOps },
+              { label: "Design share", value: result.designPc },
+            ].map((row) => (
+              <div key={row.label} className="fab-cost-bars__row">
+                <div className="fab-cost-bars__meta">
+                  <span>{row.label}</span>
+                  <span>{inr(row.value)}</span>
+                </div>
+                <div className="fab-cost-bars__track">
+                  <span
+                    className="fab-cost-bars__fill"
+                    style={{ width: `${Math.max(6, (row.value / costMax) * 100)}%` }}
+                  />
+                </div>
+              </div>
+            ))}
           </div>
-          <p className="sku-explorer__total">
-            Order total · <strong>{inr(result.order)}</strong>
-          </p>
-          {onAddToEstimate ? (
-            <div className="catalog-hero__actions" style={{ marginTop: "0.85rem" }}>
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={addLine}
-                disabled={result.shebi == null}
-              >
-                Add custom fab to estimate
-              </button>
-              {!embedded && (
-                <Link className="btn btn-ghost" href="/tools/quote/">
-                  Request fabrication quote
-                </Link>
-              )}
-            </div>
-          ) : (
+        )}
+        {embedded && (
+          <>
+            <p>Material: {inr(result.material)}</p>
+            <p>
+              Cutting / bend / drill / weld:{" "}
+              {inr(result.cutting + result.bending + result.drilling + result.welding)}
+            </p>
+            <p>Coating + QA + packing: {inr(result.coating + result.qa + result.packing)}</p>
+          </>
+        )}
+        <p className="muted">{base?.notes}</p>
+      </div>
+      <div className={!embedded ? "fab-price-panel" : undefined}>
+        <p className="eyebrow">Price / pc</p>
+        <div className={`price-display fab-price-pop ${pulseKey ? "is-ticking" : ""}`}>
+          <span className="price-display__label">Price</span>
+          <strong key={result.shebi}>{inr(result.shebi)}</strong>
+        </div>
+        <p className="sku-explorer__total">
+          Order total · <strong>{inr(result.order)}</strong>
+        </p>
+        {onAddToEstimate ? (
+          <div className="catalog-hero__actions" style={{ marginTop: "0.85rem" }}>
+            <button
+              type="button"
+              className={`btn btn-primary ${justAdded ? "is-success" : ""}`}
+              onClick={addLine}
+              disabled={result.shebi == null}
+            >
+              {justAdded ? "Added to estimate ✓" : "Add custom fab to estimate"}
+            </button>
+            {!embedded && (
+              <Link className="btn btn-ghost" href="/tools/quote/">
+                Request fabrication quote
+              </Link>
+            )}
+          </div>
+        ) : (
+          <div className="catalog-hero__actions" style={{ marginTop: "0.85rem" }}>
             <Link className="btn btn-primary" href="/tools/quote/">
               Request fabrication quote
             </Link>
-          )}
+            <Link className="btn btn-ghost" href="/tools/estimator/">
+              Add in package estimator
+            </Link>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+
+  if (embedded) {
+    return (
+      <div className="estimator-fab">
+        {controls}
+        {summary}
+      </div>
+    );
+  }
+
+  return (
+    <div className="fab-playground">
+      <div className="fab-playground__grid">
+        <div className="fab-playground__visual">
+          <p className="eyebrow">Live shop floor preview</p>
+          <h2 className="fab-playground__title">{assemblyType || "Custom part"}</h2>
+          <FabShapePreview
+            assemblyType={assemblyType}
+            lengthMm={lengthMm}
+            widthMm={widthMm}
+            thicknessMm={thicknessMm}
+            holes={holes}
+            bends={bends}
+            weldMm={weldMm}
+            pulseKey={pulseKey}
+          />
+          <p className="fab-playground__hint">
+            Drag the sliders — the blank, holes and weld marks update as you size the part.
+          </p>
+        </div>
+        <div className="fab-playground__controls panel">
+          <p className="eyebrow">Dial in the part</p>
+          <h3 className="fab-playground__controls-title">Interactive sizing</h3>
+          {controls}
+          {summary}
         </div>
       </div>
     </div>

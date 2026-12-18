@@ -80,7 +80,11 @@ export const QUOTE_FAQS: FaqItem[] = [
 export const MS_FAB_FAQS: FaqItem[] = [
   {
     q: "What can I design in the MS fabrication builder?",
-    a: "Common L, Z and plate-style fabrications in MS or stainless options — adjust blank size, thickness, holes, bends and weld length for an indicative cost.",
+    a: "Common L, Z and plate-style fabrications in MS or stainless options — drag blank size, thickness, holes, bends and weld length while a live steel preview updates, then read the indicative cost.",
+  },
+  {
+    q: "How does the live preview work?",
+    a: "Choosing an assembly and moving the sliders redraws an L, Z or plate blank with hole punches, bend marks and weld indication so you can feel the part before requesting a quote.",
   },
   {
     q: "Is the builder price a workshop quotation?",
@@ -88,7 +92,7 @@ export const MS_FAB_FAQS: FaqItem[] = [
   },
   {
     q: "Which inputs change the price most?",
-    a: "Thickness, blank area (material weight), hole count, bend count, weld length and coating usually drive the piece rate.",
+    a: "Thickness, blank area (material weight), hole count, bend count, weld length and coating usually drive the piece rate. Watch the cost bars move as you tweak.",
   },
   {
     q: "Can Shebi fabricate from my shop drawings?",
@@ -96,6 +100,6 @@ export const MS_FAB_FAQS: FaqItem[] = [
   },
   {
     q: "Do you supply only fabricated brackets or full cladding packages?",
-    a: "Both. Many clients combine custom brackets with catalog fasteners, anchors and panel systems in one Shebi package.",
+    a: "Both. Many clients combine custom brackets with catalog fasteners, anchors and panel systems — add this fab line into the package estimator when you want a mixed total.",
   },
 ];
