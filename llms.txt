@@ -27,10 +27,33 @@
 - [Careers](https://shebienterprises.com/careers/): Hiring
 
 ## Products catalog notes
-- Full product sitemap: https://shebienterprises.com/products/sitemap.xml
-- Trades include fasteners, brackets, stone cladding, glazing, ACP, anchors, metalwork and consumables
+- Sitemap index: https://shebienterprises.com/sitemap.xml
+- Site pages sitemap: https://shebienterprises.com/sitemap-pages.xml
+- Full product sitemap (trades, categories, item guides, tools, systems): https://shebienterprises.com/products/sitemap.xml
 - Catalog prices are indicative for planning; request a formal quote for project rates
-- System pages: /products/systems/acp/, /products/systems/glazing/, /products/systems/stone/
+
+### Product tools
+- [Products Catalog](https://shebienterprises.com/products/)
+- [Price Estimator](https://shebienterprises.com/products/tools/estimator/)
+- [MS Fabrication Builder](https://shebienterprises.com/products/tools/ms-fabrication/)
+- [Custom Product Quote](https://shebienterprises.com/products/tools/quote/)
+
+### System libraries
+- [ACP Systems](https://shebienterprises.com/products/systems/acp/)
+- [Glazing Systems](https://shebienterprises.com/products/systems/glazing/)
+- [Stone Cladding Systems](https://shebienterprises.com/products/systems/stone/)
+
+### Trade hubs
+- [Fasteners](https://shebienterprises.com/products/fasteners/)
+- [Brackets](https://shebienterprises.com/products/brackets/)
+- [Stone Cladding Products](https://shebienterprises.com/products/stone-cladding/)
+- [Glazing Products](https://shebienterprises.com/products/glazing/)
+- [Fixings](https://shebienterprises.com/products/fixings/)
+- [Metalwork](https://shebienterprises.com/products/metalwork/)
+- [Anchors](https://shebienterprises.com/products/anchors/)
+- [ACP Products](https://shebienterprises.com/products/acp/)
+- [Consumables](https://shebienterprises.com/products/consumables/)
+- [Finishes & Access](https://shebienterprises.com/products/finishes-access/)
 
 ## Services
 
