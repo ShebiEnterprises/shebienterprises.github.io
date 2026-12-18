@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { inr } from "@/lib/format";
 import type { CatalogItem } from "@/lib/types";
 
@@ -24,16 +24,21 @@ export function EstimatorTool({ items }: Props) {
   const [wastage, setWastage] = useState(5);
   const [freight, setFreight] = useState(3);
   const [gst, setGst] = useState(18);
+  const [visible, setVisible] = useState(12);
+
+  useEffect(() => {
+    setVisible(12);
+  }, [q]);
 
   const matches = useMemo(() => {
     const query = q.trim().toLowerCase();
-    if (!query) return items.slice(0, 8);
-    return items
-      .filter((i) =>
-        `${i.item} ${i.trade} ${i.category}`.toLowerCase().includes(query),
-      )
-      .slice(0, 12);
+    if (!query) return items;
+    return items.filter((i) =>
+      `${i.item} ${i.trade} ${i.category}`.toLowerCase().includes(query),
+    );
   }, [items, q]);
+
+  const visibleMatches = matches.slice(0, visible);
 
   function addItem(item: CatalogItem) {
     if (item.pricing.shebiPrice == null) return;
@@ -70,8 +75,8 @@ export function EstimatorTool({ items }: Props) {
           />
         </label>
       </div>
-      <div className="item-grid" style={{ marginBottom: "1.25rem" }}>
-        {matches.map((item) => (
+      <div className="item-grid" style={{ marginBottom: "0.75rem" }}>
+        {visibleMatches.map((item) => (
           <button
             key={item.path}
             type="button"
@@ -86,6 +91,20 @@ export function EstimatorTool({ items }: Props) {
           </button>
         ))}
       </div>
+      {visible < matches.length && (
+        <div className="pager" style={{ marginBottom: "1.25rem" }}>
+          <p className="muted">
+            Showing {visibleMatches.length} of {matches.length} products
+          </p>
+          <button
+            type="button"
+            className="pager__btn"
+            onClick={() => setVisible((n) => n + 24)}
+          >
+            Load more
+          </button>
+        </div>
+      )}
 
       <div className="form-grid">
         <label className="field">
