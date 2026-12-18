@@ -8,6 +8,7 @@ import {
   getItemsForCategory,
   getTrade,
 } from "@/lib/data";
+import { inr } from "@/lib/format";
 import { productOg } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -82,6 +83,7 @@ export default async function CategoryPage({
                 <span>{item.skuCount} variants</span>
               </div>
               <h3>{item.item}</h3>
+              <p>From {inr(item.pricing.shebiPrice)}</p>
             </Link>
           ))}
         </div>

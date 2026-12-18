@@ -30,9 +30,10 @@ export async function generateMetadata({
   const item = getItem(trade, category, itemSlug);
   if (!item) return {};
   const what = item.useCases[0] || item.item;
+  const fromPrice = inr(item.pricing.shebiPrice);
   return productOg({
     title: `${item.item} supplier pricing Mumbai`,
-    description: `${what} Indicative from ${inr(item.pricing.shebiPrice)} per ${item.unit}. Choose grade and size, then request a formal quote.`,
+    description: `${what} Indicative from ${fromPrice} per ${item.unit} (lowest variant). Choose grade and size, then request a formal quote.`,
     path: item.path,
   });
 }
@@ -49,6 +50,8 @@ export default async function ItemPage({
 
   const skus = getSkusForItem(tradeSlug, categorySlug, itemSlug);
 
+  const low = item.pricing.shebiPrice;
+  const high = item.pricing.shebiMax ?? item.pricing.shebiPrice;
   const productLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -57,9 +60,11 @@ export default async function ItemPage({
     brand: { "@type": "Brand", name: "Shebi Enterprises" },
     category: `${item.trade} / ${item.category}`,
     offers: {
-      "@type": "Offer",
+      "@type": "AggregateOffer",
       priceCurrency: "INR",
-      price: item.pricing.shebiPrice,
+      lowPrice: low,
+      highPrice: high,
+      offerCount: item.skuCount,
       availability: "https://schema.org/InStock",
       url: absoluteUrl(item.path),
       priceValidUntil: "2027-12-31",

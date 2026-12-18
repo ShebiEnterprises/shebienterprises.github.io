@@ -246,8 +246,9 @@ def faqs_for_item(
         {
             "q": f"What is the catalog price for {item}?",
             "a": (
-                "The price shown is an indicative Shebi Enterprises rate for planning only. "
-                "Final quotation depends on quantity, finish, brand, destination and current mill/import rates."
+                "The “from” price is the lowest indicative Shebi Enterprises rate among listed variants. "
+                "Other grades and sizes may cost more. Final quotation depends on quantity, finish, brand, "
+                "destination and current mill/import rates."
             ),
         },
         {
@@ -509,6 +510,7 @@ def main():
                 "mins": [],
                 "avgs": [],
                 "maxs": [],
+                "shebis": [],
                 "materials": set(),
                 "grades": set(),
                 "finishes": set(),
@@ -523,6 +525,8 @@ def main():
             agg["avgs"].append(pricing["marketAvg"])
         if pricing["marketMax"] is not None:
             agg["maxs"].append(pricing["marketMax"])
+        if pricing["shebiPrice"] is not None:
+            agg["shebis"].append(pricing["shebiPrice"])
         for field, bag in (
             ("material", "materials"),
             ("grade", "grades"),
@@ -541,6 +545,9 @@ def main():
         lo = min(agg["mins"]) if agg["mins"] else None
         mid = (sum(agg["avgs"]) / len(agg["avgs"])) if agg["avgs"] else None
         hi = max(agg["maxs"]) if agg["maxs"] else None
+        # "From" price = lowest variant Shebi rate (not the most expensive SKU).
+        shebi_from = min(agg["shebis"]) if agg["shebis"] else shebi(hi)
+        shebi_to = max(agg["shebis"]) if agg["shebis"] else shebi_from
         if mid is not None:
             mid = round(mid, 2)
         materials = sorted(agg["materials"])
@@ -560,7 +567,8 @@ def main():
                     "marketMin": lo,
                     "marketAvg": mid,
                     "marketMax": hi,
-                    "shebiPrice": shebi(hi),
+                    "shebiPrice": shebi_from,
+                    "shebiMax": shebi_to,
                     "currency": "INR",
                     "confidence": "low_proxy",
                     "status": "indicative",
