@@ -11,9 +11,9 @@ export function QuoteForm() {
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    const subject = encodeURIComponent(`Product quote request — ${project || "Shebi catalog"}`);
+    const subject = encodeURIComponent(`Product quote request - ${project || "Shebi catalog"}`);
     const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nProject: ${project}\n\nRequirements:\n${details}\n\n— Sent from shebienterprises.com/products/tools/quote/`,
+      `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nProject: ${project}\n\nRequirements:\n${details}\n\n- Sent from shebienterprises.com/products/tools/quote/`,
     );
     window.location.href = `mailto:info@shebienterprises.com?subject=${subject}&body=${body}`;
   }

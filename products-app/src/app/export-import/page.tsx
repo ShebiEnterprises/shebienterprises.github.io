@@ -67,7 +67,7 @@ export default function ExportImportPage() {
         <h1>International export &amp; import</h1>
         <p>
           Everything buyers and project teams need to move façade fasteners, brackets, ACP,
-          glazing accessories and custom fabrication across borders — documents, clearance
+          glazing accessories and custom fabrication across borders - documents, clearance
           certificates, Incoterms, packing and the step-by-step process.
         </p>
         <div className="catalog-hero__actions">
@@ -110,7 +110,7 @@ export default function ExportImportPage() {
             <h3>Import into your market</h3>
             <p>
               Use this guide with your destination broker for duty, licences, standards evidence
-              and port release — Shebi supplies the supporting certificate pack.
+              and port release - Shebi supplies the supporting certificate pack.
             </p>
           </div>
           <div className="trade-card">
@@ -176,7 +176,7 @@ export default function ExportImportPage() {
       </section>
 
       <section className="section" id="process">
-        <h2>Export process — start to site</h2>
+        <h2>Export process - start to site</h2>
         <ol className="export-steps">
           {PROCESS_STEPS.map((s) => (
             <li key={s.title}>
@@ -208,7 +208,7 @@ export default function ExportImportPage() {
         </div>
         <p className="muted" style={{ marginTop: "1rem" }}>
           Disclaimer: Requirements vary by country, carrier and product. This page is planning
-          guidance — your CHA/customs broker and Shebi will confirm the final document list on the
+          guidance - your CHA/customs broker and Shebi will confirm the final document list on the
           export quote.
         </p>
       </section>

@@ -1,7 +1,7 @@
 import type { Pricing } from "./types";
 
 export function inr(value: number | null | undefined): string {
-  if (value == null || Number.isNaN(value)) return "—";
+  if (value == null || Number.isNaN(value)) return "-";
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",

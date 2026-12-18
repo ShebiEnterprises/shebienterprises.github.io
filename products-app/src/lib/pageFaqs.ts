@@ -3,7 +3,7 @@ import type { FaqItem } from "@/components/FaqSection";
 export const HOME_FAQS: FaqItem[] = [
   {
     q: "What is the Shebi Products catalog?",
-    a: "It is Shebi Enterprises’ online supply library for façade, cladding and fabrication materials — fasteners, brackets, ACP, glazing, stone and more — with indicative Mumbai pricing for BOQ planning.",
+    a: "It is Shebi Enterprises’ online supply library for façade, cladding and fabrication materials - fasteners, brackets, ACP, glazing, stone and more - with indicative Mumbai pricing for BOQ planning.",
   },
   {
     q: "Are the prices on this site final tender rates?",
@@ -50,7 +50,7 @@ export const ESTIMATOR_FAQS: FaqItem[] = [
   },
   {
     q: "Do wastage and freight percentages apply to every project?",
-    a: "They are editable defaults for planning. Your project may need different allowances — confirm with Shebi on the formal quote.",
+    a: "They are editable defaults for planning. Your project may need different allowances - confirm with Shebi on the formal quote.",
   },
 ];
 
@@ -80,7 +80,7 @@ export const QUOTE_FAQS: FaqItem[] = [
 export const MS_FAB_FAQS: FaqItem[] = [
   {
     q: "What can I design in the MS fabrication builder?",
-    a: "Common L, Z and plate-style fabrications in MS or stainless options — drag blank size, thickness, holes, bends and weld length while a live steel preview updates, then read the indicative cost.",
+    a: "Common L, Z and plate-style fabrications in MS or stainless options - drag blank size, thickness, holes, bends and weld length while a live steel preview updates, then read the indicative cost.",
   },
   {
     q: "How does the live preview work?",
@@ -100,6 +100,6 @@ export const MS_FAB_FAQS: FaqItem[] = [
   },
   {
     q: "Do you supply only fabricated brackets or full cladding packages?",
-    a: "Both. Many clients combine custom brackets with catalog fasteners, anchors and panel systems — add this fab line into the package estimator when you want a mixed total.",
+    a: "Both. Many clients combine custom brackets with catalog fasteners, anchors and panel systems - add this fab line into the package estimator when you want a mixed total.",
   },
 ];

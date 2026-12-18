@@ -5,7 +5,7 @@
     "name": "Accessories & consumables",
     "slug": "accessories-consumables",
     "count": 120,
-    "description": "Accessories & consumables products for acp — used for ventilated cladding, signage panels and rainscreen packages.",
+    "description": "Accessories & consumables products for acp - used for ventilated cladding, signage panels and rainscreen packages.",
     "faqs": [
       {
         "q": "What is included under Accessories & consumables?",
@@ -13,7 +13,7 @@
       },
       {
         "q": "Where is accessories & consumables used?",
-        "a": "Within acp packages — typically for ventilated cladding, signage panels and rainscreen packages. Choose the product that matches the fixing schedule or BOQ description."
+        "a": "Within acp packages - typically for ventilated cladding, signage panels and rainscreen packages. Choose the product that matches the fixing schedule or BOQ description."
       },
       {
         "q": "How do I compare options in Accessories & consumables?",
@@ -35,7 +35,7 @@
     "name": "Panels & subframe",
     "slug": "panels-subframe",
     "count": 59,
-    "description": "Panels & subframe products for acp — used for ventilated cladding, signage panels and rainscreen packages.",
+    "description": "Panels & subframe products for acp - used for ventilated cladding, signage panels and rainscreen packages.",
     "faqs": [
       {
         "q": "What is included under Panels & subframe?",
@@ -43,7 +43,7 @@
       },
       {
         "q": "Where is panels & subframe used?",
-        "a": "Within acp packages — typically for ventilated cladding, signage panels and rainscreen packages. Choose the product that matches the fixing schedule or BOQ description."
+        "a": "Within acp packages - typically for ventilated cladding, signage panels and rainscreen packages. Choose the product that matches the fixing schedule or BOQ description."
       },
       {
         "q": "How do I compare options in Panels & subframe?",
@@ -65,7 +65,7 @@
     "name": "Mechanical anchors",
     "slug": "mechanical-anchors",
     "count": 160,
-    "description": "Mechanical anchors products for anchors — used for bracket base plates, stone supports and structural attachments on site.",
+    "description": "Mechanical anchors products for anchors - used for bracket base plates, stone supports and structural attachments on site.",
     "faqs": [
       {
         "q": "What is included under Mechanical anchors?",
@@ -73,7 +73,7 @@
       },
       {
         "q": "Where is mechanical anchors used?",
-        "a": "Within anchors packages — typically for bracket base plates, stone supports and structural attachments on site. Choose the product that matches the fixing schedule or BOQ description."
+        "a": "Within anchors packages - typically for bracket base plates, stone supports and structural attachments on site. Choose the product that matches the fixing schedule or BOQ description."
       },
       {
         "q": "How do I compare options in Mechanical anchors?",
@@ -95,7 +95,7 @@
     "name": "Chemical anchoring",
     "slug": "chemical-anchoring",
     "count": 30,
-    "description": "Chemical anchoring products for anchors — used for bracket base plates, stone supports and structural attachments on site.",
+    "description": "Chemical anchoring products for anchors - used for bracket base plates, stone supports and structural attachments on site.",
     "faqs": [
       {
         "q": "What is included under Chemical anchoring?",
@@ -103,7 +103,7 @@
       },
       {
         "q": "Where is chemical anchoring used?",
-        "a": "Within anchors packages — typically for bracket base plates, stone supports and structural attachments on site. Choose the product that matches the fixing schedule or BOQ description."
+        "a": "Within anchors packages - typically for bracket base plates, stone supports and structural attachments on site. Choose the product that matches the fixing schedule or BOQ description."
       },
       {
         "q": "How do I compare options in Chemical anchoring?",
@@ -125,7 +125,7 @@
     "name": "Façade / stone brackets",
     "slug": "facade-stone-brackets",
     "count": 2240,
-    "description": "Façade / stone brackets products for brackets — used for stone kerf support, ACP cassette hangers, curtain-wall cleats and custom MS/SS fabricated supports.",
+    "description": "Façade / stone brackets products for brackets - used for stone kerf support, ACP cassette hangers, curtain-wall cleats and custom MS/SS fabricated supports.",
     "faqs": [
       {
         "q": "What is included under Façade / stone brackets?",
@@ -133,7 +133,7 @@
       },
       {
         "q": "Where is façade / stone brackets used?",
-        "a": "Within brackets packages — typically for stone kerf support, ACP cassette hangers, curtain-wall cleats and custom MS/SS fabricated supports. Choose the product that matches the fixing schedule or BOQ description."
+        "a": "Within brackets packages - typically for stone kerf support, ACP cassette hangers, curtain-wall cleats and custom MS/SS fabricated supports. Choose the product that matches the fixing schedule or BOQ description."
       },
       {
         "q": "How do I compare options in Façade / stone brackets?",
@@ -155,7 +155,7 @@
     "name": "Sealants & adhesives",
     "slug": "sealants-adhesives",
     "count": 90,
-    "description": "Sealants & adhesives products for consumables — used for weather sealing, bonding, chemical anchoring and finishing details.",
+    "description": "Sealants & adhesives products for consumables - used for weather sealing, bonding, chemical anchoring and finishing details.",
     "faqs": [
       {
         "q": "What is included under Sealants & adhesives?",
@@ -163,7 +163,7 @@
       },
       {
         "q": "Where is sealants & adhesives used?",
-        "a": "Within consumables packages — typically for weather sealing, bonding, chemical anchoring and finishing details. Choose the product that matches the fixing schedule or BOQ description."
+        "a": "Within consumables packages - typically for weather sealing, bonding, chemical anchoring and finishing details. Choose the product that matches the fixing schedule or BOQ description."
       },
       {
         "q": "How do I compare options in Sealants & adhesives?",
@@ -185,7 +185,7 @@
     "name": "Carbon steel / coated",
     "slug": "carbon-steel-coated",
     "count": 1660,
-    "description": "Carbon steel / coated products for fasteners — used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works.",
+    "description": "Carbon steel / coated products for fasteners - used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works.",
     "faqs": [
       {
         "q": "What is included under Carbon steel / coated?",
@@ -193,7 +193,7 @@
       },
       {
         "q": "Where is carbon steel / coated used?",
-        "a": "Within fasteners packages — typically for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Choose the product that matches the fixing schedule or BOQ description."
+        "a": "Within fasteners packages - typically for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Choose the product that matches the fixing schedule or BOQ description."
       },
       {
         "q": "How do I compare options in Carbon steel / coated?",
@@ -215,7 +215,7 @@
     "name": "Bolts & screws",
     "slug": "bolts-screws",
     "count": 830,
-    "description": "Bolts & screws products for fasteners — used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works.",
+    "description": "Bolts & screws products for fasteners - used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works.",
     "faqs": [
       {
         "q": "What is included under Bolts & screws?",
@@ -223,7 +223,7 @@
       },
       {
         "q": "Where is bolts & screws used?",
-        "a": "Within fasteners packages — typically for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Choose the product that matches the fixing schedule or BOQ description."
+        "a": "Within fasteners packages - typically for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Choose the product that matches the fixing schedule or BOQ description."
       },
       {
         "q": "How do I compare options in Bolts & screws?",
@@ -245,7 +245,7 @@
     "name": "Blind rivets",
     "slug": "blind-rivets",
     "count": 486,
-    "description": "Blind rivets products for fasteners — used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works.",
+    "description": "Blind rivets products for fasteners - used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works.",
     "faqs": [
       {
         "q": "What is included under Blind rivets?",
@@ -253,7 +253,7 @@
       },
       {
         "q": "Where is blind rivets used?",
-        "a": "Within fasteners packages — typically for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Choose the product that matches the fixing schedule or BOQ description."
+        "a": "Within fasteners packages - typically for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Choose the product that matches the fixing schedule or BOQ description."
       },
       {
         "q": "How do I compare options in Blind rivets?",
@@ -275,7 +275,7 @@
     "name": "Self drilling / tapping screws",
     "slug": "self-drilling-tapping-screws",
     "count": 384,
-    "description": "Self drilling / tapping screws products for fasteners — used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works.",
+    "description": "Self drilling / tapping screws products for fasteners - used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works.",
     "faqs": [
       {
         "q": "What is included under Self drilling / tapping screws?",
@@ -283,7 +283,7 @@
       },
       {
         "q": "Where is self drilling / tapping screws used?",
-        "a": "Within fasteners packages — typically for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Choose the product that matches the fixing schedule or BOQ description."
+        "a": "Within fasteners packages - typically for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Choose the product that matches the fixing schedule or BOQ description."
       },
       {
         "q": "How do I compare options in Self drilling / tapping screws?",
@@ -305,7 +305,7 @@
     "name": "Threaded rods",
     "slug": "threaded-rods",
     "count": 96,
-    "description": "Threaded rods products for fasteners — used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works.",
+    "description": "Threaded rods products for fasteners - used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works.",
     "faqs": [
       {
         "q": "What is included under Threaded rods?",
@@ -313,7 +313,7 @@
       },
       {
         "q": "Where is threaded rods used?",
-        "a": "Within fasteners packages — typically for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Choose the product that matches the fixing schedule or BOQ description."
+        "a": "Within fasteners packages - typically for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Choose the product that matches the fixing schedule or BOQ description."
       },
       {
         "q": "How do I compare options in Threaded rods?",
@@ -335,7 +335,7 @@
     "name": "Nuts",
     "slug": "nuts",
     "count": 80,
-    "description": "Nuts products for fasteners — used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works.",
+    "description": "Nuts products for fasteners - used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works.",
     "faqs": [
       {
         "q": "What is included under Nuts?",
@@ -343,7 +343,7 @@
       },
       {
         "q": "Where is nuts used?",
-        "a": "Within fasteners packages — typically for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Choose the product that matches the fixing schedule or BOQ description."
+        "a": "Within fasteners packages - typically for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Choose the product that matches the fixing schedule or BOQ description."
       },
       {
         "q": "How do I compare options in Nuts?",
@@ -365,7 +365,7 @@
     "name": "Washers",
     "slug": "washers",
     "count": 64,
-    "description": "Washers products for fasteners — used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works.",
+    "description": "Washers products for fasteners - used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works.",
     "faqs": [
       {
         "q": "What is included under Washers?",
@@ -373,7 +373,7 @@
       },
       {
         "q": "Where is washers used?",
-        "a": "Within fasteners packages — typically for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Choose the product that matches the fixing schedule or BOQ description."
+        "a": "Within fasteners packages - typically for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Choose the product that matches the fixing schedule or BOQ description."
       },
       {
         "q": "How do I compare options in Washers?",
@@ -395,7 +395,7 @@
     "name": "Services / consumables",
     "slug": "services-consumables",
     "count": 12,
-    "description": "Services / consumables products for finishes & access — used for coating, protection and site finishing of metal and cladding packages.",
+    "description": "Services / consumables products for finishes & access - used for coating, protection and site finishing of metal and cladding packages.",
     "faqs": [
       {
         "q": "What is included under Services / consumables?",
@@ -403,7 +403,7 @@
       },
       {
         "q": "Where is services / consumables used?",
-        "a": "Within finishes & access packages — typically for coating, protection and site finishing of metal and cladding packages. Choose the product that matches the fixing schedule or BOQ description."
+        "a": "Within finishes & access packages - typically for coating, protection and site finishing of metal and cladding packages. Choose the product that matches the fixing schedule or BOQ description."
       },
       {
         "q": "How do I compare options in Services / consumables?",
@@ -425,7 +425,7 @@
     "name": "Special fasteners",
     "slug": "special-fasteners",
     "count": 216,
-    "description": "Special fasteners products for fixings — used for transferring cladding loads to concrete or steel back-up walls.",
+    "description": "Special fasteners products for fixings - used for transferring cladding loads to concrete or steel back-up walls.",
     "faqs": [
       {
         "q": "What is included under Special fasteners?",
@@ -433,7 +433,7 @@
       },
       {
         "q": "Where is special fasteners used?",
-        "a": "Within fixings packages — typically for transferring cladding loads to concrete or steel back-up walls. Choose the product that matches the fixing schedule or BOQ description."
+        "a": "Within fixings packages - typically for transferring cladding loads to concrete or steel back-up walls. Choose the product that matches the fixing schedule or BOQ description."
       },
       {
         "q": "How do I compare options in Special fasteners?",
@@ -455,7 +455,7 @@
     "name": "Hardware & accessories",
     "slug": "hardware-accessories",
     "count": 175,
-    "description": "Hardware & accessories products for glazing — used for unitised and stick curtain walls, canopies, glass doors and façade weather sealing.",
+    "description": "Hardware & accessories products for glazing - used for unitised and stick curtain walls, canopies, glass doors and façade weather sealing.",
     "faqs": [
       {
         "q": "What is included under Hardware & accessories?",
@@ -463,7 +463,7 @@
       },
       {
         "q": "Where is hardware & accessories used?",
-        "a": "Within glazing packages — typically for unitised and stick curtain walls, canopies, glass doors and façade weather sealing. Choose the product that matches the fixing schedule or BOQ description."
+        "a": "Within glazing packages - typically for unitised and stick curtain walls, canopies, glass doors and façade weather sealing. Choose the product that matches the fixing schedule or BOQ description."
       },
       {
         "q": "How do I compare options in Hardware & accessories?",
@@ -485,7 +485,7 @@
     "name": "Glass types",
     "slug": "glass-types",
     "count": 144,
-    "description": "Glass types products for glazing — used for unitised and stick curtain walls, canopies, glass doors and façade weather sealing.",
+    "description": "Glass types products for glazing - used for unitised and stick curtain walls, canopies, glass doors and façade weather sealing.",
     "faqs": [
       {
         "q": "What is included under Glass types?",
@@ -493,7 +493,7 @@
       },
       {
         "q": "Where is glass types used?",
-        "a": "Within glazing packages — typically for unitised and stick curtain walls, canopies, glass doors and façade weather sealing. Choose the product that matches the fixing schedule or BOQ description."
+        "a": "Within glazing packages - typically for unitised and stick curtain walls, canopies, glass doors and façade weather sealing. Choose the product that matches the fixing schedule or BOQ description."
       },
       {
         "q": "How do I compare options in Glass types?",
@@ -515,7 +515,7 @@
     "name": "Profiles & sections",
     "slug": "profiles-sections",
     "count": 192,
-    "description": "Profiles & sections products for metalwork — used for subframes, flashings, framing and fabricated accessories.",
+    "description": "Profiles & sections products for metalwork - used for subframes, flashings, framing and fabricated accessories.",
     "faqs": [
       {
         "q": "What is included under Profiles & sections?",
@@ -523,7 +523,7 @@
       },
       {
         "q": "Where is profiles & sections used?",
-        "a": "Within metalwork packages — typically for subframes, flashings, framing and fabricated accessories. Choose the product that matches the fixing schedule or BOQ description."
+        "a": "Within metalwork packages - typically for subframes, flashings, framing and fabricated accessories. Choose the product that matches the fixing schedule or BOQ description."
       },
       {
         "q": "How do I compare options in Profiles & sections?",
@@ -545,7 +545,7 @@
     "name": "Natural stone",
     "slug": "natural-stone",
     "count": 360,
-    "description": "Natural stone products for stone cladding — used for granite, marble and limestone cladding on high-rise and commercial envelopes.",
+    "description": "Natural stone products for stone cladding - used for granite, marble and limestone cladding on high-rise and commercial envelopes.",
     "faqs": [
       {
         "q": "What is included under Natural stone?",
@@ -553,7 +553,7 @@
       },
       {
         "q": "Where is natural stone used?",
-        "a": "Within stone cladding packages — typically for granite, marble and limestone cladding on high-rise and commercial envelopes. Choose the product that matches the fixing schedule or BOQ description."
+        "a": "Within stone cladding packages - typically for granite, marble and limestone cladding on high-rise and commercial envelopes. Choose the product that matches the fixing schedule or BOQ description."
       },
       {
         "q": "How do I compare options in Natural stone?",
@@ -575,7 +575,7 @@
     "name": "Mechanical fixing",
     "slug": "mechanical-fixing",
     "count": 264,
-    "description": "Mechanical fixing products for stone cladding — used for granite, marble and limestone cladding on high-rise and commercial envelopes.",
+    "description": "Mechanical fixing products for stone cladding - used for granite, marble and limestone cladding on high-rise and commercial envelopes.",
     "faqs": [
       {
         "q": "What is included under Mechanical fixing?",
@@ -583,7 +583,7 @@
       },
       {
         "q": "Where is mechanical fixing used?",
-        "a": "Within stone cladding packages — typically for granite, marble and limestone cladding on high-rise and commercial envelopes. Choose the product that matches the fixing schedule or BOQ description."
+        "a": "Within stone cladding packages - typically for granite, marble and limestone cladding on high-rise and commercial envelopes. Choose the product that matches the fixing schedule or BOQ description."
       },
       {
         "q": "How do I compare options in Mechanical fixing?",

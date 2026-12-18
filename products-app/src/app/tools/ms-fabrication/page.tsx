@@ -8,7 +8,7 @@ import { productOg } from "@/lib/seo";
 export const metadata = productOg({
   title: "Custom MS fabrication builder",
   description:
-    "Interactive 3D MS and SS bracket and plate costing — orbit the part, drag holes and size knobs, and get indicative fabrication pricing.",
+    "Interactive 3D MS and SS bracket and plate costing - orbit the part, drag holes and size knobs, and get indicative fabrication pricing.",
   path: "/tools/ms-fabrication/",
 });
 

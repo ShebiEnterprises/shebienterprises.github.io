@@ -223,7 +223,7 @@ def faqs_for_item(
         {
             "q": f"Where is {item} used on a project?",
             "a": (
-                f"Typical use is within {trade.lower()} packages — {blurb['used']}. "
+                f"Typical use is within {trade.lower()} packages - {blurb['used']}. "
                 f"Exact placement follows the façade consultant or structural engineer’s fixing schedule "
                 f"and approved shop drawings."
             ),
@@ -353,7 +353,7 @@ def faqs_for_category(trade: str, category: str, count: int, item_names: list[st
         {
             "q": f"Where is {category.lower()} used?",
             "a": (
-                f"Within {trade.lower()} packages — typically for {blurb['used']}. "
+                f"Within {trade.lower()} packages - typically for {blurb['used']}. "
                 f"Choose the product that matches the fixing schedule or BOQ description."
             ),
         },
@@ -633,7 +633,7 @@ def main():
                     "slug": slugify(category),
                     "count": count,
                     "description": (
-                        f"{category} products for {trade.lower()} — used for {blurb['used']}."
+                        f"{category} products for {trade.lower()} - used for {blurb['used']}."
                     ),
                     "faqs": faqs_for_category(trade, category, count, item_names),
                 }

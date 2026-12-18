@@ -117,7 +117,7 @@ export default async function ItemPage({
         <h1>{item.item}</h1>
         <p>
           Supply guide with {item.skuCount} commercial variants. Filter specs below
-          to see pricing for each SKU — confirm on formal quote.
+          to see pricing for each SKU - confirm on formal quote.
         </p>
         <div className="catalog-hero__actions">
           <Link href="/tools/quote/" className="btn btn-primary">

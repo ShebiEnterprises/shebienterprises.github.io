@@ -411,7 +411,7 @@ function BracketScene({
   useFrame(({ clock }) => {
     if (!groupRef.current || dragRef.current.type !== "orbit") return;
     if (controlsRef.current && (controlsRef.current as unknown as { _isDragging?: boolean })) {
-      // keep still while orbiting — OrbitControls handles rotation
+      // keep still while orbiting - OrbitControls handles rotation
     }
     groupRef.current.position.y = Math.sin(clock.elapsedTime * 0.8) * 0.015;
   });
