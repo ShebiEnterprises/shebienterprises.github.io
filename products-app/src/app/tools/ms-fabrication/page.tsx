@@ -8,7 +8,7 @@ import { productOg } from "@/lib/seo";
 export const metadata = productOg({
   title: "Custom MS fabrication builder",
   description:
-    "Interactive MS and SS bracket and plate costing — drag sizes, watch the live preview, and get indicative fabrication pricing.",
+    "Interactive 3D MS and SS bracket and plate costing — orbit the part, drag holes and size knobs, and get indicative fabrication pricing.",
   path: "/tools/ms-fabrication/",
 });
 
@@ -26,8 +26,8 @@ export default function MsFabPage() {
         <p className="eyebrow">Shebi Enterprises · Workshop tool</p>
         <h1>Shape it. Price it. Quote it.</h1>
         <p>
-          Pick an L, Z or plate, drag blank size, holes and bends, and watch the
-          steel preview and indicative piece rate update live.
+          Pick an L, Z or plate, orbit the 3D blank, drag gold knobs to size it,
+          place holes by hand, and watch the indicative piece rate update live.
         </p>
         <div className="catalog-hero__actions">
           <a href="#fab-builder" className="btn btn-primary">

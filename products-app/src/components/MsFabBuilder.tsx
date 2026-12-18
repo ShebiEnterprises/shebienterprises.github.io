@@ -1,9 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
-import { FabShapePreview } from "@/components/FabShapePreview";
+import { defaultFabHoles, type FabHole } from "@/lib/fabPreview";
 import { inr, shebiFromMax } from "@/lib/format";
+
+const FabShapePreview = dynamic(
+  () => import("@/components/FabShapePreview").then((m) => m.FabShapePreview),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="fab-preview__stage fab-preview__stage--3d">
+        <div className="fab-preview__loading">Loading 3D preview…</div>
+      </div>
+    ),
+  },
+);
 
 export type FabTemplate = {
   assemblyType: string;
@@ -71,7 +84,10 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
   const [widthMm, setWidthMm] = useState(n(defaults.blankWidthMm, 100));
   const [thicknessMm, setThicknessMm] = useState(n(defaults.thicknessMm, 5));
   const [extraPct, setExtraPct] = useState(n(defaults.extraAreaPct, 0.1));
-  const [holes, setHoles] = useState(n(defaults.holeCount, 2));
+  const [fabHoles, setFabHoles] = useState<FabHole[]>(() =>
+    defaultFabHoles(n(defaults.holeCount, 2), uniqueTypes[0] || ""),
+  );
+  const holes = fabHoles.length;
   const [bends, setBends] = useState(n(defaults.bendCount, 2));
   const [weldMm, setWeldMm] = useState(n(defaults.weldLengthMm, 80));
   const [qty, setQty] = useState(n(defaults.qty, 10));
@@ -89,7 +105,17 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
 
   useEffect(() => {
     setPulseKey((k) => k + 1);
-  }, [lengthMm, widthMm, thicknessMm, holes, bends, weldMm, assemblyType, materialKey]);
+  }, [lengthMm, widthMm, thicknessMm, holes, bends, weldMm, assemblyType, materialKey, fabHoles]);
+
+  function setHoleCount(count: number) {
+    const next = Math.max(0, Math.min(12, Math.round(count)));
+    setFabHoles((prev) => {
+      if (next === prev.length) return prev;
+      if (next < prev.length) return prev.slice(0, next);
+      const extras = defaultFabHoles(next, assemblyType).slice(prev.length);
+      return [...prev, ...extras.map((h, i) => ({ ...h, id: `h-${Date.now()}-${i}` }))];
+    });
+  }
 
   const result = useMemo(() => {
     const extra = extraPct > 1 ? extraPct / 100 : extraPct;
@@ -170,7 +196,7 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
     setWidthMm(n(nd.blankWidthMm, 100));
     setThicknessMm(n(nd.thicknessMm, 5));
     setExtraPct(n(nd.extraAreaPct, 0.1));
-    setHoles(n(nd.holeCount, 2));
+    setFabHoles(defaultFabHoles(n(nd.holeCount, 2), type));
     setBends(n(nd.bendCount, 2));
     setWeldMm(n(nd.weldLengthMm, 80));
     setQty(n(nd.qty, 10));
@@ -327,7 +353,7 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
             max={12}
             step={1}
             value={holes}
-            onChange={(e) => setHoles(+e.target.value)}
+            onChange={(e) => setHoleCount(+e.target.value)}
           />
         </label>
         <label className="field fab-slider">
@@ -487,13 +513,16 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
             lengthMm={lengthMm}
             widthMm={widthMm}
             thicknessMm={thicknessMm}
-            holes={holes}
+            holes={fabHoles}
             bends={bends}
             weldMm={weldMm}
-            pulseKey={pulseKey}
+            onLengthChange={setLengthMm}
+            onWidthChange={setWidthMm}
+            onThicknessChange={setThicknessMm}
+            onHolesChange={setFabHoles}
           />
           <p className="fab-playground__hint">
-            Drag the sliders — the blank, holes and weld marks update as you size the part.
+            Orbit with the mouse · drag gold knobs to size · drag holes to place · use + Hole to punch another.
           </p>
         </div>
         <div className="fab-playground__controls panel">

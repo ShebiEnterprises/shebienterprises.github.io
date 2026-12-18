@@ -513,28 +513,6 @@ a {
   }
 }
 
-@keyframes fabPartIn {
-  from {
-    opacity: 0.35;
-    transform: translateY(8px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes fabHolePunch {
-  from {
-    transform: scale(0.2);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
 @keyframes fabPriceTick {
   0% {
     transform: scale(1);
@@ -718,38 +696,81 @@ a {
   position: relative;
 }
 
-.fab-preview__svg {
-  width: 100%;
-  height: auto;
+.fab-preview__stage--3d {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(27, 43, 75, 0.1);
+  background: linear-gradient(160deg, #f4f6fa 0%, #dfe5f0 55%, #cfd8e8 100%);
+}
+
+.fab-preview__canvas {
+  width: 100% !important;
+  height: min(52vh, 380px) !important;
   display: block;
+  touch-action: none;
+  cursor: grab;
 }
 
-.fab-preview__part {
-  transform-origin: center;
-  animation: fabPartIn 0.45s ease both;
+.fab-preview__canvas:active {
+  cursor: grabbing;
 }
 
-.fab-preview__hole {
-  transform-origin: center;
-  animation: fabHolePunch 0.35s cubic-bezier(0.2, 0.9, 0.2, 1.2) both;
+.fab-preview__loading {
+  display: grid;
+  place-items: center;
+  height: min(52vh, 380px);
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
-.fab-preview__bend {
-  animation: rise 0.4s ease both;
+.fab-preview__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.65rem;
+  border-top: 1px solid rgba(27, 43, 75, 0.08);
+  background: rgba(255, 252, 247, 0.92);
 }
 
-.fab-preview__weld {
-  animation: rise 0.5s ease both;
+.fab-preview__tool {
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.fab-preview__tool:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--gold-deep, #8a7028);
+}
+
+.fab-preview__tool:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.fab-preview__tool-hint {
+  flex: 1;
+  min-width: 10rem;
+  font-size: 0.72rem;
+  color: var(--muted);
 }
 
 .fab-preview__dims {
   display: flex;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-top: 0.35rem;
+  padding: 0.45rem 0.65rem 0.55rem;
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--navy);
+  background: rgba(255, 252, 247, 0.92);
 }
 
 .fab-shape-rail {
