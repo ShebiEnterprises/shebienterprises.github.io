@@ -8,19 +8,24 @@ import {
   getTrade,
   getTrades,
 } from "@/lib/data";
+import { productOg } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getTrades().map((t) => ({ trade: t.slug }));
 }
 
-export function generateMetadata({ params }: { params: Promise<{ trade: string }> }) {
-  return params.then(({ trade }) => {
-    const t = getTrade(trade);
-    if (!t) return {};
-    return {
-      title: `${t.name} supply catalog`,
-      description: t.description,
-    };
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ trade: string }>;
+}) {
+  const { trade } = await params;
+  const t = getTrade(trade);
+  if (!t) return {};
+  return productOg({
+    title: `${t.name} supply catalog Mumbai`,
+    description: t.description,
+    path: `/${t.slug}/`,
   });
 }
 

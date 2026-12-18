@@ -10,6 +10,7 @@ import {
   getTrade,
 } from "@/lib/data";
 import { inr } from "@/lib/format";
+import { productOg } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getItems().map((i) => ({
@@ -27,10 +28,11 @@ export async function generateMetadata({
   const { trade, category, item: itemSlug } = await params;
   const item = getItem(trade, category, itemSlug);
   if (!item) return {};
-  return {
+  return productOg({
     title: `${item.item} supplier pricing Mumbai`,
-    description: `${item.item} for ${item.trade.toLowerCase()} — indicative price ${inr(item.pricing.shebiPrice)} per ${item.unit}. Request a formal quote for project rates.`,
-  };
+    description: `${item.item} for ${item.trade.toLowerCase()} — indicative from ${inr(item.pricing.shebiPrice)} per ${item.unit}. Request a formal quote for project rates.`,
+    path: item.path,
+  });
 }
 
 export default async function ItemPage({

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { absoluteUrl, getSystems } from "@/lib/data";
 import { inr } from "@/lib/format";
+import { productOg } from "@/lib/seo";
 
 export function generateStaticParams() {
   return Object.keys(getSystems()).map((system) => ({ system }));
@@ -16,10 +17,11 @@ export async function generateMetadata({
   const { system } = await params;
   const pack = getSystems()[system];
   if (!pack) return {};
-  return {
+  return productOg({
     title: `${pack.name} components & pricing`,
     description: pack.description,
-  };
+    path: `/systems/${pack.slug}/`,
+  });
 }
 
 export default async function SystemPage({
