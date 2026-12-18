@@ -9,6 +9,7 @@ import {
   getTrade,
   getTrades,
 } from "@/lib/data";
+import { inr } from "@/lib/format";
 import { productOg } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -95,6 +96,9 @@ export default async function TradePage({
                 <span>{item.skuCount} SKUs</span>
               </div>
               <h3>{item.item}</h3>
+              <p>
+                From {inr(item.pricing.shebiPrice)} / {item.unit}
+              </p>
             </Link>
           ))}
         </div>

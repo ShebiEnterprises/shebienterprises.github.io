@@ -2,7 +2,10 @@ export type Pricing = {
   marketMin: number | null;
   marketAvg: number | null;
   marketMax: number | null;
+  /** Indicative Shebi rate. On items this is the lowest variant (“from”) price. */
   shebiPrice: number | null;
+  /** Highest variant Shebi rate when the item has a range of SKUs. */
+  shebiMax?: number | null;
   currency: string;
   confidence?: string;
   status?: string;

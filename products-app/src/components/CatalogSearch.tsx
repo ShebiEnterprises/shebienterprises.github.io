@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { inr } from "@/lib/format";
 import type { CatalogItem } from "@/lib/types";
 
 type Props = {
@@ -85,7 +86,9 @@ export function CatalogSearch({ items, trades }: Props) {
               <span>{item.skuCount} SKUs</span>
             </div>
             <h3>{item.item}</h3>
-            <p>{item.category}</p>
+            <p>
+              {item.category} · From {inr(item.pricing.shebiPrice)} / {item.unit}
+            </p>
           </Link>
         ))}
       </div>
