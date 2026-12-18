@@ -59,6 +59,9 @@ export default function HomePage() {
           <Link href="/tools/quote/" className="btn btn-ghost">
             Request quote
           </Link>
+          <Link href="/export-import/" className="btn btn-ghost">
+            International export
+          </Link>
         </div>
       </section>
 
@@ -97,6 +100,10 @@ export default function HomePage() {
           <Link href="/tools/ms-fabrication/" className="tool-card">
             <h3>Custom MS fab</h3>
             <p>Build L/Z brackets and plates with live pricing.</p>
+          </Link>
+          <Link href="/export-import/" className="tool-card">
+            <h3>Export &amp; import</h3>
+            <p>Documents, clearance certificates and Incoterms for overseas buyers.</p>
           </Link>
         </div>
       </section>

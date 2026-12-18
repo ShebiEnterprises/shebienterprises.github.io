@@ -569,6 +569,124 @@ a {
   }
 }
 
+.export-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.export-steps li {
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: rgba(255, 252, 247, 0.92);
+  animation: rise 0.5s ease both;
+}
+
+.export-steps h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  color: var(--navy);
+  font-size: 1.15rem;
+}
+
+.export-steps p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.export-checklist__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 0.85rem;
+}
+
+.export-checklist__head h3 {
+  margin: 0.15rem 0;
+  font-family: var(--font-display);
+  color: var(--navy);
+  font-size: 1.35rem;
+}
+
+.export-checklist__progress {
+  margin: 0;
+  font-weight: 700;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.export-checklist__list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.export-doc {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.85rem 0.95rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.export-doc:hover {
+  border-color: rgba(201, 168, 76, 0.55);
+}
+
+.export-doc.is-done {
+  background: rgba(27, 43, 75, 0.04);
+  border-color: rgba(27, 43, 75, 0.22);
+}
+
+.export-doc input {
+  margin-top: 0.2rem;
+  accent-color: var(--navy);
+}
+
+.export-doc__body {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.export-doc__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  align-items: baseline;
+}
+
+.export-doc__meta strong {
+  color: var(--navy);
+}
+
+.export-doc__meta em {
+  font-style: normal;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.export-doc__purpose,
+.export-doc__who,
+.export-doc__notes {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.export-doc__notes {
+  color: var(--navy);
+}
+
 .fab-hero {
   display: grid;
   grid-template-columns: 1.3fr 0.7fr;
