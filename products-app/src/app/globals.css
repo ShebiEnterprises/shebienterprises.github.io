@@ -192,6 +192,44 @@ a {
   letter-spacing: 0.06em;
 }
 
+.item-card.is-selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(201, 168, 76, 0.35), var(--shadow);
+  transform: translateY(-2px);
+}
+
+.estimator-config {
+  margin: 1rem 0 1.5rem;
+  padding: 1.15rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 252, 247, 0.98),
+    rgba(27, 43, 75, 0.04)
+  );
+}
+
+.estimator-config__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.estimator-config__head h2 {
+  margin: 0.2rem 0;
+  font-family: var(--font-display);
+  color: var(--navy);
+  font-size: 1.45rem;
+}
+
+.estimator-config__error {
+  color: #8b2e2e;
+  font-weight: 600;
+}
+
 .price-display {
   margin-top: 0.85rem;
   display: flex;

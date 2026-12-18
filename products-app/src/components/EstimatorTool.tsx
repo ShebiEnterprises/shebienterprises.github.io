@@ -3,12 +3,24 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { inr } from "@/lib/format";
-import type { CatalogItem } from "@/lib/types";
+import { loadItemSkus } from "@/lib/skuClient";
+import {
+  activeSpecFields,
+  formatSkuSpecs,
+  optionsForField,
+  pickDefaultSelection,
+  resolveSku,
+  type SpecKey,
+  type SpecSelection,
+} from "@/lib/skuFilters";
+import type { CatalogItem, Sku } from "@/lib/types";
 
 type Line = {
   id: string;
   itemPath: string;
-  label: string;
+  itemLabel: string;
+  skuId: string;
+  specsLabel: string;
   unit: string;
   price: number;
   qty: number;
@@ -26,9 +38,54 @@ export function EstimatorTool({ items }: Props) {
   const [gst, setGst] = useState(18);
   const [visible, setVisible] = useState(12);
 
+  const [activeItem, setActiveItem] = useState<CatalogItem | null>(null);
+  const [skus, setSkus] = useState<Sku[]>([]);
+  const [loadingSkus, setLoadingSkus] = useState(false);
+  const [skuError, setSkuError] = useState<string | null>(null);
+  const [selection, setSelection] = useState<SpecSelection>({});
+  const [qty, setQty] = useState(10);
+  const [skuPick, setSkuPick] = useState<string | null>(null);
+
   useEffect(() => {
     setVisible(12);
   }, [q]);
+
+  useEffect(() => {
+    if (!activeItem) {
+      setSkus([]);
+      setSelection({});
+      setSkuPick(null);
+      setSkuError(null);
+      return;
+    }
+
+    let cancelled = false;
+    setLoadingSkus(true);
+    setSkuError(null);
+    setSkus([]);
+
+    loadItemSkus(activeItem.tradeSlug, activeItem.categorySlug, activeItem.itemSlug)
+      .then((rows) => {
+        if (cancelled) return;
+        setSkus(rows);
+        const defaults = pickDefaultSelection(rows);
+        setSelection(defaults);
+        const resolved = resolveSku(rows, defaults);
+        setSkuPick(resolved?.skuId ?? null);
+        setQty(10);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setSkuError("Could not load variants for this product. Try again.");
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingSkus(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeItem]);
 
   const matches = useMemo(() => {
     const query = q.trim().toLowerCase();
@@ -39,18 +96,71 @@ export function EstimatorTool({ items }: Props) {
   }, [items, q]);
 
   const visibleMatches = matches.slice(0, visible);
+  const fields = useMemo(() => activeSpecFields(skus), [skus]);
+  const filtered = useMemo(() => {
+    let rows = skus;
+    for (const { key } of fields) {
+      const wanted = selection[key];
+      if (!wanted) continue;
+      rows = rows.filter((s) => String(s.specs?.[key] ?? "") === wanted);
+    }
+    return rows;
+  }, [skus, fields, selection]);
 
-  function addItem(item: CatalogItem) {
-    if (item.pricing.shebiPrice == null) return;
+  const activeSku =
+    filtered.find((s) => s.skuId === skuPick) ||
+    resolveSku(skus, selection) ||
+    filtered[0] ||
+    null;
+
+  useEffect(() => {
+    if (!filtered.length) return;
+    if (!skuPick || !filtered.some((s) => s.skuId === skuPick)) {
+      setSkuPick(filtered[0].skuId);
+    }
+  }, [filtered, skuPick]);
+
+  function openItem(item: CatalogItem) {
+    setActiveItem(item);
+    // Scroll configurator into view on mobile
+    requestAnimationFrame(() => {
+      document.getElementById("estimator-config")?.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
+    });
+  }
+
+  function updateSpec(key: SpecKey, value: string) {
+    setSelection((prev) => {
+      const next: SpecSelection = { ...prev, [key]: value };
+      // Drop later fields that become invalid after this change
+      const idx = fields.findIndex((f) => f.key === key);
+      for (const f of fields.slice(idx + 1)) {
+        const opts = optionsForField(skus, next, f.key);
+        if (next[f.key] && !opts.includes(next[f.key]!)) {
+          next[f.key] = opts[0];
+        }
+      }
+      return next;
+    });
+  }
+
+  function addConfigured() {
+    if (!activeItem || !activeSku) return;
+    const price = activeSku.pricing.shebiPrice;
+    if (price == null) return;
     setLines((prev) => [
       ...prev,
       {
-        id: `${item.itemSlug}-${Date.now()}`,
-        itemPath: item.path,
-        label: `${item.item} (${item.trade})`,
-        unit: item.unit,
-        price: item.pricing.shebiPrice!,
-        qty: 10,
+        id: `${activeSku.skuId}-${Date.now()}`,
+        itemPath: activeItem.path,
+        itemLabel: `${activeItem.item} (${activeItem.trade})`,
+        skuId: activeSku.skuId,
+        specsLabel: formatSkuSpecs(activeSku) || "Standard variant",
+        unit: activeSku.unit || activeItem.unit,
+        price,
+        qty: Math.max(1, qty),
       },
     ]);
   }
@@ -62,35 +172,53 @@ export function EstimatorTool({ items }: Props) {
   const taxable = sub + freightAmt;
   const gstAmt = taxable * (gst / 100);
   const total = taxable + gstAmt;
+  const linePreview =
+    activeSku?.pricing.shebiPrice != null
+      ? activeSku.pricing.shebiPrice * Math.max(1, qty)
+      : null;
 
   return (
-    <div className="panel">
+    <div className="panel estimator">
       <div className="form-grid">
         <label className="field" style={{ gridColumn: "1 / -1" }}>
-          <span>Add product</span>
+          <span>Search products</span>
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search item guides…"
+            placeholder="e.g. Z bracket, ACP panel, chemical anchor…"
           />
         </label>
       </div>
+
+      <p className="muted" style={{ marginTop: 0 }}>
+        Pick a product, then choose grade, size and other options before adding it
+        to the estimate. Prices update with the selected variant.
+      </p>
+
       <div className="item-grid" style={{ marginBottom: "0.75rem" }}>
-        {visibleMatches.map((item) => (
-          <button
-            key={item.path}
-            type="button"
-            className="item-card"
-            onClick={() => addItem(item)}
-            style={{ textAlign: "left", cursor: "pointer" }}
-          >
-            <h3>{item.item}</h3>
-            <p>
-              {item.trade} · {inr(item.pricing.shebiPrice)}
-            </p>
-          </button>
-        ))}
+        {visibleMatches.map((item) => {
+          const selected = activeItem?.path === item.path;
+          return (
+            <button
+              key={item.path}
+              type="button"
+              className={`item-card ${selected ? "is-selected" : ""}`}
+              onClick={() => openItem(item)}
+              style={{ textAlign: "left", cursor: "pointer" }}
+            >
+              <div className="item-card__meta">
+                <span>{item.trade}</span>
+                <span>{item.skuCount} variants</span>
+              </div>
+              <h3>{item.item}</h3>
+              <p>
+                From {inr(item.pricing.shebiPrice)} / {item.unit}
+              </p>
+            </button>
+          );
+        })}
       </div>
+
       {visible < matches.length && (
         <div className="pager" style={{ marginBottom: "1.25rem" }}>
           <p className="muted">
@@ -106,7 +234,133 @@ export function EstimatorTool({ items }: Props) {
         </div>
       )}
 
-      <div className="form-grid">
+      {activeItem && (
+        <div id="estimator-config" className="estimator-config reveal">
+          <div className="estimator-config__head">
+            <div>
+              <p className="eyebrow">Configure variant</p>
+              <h2>{activeItem.item}</h2>
+              <p className="muted">
+                {activeItem.trade} · {activeItem.category} · {skus.length || activeItem.skuCount}{" "}
+                commercial options
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={() => setActiveItem(null)}
+            >
+              Close
+            </button>
+          </div>
+
+          {loadingSkus && <p className="muted">Loading sizes, grades and rates…</p>}
+          {skuError && <p className="estimator-config__error">{skuError}</p>}
+
+          {!loadingSkus && !skuError && skus.length > 0 && (
+            <>
+              <div className="sku-explorer__filters">
+                {fields.map(({ key, label }) => {
+                  const opts = optionsForField(skus, selection, key);
+                  if (opts.length <= 1 && !selection[key]) return null;
+                  return (
+                    <label key={key} className="field">
+                      <span>{label}</span>
+                      <select
+                        value={selection[key] || opts[0] || ""}
+                        onChange={(e) => updateSpec(key, e.target.value)}
+                      >
+                        {opts.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  );
+                })}
+                <label className="field">
+                  <span>Quantity ({activeItem.unit})</span>
+                  <input
+                    type="number"
+                    min={1}
+                    value={qty}
+                    onChange={(e) => setQty(Math.max(1, Number(e.target.value) || 1))}
+                  />
+                </label>
+              </div>
+
+              {filtered.length > 1 && (
+                <label className="field" style={{ marginBottom: "1rem" }}>
+                  <span>
+                    Matching SKUs ({filtered.length}) — pick exact option
+                  </span>
+                  <select
+                    value={activeSku?.skuId || ""}
+                    onChange={(e) => setSkuPick(e.target.value)}
+                  >
+                    {filtered.slice(0, 80).map((s) => (
+                      <option key={s.skuId} value={s.skuId}>
+                        {s.skuId} · {formatSkuSpecs(s) || "variant"} ·{" "}
+                        {inr(s.pricing.shebiPrice)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+
+              {activeSku && (
+                <div className="sku-explorer__summary">
+                  <div>
+                    <p className="eyebrow">Selected SKU</p>
+                    <h3>{activeSku.skuId}</h3>
+                    <p>{formatSkuSpecs(activeSku) || "Standard commercial variant"}</p>
+                    {activeSku.brand && (
+                      <p className="muted">Brand: {activeSku.brand}</p>
+                    )}
+                  </div>
+                  <div>
+                    <div className="price-display price-display--compact">
+                      <span className="price-display__label">Price / {activeSku.unit}</span>
+                      <strong>{inr(activeSku.pricing.shebiPrice)}</strong>
+                    </div>
+                    <p className="sku-explorer__total">
+                      Line total · <strong>{inr(linePreview)}</strong>
+                    </p>
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={addConfigured}
+                      disabled={activeSku.pricing.shebiPrice == null}
+                    >
+                      Add to estimate
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {filtered.length === 0 && (
+                <p className="muted">No SKUs match this combination. Change a filter.</p>
+              )}
+            </>
+          )}
+
+          {!loadingSkus && !skuError && skus.length === 0 && (
+            <p className="muted">
+              No variant list found for this item. You can still open the product guide
+              for details.
+            </p>
+          )}
+
+          <p style={{ marginTop: "0.75rem" }}>
+            <Link href={activeItem.path} className="btn btn-ghost">
+              Open product guide
+            </Link>
+          </p>
+        </div>
+      )}
+
+      <div className="form-grid" style={{ marginTop: "1.5rem" }}>
         <label className="field">
           <span>Wastage %</span>
           <input
@@ -138,6 +392,7 @@ export function EstimatorTool({ items }: Props) {
           <thead>
             <tr>
               <th>Line</th>
+              <th>Variant</th>
               <th>Qty</th>
               <th>Price / unit</th>
               <th>Line total</th>
@@ -147,12 +402,19 @@ export function EstimatorTool({ items }: Props) {
           <tbody>
             {lines.length === 0 && (
               <tr>
-                <td colSpan={5}>Add products to build an indicative estimate.</td>
+                <td colSpan={6}>
+                  Configure a product variant above, then add it to build an indicative
+                  estimate.
+                </td>
               </tr>
             )}
             {lines.map((l) => (
               <tr key={l.id}>
-                <td>{l.label}</td>
+                <td>
+                  <strong>{l.itemLabel}</strong>
+                  <div className="muted">{l.skuId}</div>
+                </td>
+                <td>{l.specsLabel}</td>
                 <td>
                   <input
                     type="number"
@@ -198,14 +460,19 @@ export function EstimatorTool({ items }: Props) {
         </div>
         <div>
           <p className="eyebrow">Indicative total</p>
-          <h3 style={{ fontFamily: "var(--font-display)", fontSize: "2rem", margin: 0 }}>
+          <h3
+            style={{
+              fontFamily: "var(--font-display)",
+              fontSize: "2rem",
+              margin: 0,
+            }}
+          >
             {inr(total)}
           </h3>
           <p className="muted">Not a formal quotation. Confirm before tender.</p>
           <Link className="btn btn-primary" href="/tools/quote/">
             Request formal quote
           </Link>
-
         </div>
       </div>
     </div>

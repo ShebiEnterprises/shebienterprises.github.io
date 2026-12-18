@@ -2,6 +2,14 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { inr } from "@/lib/format";
+import {
+  activeSpecFields,
+  formatSkuSpecs,
+  optionsForField,
+  pickDefaultSelection,
+  type SpecKey,
+  type SpecSelection,
+} from "@/lib/skuFilters";
 import type { Sku } from "@/lib/types";
 import { PriceBand } from "./PriceBand";
 
@@ -13,50 +21,40 @@ type Props = {
 const PAGE_SIZE = 50;
 
 export function SkuExplorer({ skus, unit }: Props) {
-  const materials = useMemo(
-    () => [...new Set(skus.map((s) => String(s.specs.material || "")).filter(Boolean))],
-    [skus],
+  const fields = useMemo(() => activeSpecFields(skus), [skus]);
+  const [selection, setSelection] = useState<SpecSelection>(() =>
+    pickDefaultSelection(skus),
   );
-  const grades = useMemo(
-    () => [...new Set(skus.map((s) => String(s.specs.grade || "")).filter(Boolean))],
-    [skus],
-  );
-  const diameters = useMemo(
-    () => [...new Set(skus.map((s) => String(s.specs.diameter || "")).filter(Boolean))],
-    [skus],
-  );
-  const finishes = useMemo(
-    () => [...new Set(skus.map((s) => String(s.specs.finish || "")).filter(Boolean))],
-    [skus],
-  );
-
-  const [material, setMaterial] = useState("all");
-  const [grade, setGrade] = useState("all");
-  const [diameter, setDiameter] = useState("all");
-  const [finish, setFinish] = useState("all");
   const [qty, setQty] = useState(100);
   const [selected, setSelected] = useState<string | null>(skus[0]?.skuId ?? null);
   const [page, setPage] = useState(1);
 
   const filtered = useMemo(() => {
-    return skus.filter((s) => {
-      if (material !== "all" && String(s.specs.material) !== material) return false;
-      if (grade !== "all" && String(s.specs.grade) !== grade) return false;
-      if (diameter !== "all" && String(s.specs.diameter) !== diameter) return false;
-      if (finish !== "all" && String(s.specs.finish) !== finish) return false;
-      return true;
-    });
-  }, [skus, material, grade, diameter, finish]);
+    let rows = skus;
+    for (const { key } of fields) {
+      const wanted = selection[key];
+      if (!wanted) continue;
+      rows = rows.filter((s) => String(s.specs?.[key] ?? "") === wanted);
+    }
+    return rows;
+  }, [skus, fields, selection]);
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
 
   useEffect(() => {
     setPage(1);
-  }, [material, grade, diameter, finish]);
+  }, [selection]);
 
   useEffect(() => {
     if (page > pageCount) setPage(pageCount);
   }, [page, pageCount]);
+
+  useEffect(() => {
+    if (!filtered.length) return;
+    if (!selected || !filtered.some((s) => s.skuId === selected)) {
+      setSelected(filtered[0].skuId);
+    }
+  }, [filtered, selected]);
 
   const pageRows = useMemo(() => {
     const start = (page - 1) * PAGE_SIZE;
@@ -68,6 +66,20 @@ export function SkuExplorer({ skus, unit }: Props) {
 
   const active = filtered.find((s) => s.skuId === selected) || pageRows[0] || filtered[0];
   const total = active?.pricing.shebiPrice != null ? active.pricing.shebiPrice * qty : null;
+
+  function updateSpec(key: SpecKey, value: string) {
+    setSelection((prev) => {
+      const next: SpecSelection = { ...prev, [key]: value };
+      const idx = fields.findIndex((f) => f.key === key);
+      for (const f of fields.slice(idx + 1)) {
+        const opts = optionsForField(skus, next, f.key);
+        if (next[f.key] && !opts.includes(next[f.key]!)) {
+          next[f.key] = opts[0];
+        }
+      }
+      return next;
+    });
+  }
 
   function goTo(next: number) {
     setPage(Math.min(pageCount, Math.max(1, next)));
@@ -85,58 +97,25 @@ export function SkuExplorer({ skus, unit }: Props) {
   return (
     <div className="sku-explorer">
       <div className="sku-explorer__filters">
-        {materials.length > 1 && (
-          <label className="field">
-            <span>Material</span>
-            <select value={material} onChange={(e) => setMaterial(e.target.value)}>
-              <option value="all">All</option>
-              {materials.map((m) => (
-                <option key={m} value={m}>
-                  {m}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-        {grades.length > 1 && (
-          <label className="field">
-            <span>Grade</span>
-            <select value={grade} onChange={(e) => setGrade(e.target.value)}>
-              <option value="all">All</option>
-              {grades.map((m) => (
-                <option key={m} value={m}>
-                  {m}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-        {diameters.length > 1 && (
-          <label className="field">
-            <span>Diameter</span>
-            <select value={diameter} onChange={(e) => setDiameter(e.target.value)}>
-              <option value="all">All</option>
-              {diameters.map((m) => (
-                <option key={m} value={m}>
-                  {m}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-        {finishes.length > 1 && (
-          <label className="field">
-            <span>Finish</span>
-            <select value={finish} onChange={(e) => setFinish(e.target.value)}>
-              <option value="all">All</option>
-              {finishes.map((m) => (
-                <option key={m} value={m}>
-                  {m}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
+        {fields.map(({ key, label }) => {
+          const opts = optionsForField(skus, selection, key);
+          if (opts.length === 0) return null;
+          return (
+            <label key={key} className="field">
+              <span>{label}</span>
+              <select
+                value={selection[key] || opts[0] || ""}
+                onChange={(e) => updateSpec(key, e.target.value)}
+              >
+                {opts.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
+            </label>
+          );
+        })}
         <label className="field">
           <span>Qty ({unit})</span>
           <input
@@ -153,17 +132,7 @@ export function SkuExplorer({ skus, unit }: Props) {
           <div>
             <p className="eyebrow">Selected SKU</p>
             <h3>{active.skuId}</h3>
-            <p>
-              {[
-                active.specs.material,
-                active.specs.grade,
-                active.specs.diameter,
-                active.specs.length,
-                active.specs.finish,
-              ]
-                .filter(Boolean)
-                .join(" · ")}
-            </p>
+            <p>{formatSkuSpecs(active)}</p>
           </div>
           <div>
             <PriceBand pricing={active.pricing} />
@@ -191,17 +160,7 @@ export function SkuExplorer({ skus, unit }: Props) {
                 onClick={() => setSelected(s.skuId)}
               >
                 <td>{s.skuId}</td>
-                <td>
-                  {[
-                    s.specs.diameter,
-                    s.specs.length,
-                    s.specs.width,
-                    s.specs.thickness,
-                    s.specs.finish,
-                  ]
-                    .filter(Boolean)
-                    .join(" / ")}
-                </td>
+                <td>{formatSkuSpecs(s)}</td>
                 <td>
                   <strong>{inr(s.pricing.shebiPrice)}</strong>
                 </td>
