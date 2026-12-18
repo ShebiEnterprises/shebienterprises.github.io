@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { inr, shebiFromMax } from "@/lib/format";
 
-type Template = {
+export type FabTemplate = {
   assemblyType: string;
   material: string;
   grade: string;
@@ -13,15 +13,30 @@ type Template = {
   notes?: string;
 };
 
+export type FabEstimateLine = {
+  assemblyType: string;
+  material: string;
+  grade: string;
+  specsLabel: string;
+  unit: string;
+  price: number;
+  qty: number;
+  weightKg: number;
+};
+
 type Props = {
-  templates: Template[];
+  templates: FabTemplate[];
+  /** When set, shows “Add to estimate” instead of only quote CTA. */
+  onAddToEstimate?: (line: FabEstimateLine) => void;
+  /** Compact chrome when nested inside the package estimator. */
+  embedded?: boolean;
 };
 
 function n(v: number | null | undefined, fallback = 0) {
   return v == null || Number.isNaN(v) ? fallback : v;
 }
 
-export function MsFabBuilder({ templates }: Props) {
+export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: Props) {
   const uniqueTypes = [...new Set(templates.map((t) => t.assemblyType))];
   const [assemblyType, setAssemblyType] = useState(uniqueTypes[0] || "");
   const base =
@@ -107,29 +122,51 @@ export function MsFabBuilder({ templates }: Props) {
     defaults,
   ]);
 
+  function applyTemplate(type: string) {
+    setAssemblyType(type);
+    const t = templates.find((x) => x.assemblyType === type);
+    if (!t) return;
+    const nd = t.defaults;
+    setLengthMm(n(nd.blankLengthMm, 150));
+    setWidthMm(n(nd.blankWidthMm, 100));
+    setThicknessMm(n(nd.thicknessMm, 5));
+    setExtraPct(n(nd.extraAreaPct, 0.1));
+    setHoles(n(nd.holeCount, 2));
+    setBends(n(nd.bendCount, 2));
+    setWeldMm(n(nd.weldLengthMm, 80));
+    setQty(n(nd.qty, 10));
+    setRateKg(n(nd.rawRateInrKg, 55));
+  }
+
+  function addLine() {
+    if (!onAddToEstimate || result.shebi == null) return;
+    const specsLabel = [
+      `${lengthMm}×${widthMm}×${thicknessMm} mm`,
+      `${holes} holes`,
+      `${bends} bends`,
+      weldMm > 0 ? `${weldMm} mm weld` : null,
+      `~${result.weight.toFixed(2)} kg`,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    onAddToEstimate({
+      assemblyType: assemblyType || base?.assemblyType || "Custom fab",
+      material: base?.material || "MS",
+      grade: base?.grade || "",
+      specsLabel,
+      unit: "piece",
+      price: result.shebi,
+      qty: Math.max(1, qty),
+      weightKg: result.weight,
+    });
+  }
+
   return (
-    <div className="panel">
+    <div className={embedded ? "estimator-fab" : "panel"}>
       <div className="form-grid">
         <label className="field">
           <span>Assembly</span>
-          <select
-            value={assemblyType}
-            onChange={(e) => {
-              setAssemblyType(e.target.value);
-              const t = templates.find((x) => x.assemblyType === e.target.value);
-              if (!t) return;
-              const nd = t.defaults;
-              setLengthMm(n(nd.blankLengthMm, 150));
-              setWidthMm(n(nd.blankWidthMm, 100));
-              setThicknessMm(n(nd.thicknessMm, 5));
-              setExtraPct(n(nd.extraAreaPct, 0.1));
-              setHoles(n(nd.holeCount, 2));
-              setBends(n(nd.bendCount, 2));
-              setWeldMm(n(nd.weldLengthMm, 80));
-              setQty(n(nd.qty, 10));
-              setRateKg(n(nd.rawRateInrKg, 55));
-            }}
-          >
+          <select value={assemblyType} onChange={(e) => applyTemplate(e.target.value)}>
             {uniqueTypes.map((t) => (
               <option key={t} value={t}>
                 {t}
@@ -182,7 +219,10 @@ export function MsFabBuilder({ templates }: Props) {
           </p>
           <p>Est. weight / pc: {result.weight.toFixed(3)} kg</p>
           <p>Material: {inr(result.material)}</p>
-          <p>Cutting / bend / drill / weld: {inr(result.cutting + result.bending + result.drilling + result.welding)}</p>
+          <p>
+            Cutting / bend / drill / weld:{" "}
+            {inr(result.cutting + result.bending + result.drilling + result.welding)}
+          </p>
           <p>Coating + QA + packing: {inr(result.coating + result.qa + result.packing)}</p>
           <p className="muted">{base?.notes}</p>
         </div>
@@ -195,9 +235,27 @@ export function MsFabBuilder({ templates }: Props) {
           <p className="sku-explorer__total">
             Order total · <strong>{inr(result.order)}</strong>
           </p>
-          <Link className="btn btn-primary" href="/tools/quote/">
-            Request fabrication quote
-          </Link>
+          {onAddToEstimate ? (
+            <div className="catalog-hero__actions" style={{ marginTop: "0.85rem" }}>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={addLine}
+                disabled={result.shebi == null}
+              >
+                Add custom fab to estimate
+              </button>
+              {!embedded && (
+                <Link className="btn btn-ghost" href="/tools/quote/">
+                  Request fabrication quote
+                </Link>
+              )}
+            </div>
+          ) : (
+            <Link className="btn btn-primary" href="/tools/quote/">
+              Request fabrication quote
+            </Link>
+          )}
         </div>
       </div>
     </div>

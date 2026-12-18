@@ -1,19 +1,20 @@
 import Link from "next/link";
 import { EstimatorTool } from "@/components/EstimatorTool";
 import { FaqSection } from "@/components/FaqSection";
-import { getItems } from "@/lib/data";
+import { getCustomFabTemplates, getItems } from "@/lib/data";
 import { ESTIMATOR_FAQS } from "@/lib/pageFaqs";
 import { productOg } from "@/lib/seo";
 
 export const metadata = productOg({
   title: "Package price estimator",
   description:
-    "Build an indicative façade and cladding material estimate with wastage, freight and GST, then request a formal quote.",
+    "Build an indicative façade package estimate from catalog SKUs or custom MS fabrication, with wastage, freight and GST.",
   path: "/tools/estimator/",
 });
 
 export default function EstimatorPage() {
   const items = getItems();
+  const fabTemplates = getCustomFabTemplates();
   return (
     <>
       <nav className="breadcrumbs">
@@ -25,15 +26,15 @@ export default function EstimatorPage() {
         <p className="eyebrow">Interactive tool</p>
         <h1>Price estimator</h1>
         <p>
-          Choose a product, pick grade, size and other commercial options with live
-          pricing, set quantities, then layer wastage, freight and GST for an
-          indicative package total.
+          Add catalog products with grade and size options, or size a custom MS/SS
+          fabrication, then layer wastage, freight and GST for an indicative package
+          total.
         </p>
       </section>
-      <EstimatorTool items={items} />
+      <EstimatorTool items={items} fabTemplates={fabTemplates} />
       <FaqSection
         title="Estimator FAQs"
-        intro="How variant selection, quantities and indicative totals work before you request a formal quote."
+        intro="How variant selection, custom fabrication and indicative totals work before you request a formal quote."
         faqs={ESTIMATOR_FAQS}
       />
     </>
