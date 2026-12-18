@@ -8,7 +8,10 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://shebienterprises.com/products/sitemap.xml",
+    sitemap: [
+      "https://shebienterprises.com/sitemap.xml",
+      "https://shebienterprises.com/products/sitemap.xml",
+    ],
     host: "https://shebienterprises.com",
   };
 }
