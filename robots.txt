@@ -9,3 +9,5 @@ Disallow: /comming soon/
 # https://shebienterprises.com/llms.txt
 
 Sitemap: https://shebienterprises.com/sitemap.xml
+Sitemap: https://shebienterprises.com/sitemap-pages.xml
+Sitemap: https://shebienterprises.com/products/sitemap.xml
