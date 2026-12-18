@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { EstimatorTool } from "@/components/EstimatorTool";
+import { FaqSection } from "@/components/FaqSection";
 import { getItems } from "@/lib/data";
+import { ESTIMATOR_FAQS } from "@/lib/pageFaqs";
 import { productOg } from "@/lib/seo";
 
 export const metadata = productOg({
@@ -29,6 +31,11 @@ export default function EstimatorPage() {
         </p>
       </section>
       <EstimatorTool items={items} />
+      <FaqSection
+        title="Estimator FAQs"
+        intro="How variant selection, quantities and indicative totals work before you request a formal quote."
+        faqs={ESTIMATOR_FAQS}
+      />
     </>
   );
 }

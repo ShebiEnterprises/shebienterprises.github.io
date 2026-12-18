@@ -8,11 +8,17 @@ export type Pricing = {
   status?: string;
 };
 
+export type Faq = {
+  q: string;
+  a: string;
+};
+
 export type Trade = {
   name: string;
   slug: string;
   count: number;
   description: string;
+  faqs?: Faq[];
 };
 
 export type Category = {
@@ -21,6 +27,8 @@ export type Category = {
   name: string;
   slug: string;
   count: number;
+  description?: string;
+  faqs?: Faq[];
 };
 
 export type CatalogItem = {
@@ -40,7 +48,7 @@ export type CatalogItem = {
     diameters: string[];
   };
   useCases: string[];
-  faqs: { q: string; a: string }[];
+  faqs: Faq[];
   path: string;
 };
 
@@ -78,6 +86,7 @@ export type SystemPack = {
   slug: string;
   name: string;
   description: string;
+  faqs?: Faq[];
   components: {
     system: string;
     systemSlug: string;

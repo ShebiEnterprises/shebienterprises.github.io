@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import {
   absoluteUrl,
@@ -98,6 +99,14 @@ export default async function TradePage({
           ))}
         </div>
       </section>
+
+      {trade.faqs && trade.faqs.length > 0 && (
+        <FaqSection
+          title={`FAQs about ${trade.name}`}
+          intro={`What this trade covers, where products are used, and how to plan pricing with Shebi Enterprises.`}
+          faqs={trade.faqs}
+        />
+      )}
     </>
   );
 }

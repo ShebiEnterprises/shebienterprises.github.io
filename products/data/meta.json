@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T17:30:31.864742+00:00",
+  "generatedAt": "2026-12-18T17:32:22.037807+00:00",
   "source": "Shebi_Enterprises_Procurement_BOQ_Tender_Library_v11.xlsx",
   "currency": "INR",
   "marginRule": "shebiPrice = marketMax * 1.30",

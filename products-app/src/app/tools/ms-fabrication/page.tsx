@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { FaqSection } from "@/components/FaqSection";
 import { MsFabBuilder } from "@/components/MsFabBuilder";
 import { getCustomFabTemplates } from "@/lib/data";
+import { MS_FAB_FAQS } from "@/lib/pageFaqs";
 import { productOg } from "@/lib/seo";
 
 export const metadata = productOg({
@@ -28,6 +30,11 @@ export default function MsFabPage() {
         </p>
       </section>
       <MsFabBuilder templates={templates} />
+      <FaqSection
+        title="MS fabrication FAQs"
+        intro="What you can size in the builder, what drives cost, and how to get a workshop quotation."
+        faqs={MS_FAB_FAQS}
+      />
     </>
   );
 }

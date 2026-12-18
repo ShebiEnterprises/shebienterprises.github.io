@@ -472,6 +472,28 @@
         },
         "notes": "Scope mix; installation-only vs service"
       }
+    ],
+    "faqs": [
+      {
+        "q": "What is the ACP Systems library?",
+        "a": "Aluminium composite panel components, subframe and accessories for façade packages. Typical components include ACP cassette panel, FR ACP cassette, Solid aluminium cassette, Perimeter extrusion, Omega stiffener, Z rail, L angle, Corner extrusion."
+      },
+      {
+        "q": "How do I use ACP Systems for BOQ planning?",
+        "a": "Review indicative component rates, then open related product guides or the estimator to select exact SKUs and quantities for your package."
+      },
+      {
+        "q": "Do system rates include installation?",
+        "a": "No. Figures are indicative supply rates for planning. Installation, scaffolding, GST and freight are quoted separately."
+      },
+      {
+        "q": "Can Shebi supply a full ACP Systems package?",
+        "a": "Yes. Share system drawings, brands and quantities. Shebi Enterprises can quote panels, subframe, hardware and consumables as a coordinated package."
+      },
+      {
+        "q": "Are these rates locked for tender?",
+        "a": "Catalog/system rates are indicative only. Formal quotations state validity, taxes and commercial conditions."
+      }
     ]
   },
   "glazing": {
@@ -983,6 +1005,28 @@
         },
         "notes": "System/service price not fitting-only"
       }
+    ],
+    "faqs": [
+      {
+        "q": "What is the Glazing Systems library?",
+        "a": "Curtain wall, glass build-ups, hardware and sealants for glazing packages. Typical components include Curtain wall mullion, Curtain wall transom, Pressure plate, Snap cap, Thermal break, EPDM wedge gasket, Setting block, Structural silicone."
+      },
+      {
+        "q": "How do I use Glazing Systems for BOQ planning?",
+        "a": "Review indicative component rates, then open related product guides or the estimator to select exact SKUs and quantities for your package."
+      },
+      {
+        "q": "Do system rates include installation?",
+        "a": "No. Figures are indicative supply rates for planning. Installation, scaffolding, GST and freight are quoted separately."
+      },
+      {
+        "q": "Can Shebi supply a full Glazing Systems package?",
+        "a": "Yes. Share system drawings, brands and quantities. Shebi Enterprises can quote panels, subframe, hardware and consumables as a coordinated package."
+      },
+      {
+        "q": "Are these rates locked for tender?",
+        "a": "Catalog/system rates are indicative only. Formal quotations state validity, taxes and commercial conditions."
+      }
     ]
   },
   "stone": {
@@ -1349,6 +1393,28 @@
           "status": "Benchmark required"
         },
         "notes": null
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is the Stone Cladding Systems library?",
+        "a": "Kerf clamps, brackets, anchors and consumables for stone dry and wet cladding. Typical components include Kerf clamp, Dowel pin, Undercut anchor, L bracket, Z bracket, T bracket, Shelf angle, Stone restraint clip."
+      },
+      {
+        "q": "How do I use Stone Cladding Systems for BOQ planning?",
+        "a": "Review indicative component rates, then open related product guides or the estimator to select exact SKUs and quantities for your package."
+      },
+      {
+        "q": "Do system rates include installation?",
+        "a": "No. Figures are indicative supply rates for planning. Installation, scaffolding, GST and freight are quoted separately."
+      },
+      {
+        "q": "Can Shebi supply a full Stone Cladding Systems package?",
+        "a": "Yes. Share system drawings, brands and quantities. Shebi Enterprises can quote panels, subframe, hardware and consumables as a coordinated package."
+      },
+      {
+        "q": "Are these rates locked for tender?",
+        "a": "Catalog/system rates are indicative only. Formal quotations state validity, taxes and commercial conditions."
       }
     ]
   }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { SkuExplorer } from "@/components/SkuExplorer";
 import {
@@ -28,9 +29,10 @@ export async function generateMetadata({
   const { trade, category, item: itemSlug } = await params;
   const item = getItem(trade, category, itemSlug);
   if (!item) return {};
+  const what = item.useCases[0] || item.item;
   return productOg({
     title: `${item.item} supplier pricing Mumbai`,
-    description: `${item.item} for ${item.trade.toLowerCase()} — indicative from ${inr(item.pricing.shebiPrice)} per ${item.unit}. Request a formal quote for project rates.`,
+    description: `${what} Indicative from ${inr(item.pricing.shebiPrice)} per ${item.unit}. Choose grade and size, then request a formal quote.`,
     path: item.path,
   });
 }
@@ -64,16 +66,6 @@ export default async function ItemPage({
     },
   };
 
-  const faqLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: item.faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-
   const crumbLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -103,7 +95,6 @@ export default async function ItemPage({
   return (
     <>
       <JsonLd data={productLd} />
-      <JsonLd data={faqLd} />
       <JsonLd data={crumbLd} />
 
       <nav className="breadcrumbs">
@@ -148,15 +139,11 @@ export default async function ItemPage({
         <SkuExplorer skus={skus} unit={item.unit} />
       </section>
 
-      <section className="section faq">
-        <h2>FAQs</h2>
-        {item.faqs.map((f) => (
-          <details key={f.q}>
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
-        ))}
-      </section>
+      <FaqSection
+        title={`FAQs about ${item.item}`}
+        intro={`What ${item.item} is, where it is used, how to choose grade and size, and how pricing works.`}
+        faqs={item.faqs}
+      />
     </>
   );
 }
