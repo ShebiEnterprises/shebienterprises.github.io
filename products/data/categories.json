@@ -4,139 +4,599 @@
     "tradeSlug": "acp",
     "name": "Accessories & consumables",
     "slug": "accessories-consumables",
-    "count": 120
+    "count": 120,
+    "description": "Accessories & consumables products for acp — used for ventilated cladding, signage panels and rainscreen packages.",
+    "faqs": [
+      {
+        "q": "What is included under Accessories & consumables?",
+        "a": "This ACP category groups 120 SKUs such as ACP fixing screw, Aluminium angle cleat, Aluminium rivet, Aluminium subframe bracket, Backer rod, Breather membrane, Double sided VHB tape, EPDM washer. Each product guide explains use, variants and indicative pricing."
+      },
+      {
+        "q": "Where is accessories & consumables used?",
+        "a": "Within acp packages — typically for ventilated cladding, signage panels and rainscreen packages. Choose the product that matches the fixing schedule or BOQ description."
+      },
+      {
+        "q": "How do I compare options in Accessories & consumables?",
+        "a": "Open each product guide to filter material, grade and size, or add candidates in the price estimator to build an indicative package total."
+      },
+      {
+        "q": "Are category prices the final project rates?",
+        "a": "No. Prices on these pages are indicative for planning. Request a formal quote for quantity breaks, brand and delivery."
+      },
+      {
+        "q": "Can Shebi help shortlist accessories & consumables for my façade?",
+        "a": "Yes. Share drawings, stone/ACP/glazing system notes and preferred corrosion class. We will recommend SKUs and issue a commercial offer."
+      }
+    ]
   },
   {
     "trade": "ACP",
     "tradeSlug": "acp",
     "name": "Panels & subframe",
     "slug": "panels-subframe",
-    "count": 59
+    "count": 59,
+    "description": "Panels & subframe products for acp — used for ventilated cladding, signage panels and rainscreen packages.",
+    "faqs": [
+      {
+        "q": "What is included under Panels & subframe?",
+        "a": "This ACP category groups 59 SKUs such as ACP panel, Aluminium coil, Aluminium extrusion – L angle, Aluminium extrusion – Z profile, Aluminium extrusion – base/top track, Aluminium extrusion – cassette tray, Aluminium extrusion – corner profile, Aluminium extrusion – hat channel. Each product guide explains use, variants and indicative pricing."
+      },
+      {
+        "q": "Where is panels & subframe used?",
+        "a": "Within acp packages — typically for ventilated cladding, signage panels and rainscreen packages. Choose the product that matches the fixing schedule or BOQ description."
+      },
+      {
+        "q": "How do I compare options in Panels & subframe?",
+        "a": "Open each product guide to filter material, grade and size, or add candidates in the price estimator to build an indicative package total."
+      },
+      {
+        "q": "Are category prices the final project rates?",
+        "a": "No. Prices on these pages are indicative for planning. Request a formal quote for quantity breaks, brand and delivery."
+      },
+      {
+        "q": "Can Shebi help shortlist panels & subframe for my façade?",
+        "a": "Yes. Share drawings, stone/ACP/glazing system notes and preferred corrosion class. We will recommend SKUs and issue a commercial offer."
+      }
+    ]
   },
   {
     "trade": "Anchors",
     "tradeSlug": "anchors",
     "name": "Mechanical anchors",
     "slug": "mechanical-anchors",
-    "count": 160
+    "count": 160,
+    "description": "Mechanical anchors products for anchors — used for bracket base plates, stone supports and structural attachments on site.",
+    "faqs": [
+      {
+        "q": "What is included under Mechanical anchors?",
+        "a": "This Anchors category groups 160 SKUs such as FAZ II Plus anchor, FBN II bolt anchor, HUS4-C screw anchor, HUS4-HR screw anchor. Each product guide explains use, variants and indicative pricing."
+      },
+      {
+        "q": "Where is mechanical anchors used?",
+        "a": "Within anchors packages — typically for bracket base plates, stone supports and structural attachments on site. Choose the product that matches the fixing schedule or BOQ description."
+      },
+      {
+        "q": "How do I compare options in Mechanical anchors?",
+        "a": "Open each product guide to filter material, grade and size, or add candidates in the price estimator to build an indicative package total."
+      },
+      {
+        "q": "Are category prices the final project rates?",
+        "a": "No. Prices on these pages are indicative for planning. Request a formal quote for quantity breaks, brand and delivery."
+      },
+      {
+        "q": "Can Shebi help shortlist mechanical anchors for my façade?",
+        "a": "Yes. Share drawings, stone/ACP/glazing system notes and preferred corrosion class. We will recommend SKUs and issue a commercial offer."
+      }
+    ]
   },
   {
     "trade": "Anchors",
     "tradeSlug": "anchors",
     "name": "Chemical anchoring",
     "slug": "chemical-anchoring",
-    "count": 30
+    "count": 30,
+    "description": "Chemical anchoring products for anchors — used for bracket base plates, stone supports and structural attachments on site.",
+    "faqs": [
+      {
+        "q": "What is included under Chemical anchoring?",
+        "a": "This Anchors category groups 30 SKUs such as Hilti HIT-HY 200 injection mortar + threaded stud, Hilti HIT-RE 500 V4 injection mortar + threaded stud, Rawlplug R-KER injection mortar + threaded stud, fischer FIS EM Plus injection mortar + threaded stud, fischer FIS V Plus injection mortar + threaded stud. Each product guide explains use, variants and indicative pricing."
+      },
+      {
+        "q": "Where is chemical anchoring used?",
+        "a": "Within anchors packages — typically for bracket base plates, stone supports and structural attachments on site. Choose the product that matches the fixing schedule or BOQ description."
+      },
+      {
+        "q": "How do I compare options in Chemical anchoring?",
+        "a": "Open each product guide to filter material, grade and size, or add candidates in the price estimator to build an indicative package total."
+      },
+      {
+        "q": "Are category prices the final project rates?",
+        "a": "No. Prices on these pages are indicative for planning. Request a formal quote for quantity breaks, brand and delivery."
+      },
+      {
+        "q": "Can Shebi help shortlist chemical anchoring for my façade?",
+        "a": "Yes. Share drawings, stone/ACP/glazing system notes and preferred corrosion class. We will recommend SKUs and issue a commercial offer."
+      }
+    ]
   },
   {
     "trade": "Brackets",
     "tradeSlug": "brackets",
     "name": "Façade / stone brackets",
     "slug": "facade-stone-brackets",
-    "count": 2240
+    "count": 2240,
+    "description": "Façade / stone brackets products for brackets — used for stone kerf support, ACP cassette hangers, curtain-wall cleats and custom MS/SS fabricated supports.",
+    "faqs": [
+      {
+        "q": "What is included under Façade / stone brackets?",
+        "a": "This Brackets category groups 2,240 SKUs such as Adjustable angle bracket, Curtain wall cleat, Gusset plate, L bracket, Rail connector, Stone kerf bracket, T bracket, U bracket. Each product guide explains use, variants and indicative pricing."
+      },
+      {
+        "q": "Where is façade / stone brackets used?",
+        "a": "Within brackets packages — typically for stone kerf support, ACP cassette hangers, curtain-wall cleats and custom MS/SS fabricated supports. Choose the product that matches the fixing schedule or BOQ description."
+      },
+      {
+        "q": "How do I compare options in Façade / stone brackets?",
+        "a": "Open each product guide to filter material, grade and size, or add candidates in the price estimator to build an indicative package total."
+      },
+      {
+        "q": "Are category prices the final project rates?",
+        "a": "No. Prices on these pages are indicative for planning. Request a formal quote for quantity breaks, brand and delivery."
+      },
+      {
+        "q": "Can Shebi help shortlist façade / stone brackets for my façade?",
+        "a": "Yes. Share drawings, stone/ACP/glazing system notes and preferred corrosion class. We will recommend SKUs and issue a commercial offer."
+      }
+    ]
   },
   {
     "trade": "Consumables",
     "tradeSlug": "consumables",
     "name": "Sealants & adhesives",
     "slug": "sealants-adhesives",
-    "count": 90
+    "count": 90,
+    "description": "Sealants & adhesives products for consumables — used for weather sealing, bonding, chemical anchoring and finishing details.",
+    "faqs": [
+      {
+        "q": "What is included under Sealants & adhesives?",
+        "a": "This Consumables category groups 90 SKUs such as Chemical anchor resin, EPDM gasket adhesive, Epoxy adhesive, Firestop sealant, Neutral cure silicone, PU sealant, Structural silicone, VHB tape. Each product guide explains use, variants and indicative pricing."
+      },
+      {
+        "q": "Where is sealants & adhesives used?",
+        "a": "Within consumables packages — typically for weather sealing, bonding, chemical anchoring and finishing details. Choose the product that matches the fixing schedule or BOQ description."
+      },
+      {
+        "q": "How do I compare options in Sealants & adhesives?",
+        "a": "Open each product guide to filter material, grade and size, or add candidates in the price estimator to build an indicative package total."
+      },
+      {
+        "q": "Are category prices the final project rates?",
+        "a": "No. Prices on these pages are indicative for planning. Request a formal quote for quantity breaks, brand and delivery."
+      },
+      {
+        "q": "Can Shebi help shortlist sealants & adhesives for my façade?",
+        "a": "Yes. Share drawings, stone/ACP/glazing system notes and preferred corrosion class. We will recommend SKUs and issue a commercial offer."
+      }
+    ]
   },
   {
     "trade": "Fasteners",
     "tradeSlug": "fasteners",
     "name": "Carbon steel / coated",
     "slug": "carbon-steel-coated",
-    "count": 1660
+    "count": 1660,
+    "description": "Carbon steel / coated products for fasteners — used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works.",
+    "faqs": [
+      {
+        "q": "What is included under Carbon steel / coated?",
+        "a": "This Fasteners category groups 1,660 SKUs such as Allen cap screw, Anchor bolt, Hex bolt, Hex bolt partial thread. Each product guide explains use, variants and indicative pricing."
+      },
+      {
+        "q": "Where is carbon steel / coated used?",
+        "a": "Within fasteners packages — typically for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Choose the product that matches the fixing schedule or BOQ description."
+      },
+      {
+        "q": "How do I compare options in Carbon steel / coated?",
+        "a": "Open each product guide to filter material, grade and size, or add candidates in the price estimator to build an indicative package total."
+      },
+      {
+        "q": "Are category prices the final project rates?",
+        "a": "No. Prices on these pages are indicative for planning. Request a formal quote for quantity breaks, brand and delivery."
+      },
+      {
+        "q": "Can Shebi help shortlist carbon steel / coated for my façade?",
+        "a": "Yes. Share drawings, stone/ACP/glazing system notes and preferred corrosion class. We will recommend SKUs and issue a commercial offer."
+      }
+    ]
   },
   {
     "trade": "Fasteners",
     "tradeSlug": "fasteners",
     "name": "Bolts & screws",
     "slug": "bolts-screws",
-    "count": 830
+    "count": 830,
+    "description": "Bolts & screws products for fasteners — used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works.",
+    "faqs": [
+      {
+        "q": "What is included under Bolts & screws?",
+        "a": "This Fasteners category groups 830 SKUs such as Allen cap screw, Countersunk Allen screw, Hex bolt full thread, Hex bolt partial thread, Pan head machine screw. Each product guide explains use, variants and indicative pricing."
+      },
+      {
+        "q": "Where is bolts & screws used?",
+        "a": "Within fasteners packages — typically for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Choose the product that matches the fixing schedule or BOQ description."
+      },
+      {
+        "q": "How do I compare options in Bolts & screws?",
+        "a": "Open each product guide to filter material, grade and size, or add candidates in the price estimator to build an indicative package total."
+      },
+      {
+        "q": "Are category prices the final project rates?",
+        "a": "No. Prices on these pages are indicative for planning. Request a formal quote for quantity breaks, brand and delivery."
+      },
+      {
+        "q": "Can Shebi help shortlist bolts & screws for my façade?",
+        "a": "Yes. Share drawings, stone/ACP/glazing system notes and preferred corrosion class. We will recommend SKUs and issue a commercial offer."
+      }
+    ]
   },
   {
     "trade": "Fasteners",
     "tradeSlug": "fasteners",
     "name": "Blind rivets",
     "slug": "blind-rivets",
-    "count": 486
+    "count": 486,
+    "description": "Blind rivets products for fasteners — used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works.",
+    "faqs": [
+      {
+        "q": "What is included under Blind rivets?",
+        "a": "This Fasteners category groups 486 SKUs such as Pop rivet – Countersunk, Pop rivet – Dome, Pop rivet – Large flange. Each product guide explains use, variants and indicative pricing."
+      },
+      {
+        "q": "Where is blind rivets used?",
+        "a": "Within fasteners packages — typically for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Choose the product that matches the fixing schedule or BOQ description."
+      },
+      {
+        "q": "How do I compare options in Blind rivets?",
+        "a": "Open each product guide to filter material, grade and size, or add candidates in the price estimator to build an indicative package total."
+      },
+      {
+        "q": "Are category prices the final project rates?",
+        "a": "No. Prices on these pages are indicative for planning. Request a formal quote for quantity breaks, brand and delivery."
+      },
+      {
+        "q": "Can Shebi help shortlist blind rivets for my façade?",
+        "a": "Yes. Share drawings, stone/ACP/glazing system notes and preferred corrosion class. We will recommend SKUs and issue a commercial offer."
+      }
+    ]
   },
   {
     "trade": "Fasteners",
     "tradeSlug": "fasteners",
     "name": "Self drilling / tapping screws",
     "slug": "self-drilling-tapping-screws",
-    "count": 384
+    "count": 384,
+    "description": "Self drilling / tapping screws products for fasteners — used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works.",
+    "faqs": [
+      {
+        "q": "What is included under Self drilling / tapping screws?",
+        "a": "This Fasteners category groups 384 SKUs such as Self drilling screw – Countersunk head, Self drilling screw – Hex washer head, Self drilling screw – Pan head, Self drilling screw – Wafer head. Each product guide explains use, variants and indicative pricing."
+      },
+      {
+        "q": "Where is self drilling / tapping screws used?",
+        "a": "Within fasteners packages — typically for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Choose the product that matches the fixing schedule or BOQ description."
+      },
+      {
+        "q": "How do I compare options in Self drilling / tapping screws?",
+        "a": "Open each product guide to filter material, grade and size, or add candidates in the price estimator to build an indicative package total."
+      },
+      {
+        "q": "Are category prices the final project rates?",
+        "a": "No. Prices on these pages are indicative for planning. Request a formal quote for quantity breaks, brand and delivery."
+      },
+      {
+        "q": "Can Shebi help shortlist self drilling / tapping screws for my façade?",
+        "a": "Yes. Share drawings, stone/ACP/glazing system notes and preferred corrosion class. We will recommend SKUs and issue a commercial offer."
+      }
+    ]
   },
   {
     "trade": "Fasteners",
     "tradeSlug": "fasteners",
     "name": "Threaded rods",
     "slug": "threaded-rods",
-    "count": 96
+    "count": 96,
+    "description": "Threaded rods products for fasteners — used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works.",
+    "faqs": [
+      {
+        "q": "What is included under Threaded rods?",
+        "a": "This Fasteners category groups 96 SKUs such as Fully threaded rod. Each product guide explains use, variants and indicative pricing."
+      },
+      {
+        "q": "Where is threaded rods used?",
+        "a": "Within fasteners packages — typically for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Choose the product that matches the fixing schedule or BOQ description."
+      },
+      {
+        "q": "How do I compare options in Threaded rods?",
+        "a": "Open each product guide to filter material, grade and size, or add candidates in the price estimator to build an indicative package total."
+      },
+      {
+        "q": "Are category prices the final project rates?",
+        "a": "No. Prices on these pages are indicative for planning. Request a formal quote for quantity breaks, brand and delivery."
+      },
+      {
+        "q": "Can Shebi help shortlist threaded rods for my façade?",
+        "a": "Yes. Share drawings, stone/ACP/glazing system notes and preferred corrosion class. We will recommend SKUs and issue a commercial offer."
+      }
+    ]
   },
   {
     "trade": "Fasteners",
     "tradeSlug": "fasteners",
     "name": "Nuts",
     "slug": "nuts",
-    "count": 80
+    "count": 80,
+    "description": "Nuts products for fasteners — used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works.",
+    "faqs": [
+      {
+        "q": "What is included under Nuts?",
+        "a": "This Fasteners category groups 80 SKUs such as Dome nut, Flange nut, Hex nut, Nyloc nut, Weld nut. Each product guide explains use, variants and indicative pricing."
+      },
+      {
+        "q": "Where is nuts used?",
+        "a": "Within fasteners packages — typically for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Choose the product that matches the fixing schedule or BOQ description."
+      },
+      {
+        "q": "How do I compare options in Nuts?",
+        "a": "Open each product guide to filter material, grade and size, or add candidates in the price estimator to build an indicative package total."
+      },
+      {
+        "q": "Are category prices the final project rates?",
+        "a": "No. Prices on these pages are indicative for planning. Request a formal quote for quantity breaks, brand and delivery."
+      },
+      {
+        "q": "Can Shebi help shortlist nuts for my façade?",
+        "a": "Yes. Share drawings, stone/ACP/glazing system notes and preferred corrosion class. We will recommend SKUs and issue a commercial offer."
+      }
+    ]
   },
   {
     "trade": "Fasteners",
     "tradeSlug": "fasteners",
     "name": "Washers",
     "slug": "washers",
-    "count": 64
+    "count": 64,
+    "description": "Washers products for fasteners — used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works.",
+    "faqs": [
+      {
+        "q": "What is included under Washers?",
+        "a": "This Fasteners category groups 64 SKUs such as Fender washer, Large OD washer, Plain washer, Spring washer. Each product guide explains use, variants and indicative pricing."
+      },
+      {
+        "q": "Where is washers used?",
+        "a": "Within fasteners packages — typically for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Choose the product that matches the fixing schedule or BOQ description."
+      },
+      {
+        "q": "How do I compare options in Washers?",
+        "a": "Open each product guide to filter material, grade and size, or add candidates in the price estimator to build an indicative package total."
+      },
+      {
+        "q": "Are category prices the final project rates?",
+        "a": "No. Prices on these pages are indicative for planning. Request a formal quote for quantity breaks, brand and delivery."
+      },
+      {
+        "q": "Can Shebi help shortlist washers for my façade?",
+        "a": "Yes. Share drawings, stone/ACP/glazing system notes and preferred corrosion class. We will recommend SKUs and issue a commercial offer."
+      }
+    ]
   },
   {
     "trade": "Finishes & access",
     "tradeSlug": "finishes-access",
     "name": "Services / consumables",
     "slug": "services-consumables",
-    "count": 12
+    "count": 12,
+    "description": "Services / consumables products for finishes & access — used for coating, protection and site finishing of metal and cladding packages.",
+    "faqs": [
+      {
+        "q": "What is included under Services / consumables?",
+        "a": "This Finishes & access category groups 12 SKUs such as Anti-corrosion coating, Boom lift hire, Crane hire, Epoxy primer, Fireproof coating, Hot dip galvanizing, PU top coat, PVDF coating. Each product guide explains use, variants and indicative pricing."
+      },
+      {
+        "q": "Where is services / consumables used?",
+        "a": "Within finishes & access packages — typically for coating, protection and site finishing of metal and cladding packages. Choose the product that matches the fixing schedule or BOQ description."
+      },
+      {
+        "q": "How do I compare options in Services / consumables?",
+        "a": "Open each product guide to filter material, grade and size, or add candidates in the price estimator to build an indicative package total."
+      },
+      {
+        "q": "Are category prices the final project rates?",
+        "a": "No. Prices on these pages are indicative for planning. Request a formal quote for quantity breaks, brand and delivery."
+      },
+      {
+        "q": "Can Shebi help shortlist services / consumables for my façade?",
+        "a": "Yes. Share drawings, stone/ACP/glazing system notes and preferred corrosion class. We will recommend SKUs and issue a commercial offer."
+      }
+    ]
   },
   {
     "trade": "Fixings",
     "tradeSlug": "fixings",
     "name": "Special fasteners",
     "slug": "special-fasteners",
-    "count": 216
+    "count": 216,
+    "description": "Special fasteners products for fixings — used for transferring cladding loads to concrete or steel back-up walls.",
+    "faqs": [
+      {
+        "q": "What is included under Special fasteners?",
+        "a": "This Fixings category groups 216 SKUs such as Stud anchor / threaded stud. Each product guide explains use, variants and indicative pricing."
+      },
+      {
+        "q": "Where is special fasteners used?",
+        "a": "Within fixings packages — typically for transferring cladding loads to concrete or steel back-up walls. Choose the product that matches the fixing schedule or BOQ description."
+      },
+      {
+        "q": "How do I compare options in Special fasteners?",
+        "a": "Open each product guide to filter material, grade and size, or add candidates in the price estimator to build an indicative package total."
+      },
+      {
+        "q": "Are category prices the final project rates?",
+        "a": "No. Prices on these pages are indicative for planning. Request a formal quote for quantity breaks, brand and delivery."
+      },
+      {
+        "q": "Can Shebi help shortlist special fasteners for my façade?",
+        "a": "Yes. Share drawings, stone/ACP/glazing system notes and preferred corrosion class. We will recommend SKUs and issue a commercial offer."
+      }
+    ]
   },
   {
     "trade": "Glazing",
     "tradeSlug": "glazing",
     "name": "Hardware & accessories",
     "slug": "hardware-accessories",
-    "count": 175
+    "count": 175,
+    "description": "Hardware & accessories products for glazing — used for unitised and stick curtain walls, canopies, glass doors and façade weather sealing.",
+    "faqs": [
+      {
+        "q": "What is included under Hardware & accessories?",
+        "a": "This Glazing category groups 175 SKUs such as Backer rod, D clamp, Door closer, EPDM glazing gasket, EPDM wedge gasket, Floor spring, Glass clamp, Glass door handle. Each product guide explains use, variants and indicative pricing."
+      },
+      {
+        "q": "Where is hardware & accessories used?",
+        "a": "Within glazing packages — typically for unitised and stick curtain walls, canopies, glass doors and façade weather sealing. Choose the product that matches the fixing schedule or BOQ description."
+      },
+      {
+        "q": "How do I compare options in Hardware & accessories?",
+        "a": "Open each product guide to filter material, grade and size, or add candidates in the price estimator to build an indicative package total."
+      },
+      {
+        "q": "Are category prices the final project rates?",
+        "a": "No. Prices on these pages are indicative for planning. Request a formal quote for quantity breaks, brand and delivery."
+      },
+      {
+        "q": "Can Shebi help shortlist hardware & accessories for my façade?",
+        "a": "Yes. Share drawings, stone/ACP/glazing system notes and preferred corrosion class. We will recommend SKUs and issue a commercial offer."
+      }
+    ]
   },
   {
     "trade": "Glazing",
     "tradeSlug": "glazing",
     "name": "Glass types",
     "slug": "glass-types",
-    "count": 144
+    "count": 144,
+    "description": "Glass types products for glazing — used for unitised and stick curtain walls, canopies, glass doors and façade weather sealing.",
+    "faqs": [
+      {
+        "q": "What is included under Glass types?",
+        "a": "This Glazing category groups 144 SKUs such as Ceramic frit glass, Fire rated glass, Glass fins, Heat strengthened glass, IGU – double glazed, IGU – triple glazed, Laminated glass, Low-E coated glass. Each product guide explains use, variants and indicative pricing."
+      },
+      {
+        "q": "Where is glass types used?",
+        "a": "Within glazing packages — typically for unitised and stick curtain walls, canopies, glass doors and façade weather sealing. Choose the product that matches the fixing schedule or BOQ description."
+      },
+      {
+        "q": "How do I compare options in Glass types?",
+        "a": "Open each product guide to filter material, grade and size, or add candidates in the price estimator to build an indicative package total."
+      },
+      {
+        "q": "Are category prices the final project rates?",
+        "a": "No. Prices on these pages are indicative for planning. Request a formal quote for quantity breaks, brand and delivery."
+      },
+      {
+        "q": "Can Shebi help shortlist glass types for my façade?",
+        "a": "Yes. Share drawings, stone/ACP/glazing system notes and preferred corrosion class. We will recommend SKUs and issue a commercial offer."
+      }
+    ]
   },
   {
     "trade": "Metalwork",
     "tradeSlug": "metalwork",
     "name": "Profiles & sections",
     "slug": "profiles-sections",
-    "count": 192
+    "count": 192,
+    "description": "Profiles & sections products for metalwork — used for subframes, flashings, framing and fabricated accessories.",
+    "faqs": [
+      {
+        "q": "What is included under Profiles & sections?",
+        "a": "This Metalwork category groups 192 SKUs such as Aluminium angle, Aluminium channel, Aluminium flat bar, Aluminium plate, Aluminium tube, GI tube, HDG steel section, MS CHS round tube. Each product guide explains use, variants and indicative pricing."
+      },
+      {
+        "q": "Where is profiles & sections used?",
+        "a": "Within metalwork packages — typically for subframes, flashings, framing and fabricated accessories. Choose the product that matches the fixing schedule or BOQ description."
+      },
+      {
+        "q": "How do I compare options in Profiles & sections?",
+        "a": "Open each product guide to filter material, grade and size, or add candidates in the price estimator to build an indicative package total."
+      },
+      {
+        "q": "Are category prices the final project rates?",
+        "a": "No. Prices on these pages are indicative for planning. Request a formal quote for quantity breaks, brand and delivery."
+      },
+      {
+        "q": "Can Shebi help shortlist profiles & sections for my façade?",
+        "a": "Yes. Share drawings, stone/ACP/glazing system notes and preferred corrosion class. We will recommend SKUs and issue a commercial offer."
+      }
+    ]
   },
   {
     "trade": "Stone cladding",
     "tradeSlug": "stone-cladding",
     "name": "Natural stone",
     "slug": "natural-stone",
-    "count": 360
+    "count": 360,
+    "description": "Natural stone products for stone cladding — used for granite, marble and limestone cladding on high-rise and commercial envelopes.",
+    "faqs": [
+      {
+        "q": "What is included under Natural stone?",
+        "a": "This Stone cladding category groups 360 SKUs such as Absolute Black granite, Black Galaxy granite, Imported marble, Indian marble, Kashmir White granite, Limestone, Quartzite, Sandstone. Each product guide explains use, variants and indicative pricing."
+      },
+      {
+        "q": "Where is natural stone used?",
+        "a": "Within stone cladding packages — typically for granite, marble and limestone cladding on high-rise and commercial envelopes. Choose the product that matches the fixing schedule or BOQ description."
+      },
+      {
+        "q": "How do I compare options in Natural stone?",
+        "a": "Open each product guide to filter material, grade and size, or add candidates in the price estimator to build an indicative package total."
+      },
+      {
+        "q": "Are category prices the final project rates?",
+        "a": "No. Prices on these pages are indicative for planning. Request a formal quote for quantity breaks, brand and delivery."
+      },
+      {
+        "q": "Can Shebi help shortlist natural stone for my façade?",
+        "a": "Yes. Share drawings, stone/ACP/glazing system notes and preferred corrosion class. We will recommend SKUs and issue a commercial offer."
+      }
+    ]
   },
   {
     "trade": "Stone cladding",
     "tradeSlug": "stone-cladding",
     "name": "Mechanical fixing",
     "slug": "mechanical-fixing",
-    "count": 264
+    "count": 264,
+    "description": "Mechanical fixing products for stone cladding — used for granite, marble and limestone cladding on high-rise and commercial envelopes.",
+    "faqs": [
+      {
+        "q": "What is included under Mechanical fixing?",
+        "a": "This Stone cladding category groups 264 SKUs such as Stone L bracket, Stone T bracket, Stone Z bracket, Stone cavity spacer, Stone dowel pin, Stone hook, Stone kerf clamp, Stone restraint clip. Each product guide explains use, variants and indicative pricing."
+      },
+      {
+        "q": "Where is mechanical fixing used?",
+        "a": "Within stone cladding packages — typically for granite, marble and limestone cladding on high-rise and commercial envelopes. Choose the product that matches the fixing schedule or BOQ description."
+      },
+      {
+        "q": "How do I compare options in Mechanical fixing?",
+        "a": "Open each product guide to filter material, grade and size, or add candidates in the price estimator to build an indicative package total."
+      },
+      {
+        "q": "Are category prices the final project rates?",
+        "a": "No. Prices on these pages are indicative for planning. Request a formal quote for quantity breaks, brand and delivery."
+      },
+      {
+        "q": "Can Shebi help shortlist mechanical fixing for my façade?",
+        "a": "Yes. Share drawings, stone/ACP/glazing system notes and preferred corrosion class. We will recommend SKUs and issue a commercial offer."
+      }
+    ]
   }
 ]

@@ -3,60 +3,320 @@
     "name": "Fasteners",
     "slug": "fasteners",
     "count": 3600,
-    "description": "Supply and indicative pricing for fasteners used on Shebi cladding, glazing and façade projects."
+    "description": "Bolts, screws, rivets and threaded fasteners for ACP, glazing, stone and metal façade packages in Mumbai.",
+    "faqs": [
+      {
+        "q": "What does the Fasteners catalog cover?",
+        "a": "Bolts, screws, rivets and threaded fasteners for ACP, glazing, stone and metal façade packages in Mumbai. This hub lists 3,600 SKUs across categories such as Blind rivets, Bolts & screws, Carbon steel / coated, Nuts, Self drilling / tapping screws, Threaded rods, with indicative Shebi pricing for planning."
+      },
+      {
+        "q": "Where are fasteners products used?",
+        "a": "They are used for panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works. Select a category or product guide to match materials and sizes to your drawings."
+      },
+      {
+        "q": "How should I pick products inside Fasteners?",
+        "a": "Open a product guide, filter grade/size/finish, then add the SKU in the estimator or send the shortlist for a formal quote. Do not use catalog rates as locked tender rates."
+      },
+      {
+        "q": "Are Shebi catalog rates inclusive of GST and freight?",
+        "a": "No. Rates are indicative supply prices. GST, freight, packing and installation are confirmed on the project quotation."
+      },
+      {
+        "q": "Can I get bulk or project pricing for fasteners?",
+        "a": "Yes. Share BOQ quantities, delivery location and preferred brands. Shebi Enterprises issues a formal offer with validity, lead time and commercial terms."
+      },
+      {
+        "q": "Does Shebi supply only in Mumbai?",
+        "a": "Shebi Enterprises is based in Mumbai and supplies façade and cladding materials to projects across India, subject to logistics and lead time on quote."
+      }
+    ]
   },
   {
     "name": "Brackets",
     "slug": "brackets",
     "count": 2240,
-    "description": "Supply and indicative pricing for brackets used on Shebi cladding, glazing and façade projects."
+    "description": "L, Z, T, U and adjustable façade brackets for stone, ACP and curtain-wall support systems.",
+    "faqs": [
+      {
+        "q": "What does the Brackets catalog cover?",
+        "a": "L, Z, T, U and adjustable façade brackets for stone, ACP and curtain-wall support systems. This hub lists 2,240 SKUs across categories such as Façade / stone brackets, with indicative Shebi pricing for planning."
+      },
+      {
+        "q": "Where are brackets products used?",
+        "a": "They are used for stone kerf support, ACP cassette hangers, curtain-wall cleats and custom MS/SS fabricated supports. Select a category or product guide to match materials and sizes to your drawings."
+      },
+      {
+        "q": "How should I pick products inside Brackets?",
+        "a": "Open a product guide, filter grade/size/finish, then add the SKU in the estimator or send the shortlist for a formal quote. Do not use catalog rates as locked tender rates."
+      },
+      {
+        "q": "Are Shebi catalog rates inclusive of GST and freight?",
+        "a": "No. Rates are indicative supply prices. GST, freight, packing and installation are confirmed on the project quotation."
+      },
+      {
+        "q": "Can I get bulk or project pricing for brackets?",
+        "a": "Yes. Share BOQ quantities, delivery location and preferred brands. Shebi Enterprises issues a formal offer with validity, lead time and commercial terms."
+      },
+      {
+        "q": "Does Shebi supply only in Mumbai?",
+        "a": "Shebi Enterprises is based in Mumbai and supplies façade and cladding materials to projects across India, subject to logistics and lead time on quote."
+      }
+    ]
   },
   {
     "name": "Stone cladding",
     "slug": "stone-cladding",
     "count": 624,
-    "description": "Supply and indicative pricing for stone cladding used on Shebi cladding, glazing and façade projects."
+    "description": "Natural stone, kerf clamps, anchors and mechanical fixing hardware for dry and wet stone façades.",
+    "faqs": [
+      {
+        "q": "What does the Stone cladding catalog cover?",
+        "a": "Natural stone, kerf clamps, anchors and mechanical fixing hardware for dry and wet stone façades. This hub lists 624 SKUs across categories such as Mechanical fixing, Natural stone, with indicative Shebi pricing for planning."
+      },
+      {
+        "q": "Where are stone cladding products used?",
+        "a": "They are used for granite, marble and limestone cladding on high-rise and commercial envelopes. Select a category or product guide to match materials and sizes to your drawings."
+      },
+      {
+        "q": "How should I pick products inside Stone cladding?",
+        "a": "Open a product guide, filter grade/size/finish, then add the SKU in the estimator or send the shortlist for a formal quote. Do not use catalog rates as locked tender rates."
+      },
+      {
+        "q": "Are Shebi catalog rates inclusive of GST and freight?",
+        "a": "No. Rates are indicative supply prices. GST, freight, packing and installation are confirmed on the project quotation."
+      },
+      {
+        "q": "Can I get bulk or project pricing for stone cladding?",
+        "a": "Yes. Share BOQ quantities, delivery location and preferred brands. Shebi Enterprises issues a formal offer with validity, lead time and commercial terms."
+      },
+      {
+        "q": "Does Shebi supply only in Mumbai?",
+        "a": "Shebi Enterprises is based in Mumbai and supplies façade and cladding materials to projects across India, subject to logistics and lead time on quote."
+      }
+    ]
   },
   {
     "name": "Glazing",
     "slug": "glazing",
     "count": 319,
-    "description": "Supply and indicative pricing for glazing used on Shebi cladding, glazing and façade projects."
+    "description": "Glass types, spider fittings, pressure plates, gaskets and sealants for curtain wall and structural glazing.",
+    "faqs": [
+      {
+        "q": "What does the Glazing catalog cover?",
+        "a": "Glass types, spider fittings, pressure plates, gaskets and sealants for curtain wall and structural glazing. This hub lists 319 SKUs across categories such as Glass types, Hardware & accessories, with indicative Shebi pricing for planning."
+      },
+      {
+        "q": "Where are glazing products used?",
+        "a": "They are used for unitised and stick curtain walls, canopies, glass doors and façade weather sealing. Select a category or product guide to match materials and sizes to your drawings."
+      },
+      {
+        "q": "How should I pick products inside Glazing?",
+        "a": "Open a product guide, filter grade/size/finish, then add the SKU in the estimator or send the shortlist for a formal quote. Do not use catalog rates as locked tender rates."
+      },
+      {
+        "q": "Are Shebi catalog rates inclusive of GST and freight?",
+        "a": "No. Rates are indicative supply prices. GST, freight, packing and installation are confirmed on the project quotation."
+      },
+      {
+        "q": "Can I get bulk or project pricing for glazing?",
+        "a": "Yes. Share BOQ quantities, delivery location and preferred brands. Shebi Enterprises issues a formal offer with validity, lead time and commercial terms."
+      },
+      {
+        "q": "Does Shebi supply only in Mumbai?",
+        "a": "Shebi Enterprises is based in Mumbai and supplies façade and cladding materials to projects across India, subject to logistics and lead time on quote."
+      }
+    ]
   },
   {
     "name": "Fixings",
     "slug": "fixings",
     "count": 216,
-    "description": "Supply and indicative pricing for fixings used on Shebi cladding, glazing and façade projects."
+    "description": "Specialist façade fixings and connectors that bridge brackets, panels and primary structure.",
+    "faqs": [
+      {
+        "q": "What does the Fixings catalog cover?",
+        "a": "Specialist façade fixings and connectors that bridge brackets, panels and primary structure. This hub lists 216 SKUs across categories such as Special fasteners, with indicative Shebi pricing for planning."
+      },
+      {
+        "q": "Where are fixings products used?",
+        "a": "They are used for transferring cladding loads to concrete or steel back-up walls. Select a category or product guide to match materials and sizes to your drawings."
+      },
+      {
+        "q": "How should I pick products inside Fixings?",
+        "a": "Open a product guide, filter grade/size/finish, then add the SKU in the estimator or send the shortlist for a formal quote. Do not use catalog rates as locked tender rates."
+      },
+      {
+        "q": "Are Shebi catalog rates inclusive of GST and freight?",
+        "a": "No. Rates are indicative supply prices. GST, freight, packing and installation are confirmed on the project quotation."
+      },
+      {
+        "q": "Can I get bulk or project pricing for fixings?",
+        "a": "Yes. Share BOQ quantities, delivery location and preferred brands. Shebi Enterprises issues a formal offer with validity, lead time and commercial terms."
+      },
+      {
+        "q": "Does Shebi supply only in Mumbai?",
+        "a": "Shebi Enterprises is based in Mumbai and supplies façade and cladding materials to projects across India, subject to logistics and lead time on quote."
+      }
+    ]
   },
   {
     "name": "Metalwork",
     "slug": "metalwork",
     "count": 192,
-    "description": "Supply and indicative pricing for metalwork used on Shebi cladding, glazing and façade projects."
+    "description": "MS, SS, aluminium and GI sections, plates and tubes for façade metalwork and custom fabrication.",
+    "faqs": [
+      {
+        "q": "What does the Metalwork catalog cover?",
+        "a": "MS, SS, aluminium and GI sections, plates and tubes for façade metalwork and custom fabrication. This hub lists 192 SKUs across categories such as Profiles & sections, with indicative Shebi pricing for planning."
+      },
+      {
+        "q": "Where are metalwork products used?",
+        "a": "They are used for subframes, flashings, framing and fabricated accessories. Select a category or product guide to match materials and sizes to your drawings."
+      },
+      {
+        "q": "How should I pick products inside Metalwork?",
+        "a": "Open a product guide, filter grade/size/finish, then add the SKU in the estimator or send the shortlist for a formal quote. Do not use catalog rates as locked tender rates."
+      },
+      {
+        "q": "Are Shebi catalog rates inclusive of GST and freight?",
+        "a": "No. Rates are indicative supply prices. GST, freight, packing and installation are confirmed on the project quotation."
+      },
+      {
+        "q": "Can I get bulk or project pricing for metalwork?",
+        "a": "Yes. Share BOQ quantities, delivery location and preferred brands. Shebi Enterprises issues a formal offer with validity, lead time and commercial terms."
+      },
+      {
+        "q": "Does Shebi supply only in Mumbai?",
+        "a": "Shebi Enterprises is based in Mumbai and supplies façade and cladding materials to projects across India, subject to logistics and lead time on quote."
+      }
+    ]
   },
   {
     "name": "Anchors",
     "slug": "anchors",
     "count": 190,
-    "description": "Supply and indicative pricing for anchors used on Shebi cladding, glazing and façade projects."
+    "description": "Mechanical and chemical anchors for fixing brackets and façade supports into concrete or masonry.",
+    "faqs": [
+      {
+        "q": "What does the Anchors catalog cover?",
+        "a": "Mechanical and chemical anchors for fixing brackets and façade supports into concrete or masonry. This hub lists 190 SKUs across categories such as Chemical anchoring, Mechanical anchors, with indicative Shebi pricing for planning."
+      },
+      {
+        "q": "Where are anchors products used?",
+        "a": "They are used for bracket base plates, stone supports and structural attachments on site. Select a category or product guide to match materials and sizes to your drawings."
+      },
+      {
+        "q": "How should I pick products inside Anchors?",
+        "a": "Open a product guide, filter grade/size/finish, then add the SKU in the estimator or send the shortlist for a formal quote. Do not use catalog rates as locked tender rates."
+      },
+      {
+        "q": "Are Shebi catalog rates inclusive of GST and freight?",
+        "a": "No. Rates are indicative supply prices. GST, freight, packing and installation are confirmed on the project quotation."
+      },
+      {
+        "q": "Can I get bulk or project pricing for anchors?",
+        "a": "Yes. Share BOQ quantities, delivery location and preferred brands. Shebi Enterprises issues a formal offer with validity, lead time and commercial terms."
+      },
+      {
+        "q": "Does Shebi supply only in Mumbai?",
+        "a": "Shebi Enterprises is based in Mumbai and supplies façade and cladding materials to projects across India, subject to logistics and lead time on quote."
+      }
+    ]
   },
   {
     "name": "ACP",
     "slug": "acp",
     "count": 179,
-    "description": "Supply and indicative pricing for acp used on Shebi cladding, glazing and façade projects."
+    "description": "ACP panels, solid aluminium sheet, extrusions and cassette accessories for aluminium composite façades.",
+    "faqs": [
+      {
+        "q": "What does the ACP catalog cover?",
+        "a": "ACP panels, solid aluminium sheet, extrusions and cassette accessories for aluminium composite façades. This hub lists 179 SKUs across categories such as Accessories & consumables, Panels & subframe, with indicative Shebi pricing for planning."
+      },
+      {
+        "q": "Where are acp products used?",
+        "a": "They are used for ventilated cladding, signage panels and rainscreen packages. Select a category or product guide to match materials and sizes to your drawings."
+      },
+      {
+        "q": "How should I pick products inside ACP?",
+        "a": "Open a product guide, filter grade/size/finish, then add the SKU in the estimator or send the shortlist for a formal quote. Do not use catalog rates as locked tender rates."
+      },
+      {
+        "q": "Are Shebi catalog rates inclusive of GST and freight?",
+        "a": "No. Rates are indicative supply prices. GST, freight, packing and installation are confirmed on the project quotation."
+      },
+      {
+        "q": "Can I get bulk or project pricing for acp?",
+        "a": "Yes. Share BOQ quantities, delivery location and preferred brands. Shebi Enterprises issues a formal offer with validity, lead time and commercial terms."
+      },
+      {
+        "q": "Does Shebi supply only in Mumbai?",
+        "a": "Shebi Enterprises is based in Mumbai and supplies façade and cladding materials to projects across India, subject to logistics and lead time on quote."
+      }
+    ]
   },
   {
     "name": "Consumables",
     "slug": "consumables",
     "count": 90,
-    "description": "Supply and indicative pricing for consumables used on Shebi cladding, glazing and façade projects."
+    "description": "Sealants, tapes, resins and site consumables that complete façade and cladding installations.",
+    "faqs": [
+      {
+        "q": "What does the Consumables catalog cover?",
+        "a": "Sealants, tapes, resins and site consumables that complete façade and cladding installations. This hub lists 90 SKUs across categories such as Sealants & adhesives, with indicative Shebi pricing for planning."
+      },
+      {
+        "q": "Where are consumables products used?",
+        "a": "They are used for weather sealing, bonding, chemical anchoring and finishing details. Select a category or product guide to match materials and sizes to your drawings."
+      },
+      {
+        "q": "How should I pick products inside Consumables?",
+        "a": "Open a product guide, filter grade/size/finish, then add the SKU in the estimator or send the shortlist for a formal quote. Do not use catalog rates as locked tender rates."
+      },
+      {
+        "q": "Are Shebi catalog rates inclusive of GST and freight?",
+        "a": "No. Rates are indicative supply prices. GST, freight, packing and installation are confirmed on the project quotation."
+      },
+      {
+        "q": "Can I get bulk or project pricing for consumables?",
+        "a": "Yes. Share BOQ quantities, delivery location and preferred brands. Shebi Enterprises issues a formal offer with validity, lead time and commercial terms."
+      },
+      {
+        "q": "Does Shebi supply only in Mumbai?",
+        "a": "Shebi Enterprises is based in Mumbai and supplies façade and cladding materials to projects across India, subject to logistics and lead time on quote."
+      }
+    ]
   },
   {
     "name": "Finishes & access",
     "slug": "finishes-access",
     "count": 12,
-    "description": "Supply and indicative pricing for finishes & access used on Shebi cladding, glazing and façade projects."
+    "description": "Protective finishes and access-related supply items that support façade installation quality.",
+    "faqs": [
+      {
+        "q": "What does the Finishes & access catalog cover?",
+        "a": "Protective finishes and access-related supply items that support façade installation quality. This hub lists 12 SKUs across categories such as Services / consumables, with indicative Shebi pricing for planning."
+      },
+      {
+        "q": "Where are finishes & access products used?",
+        "a": "They are used for coating, protection and site finishing of metal and cladding packages. Select a category or product guide to match materials and sizes to your drawings."
+      },
+      {
+        "q": "How should I pick products inside Finishes & access?",
+        "a": "Open a product guide, filter grade/size/finish, then add the SKU in the estimator or send the shortlist for a formal quote. Do not use catalog rates as locked tender rates."
+      },
+      {
+        "q": "Are Shebi catalog rates inclusive of GST and freight?",
+        "a": "No. Rates are indicative supply prices. GST, freight, packing and installation are confirmed on the project quotation."
+      },
+      {
+        "q": "Can I get bulk or project pricing for finishes & access?",
+        "a": "Yes. Share BOQ quantities, delivery location and preferred brands. Shebi Enterprises issues a formal offer with validity, lead time and commercial terms."
+      },
+      {
+        "q": "Does Shebi supply only in Mumbai?",
+        "a": "Shebi Enterprises is based in Mumbai and supplies façade and cladding materials to projects across India, subject to logistics and lead time on quote."
+      }
+    ]
   }
 ]

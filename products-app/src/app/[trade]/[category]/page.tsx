@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import {
   absoluteUrl,
@@ -68,8 +69,8 @@ export default async function CategoryPage({
         <p className="eyebrow">{trade.name}</p>
         <h1>{cat.name}</h1>
         <p>
-          {cat.count} SKUs across {items.length} product guides with indicative
-          pricing.
+          {cat.description ||
+            `${cat.count} SKUs across ${items.length} product guides with indicative pricing.`}
         </p>
       </section>
       <section className="section">
@@ -85,6 +86,14 @@ export default async function CategoryPage({
           ))}
         </div>
       </section>
+
+      {cat.faqs && cat.faqs.length > 0 && (
+        <FaqSection
+          title={`FAQs about ${cat.name}`}
+          intro={`What belongs in this category, where it is used, and how to shortlist products for your BOQ.`}
+          faqs={cat.faqs}
+        />
+      )}
     </>
   );
 }

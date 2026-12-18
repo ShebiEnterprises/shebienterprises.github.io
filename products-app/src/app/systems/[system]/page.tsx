@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { absoluteUrl, getSystems } from "@/lib/data";
 import { inr } from "@/lib/format";
@@ -95,6 +96,14 @@ export default async function SystemPage({
           </table>
         </div>
       </section>
+
+      {pack.faqs && pack.faqs.length > 0 && (
+        <FaqSection
+          title={`FAQs about ${pack.name}`}
+          intro="What this system library covers, how to plan BOQs, and how Shebi quotes full packages."
+          faqs={pack.faqs}
+        />
+      )}
     </>
   );
 }

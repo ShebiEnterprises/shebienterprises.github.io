@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CatalogSearch } from "@/components/CatalogSearch";
+import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { getItems, getMeta, getTrades, absoluteUrl } from "@/lib/data";
+import { HOME_FAQS } from "@/lib/pageFaqs";
 import { productOg } from "@/lib/seo";
 
 export const metadata: Metadata = productOg({
@@ -104,6 +106,12 @@ export default function HomePage() {
         <p>Filter the product library, then open a guide with SKU options and pricing.</p>
         <CatalogSearch items={items} trades={trades} />
       </section>
+
+      <FaqSection
+        title="Products catalog FAQs"
+        intro="What this library covers, how pricing works, and how to estimate or quote a façade package."
+        faqs={HOME_FAQS}
+      />
     </>
   );
 }

@@ -110,32 +110,310 @@ def pricing_from_row(r: dict) -> dict:
     }
 
 
-def use_cases_from_notes(notes: str, item: str, trade: str) -> list[str]:
+TRADE_BLURBS = {
+    "Fasteners": {
+        "description": "Bolts, screws, rivets and threaded fasteners for ACP, glazing, stone and metal façade packages in Mumbai.",
+        "used": "panel fixing, subframe joints, flashings and secondary steel connections on cladding and curtain-wall works",
+    },
+    "Brackets": {
+        "description": "L, Z, T, U and adjustable façade brackets for stone, ACP and curtain-wall support systems.",
+        "used": "stone kerf support, ACP cassette hangers, curtain-wall cleats and custom MS/SS fabricated supports",
+    },
+    "Stone cladding": {
+        "description": "Natural stone, kerf clamps, anchors and mechanical fixing hardware for dry and wet stone façades.",
+        "used": "granite, marble and limestone cladding on high-rise and commercial envelopes",
+    },
+    "Glazing": {
+        "description": "Glass types, spider fittings, pressure plates, gaskets and sealants for curtain wall and structural glazing.",
+        "used": "unitised and stick curtain walls, canopies, glass doors and façade weather sealing",
+    },
+    "Fixings": {
+        "description": "Specialist façade fixings and connectors that bridge brackets, panels and primary structure.",
+        "used": "transferring cladding loads to concrete or steel back-up walls",
+    },
+    "Metalwork": {
+        "description": "MS, SS, aluminium and GI sections, plates and tubes for façade metalwork and custom fabrication.",
+        "used": "subframes, flashings, framing and fabricated accessories",
+    },
+    "Anchors": {
+        "description": "Mechanical and chemical anchors for fixing brackets and façade supports into concrete or masonry.",
+        "used": "bracket base plates, stone supports and structural attachments on site",
+    },
+    "ACP": {
+        "description": "ACP panels, solid aluminium sheet, extrusions and cassette accessories for aluminium composite façades.",
+        "used": "ventilated cladding, signage panels and rainscreen packages",
+    },
+    "Consumables": {
+        "description": "Sealants, tapes, resins and site consumables that complete façade and cladding installations.",
+        "used": "weather sealing, bonding, chemical anchoring and finishing details",
+    },
+    "Finishes & access": {
+        "description": "Protective finishes and access-related supply items that support façade installation quality.",
+        "used": "coating, protection and site finishing of metal and cladding packages",
+    },
+}
+
+
+def trade_blurb(trade: str) -> dict:
+    return TRADE_BLURBS.get(
+        trade,
+        {
+            "description": f"Supply and indicative pricing for {trade.lower()} used on Shebi cladding, glazing and façade projects.",
+            "used": "façade, cladding and fabrication packages",
+        },
+    )
+
+
+def use_cases_from_notes(
+    notes: str,
+    item: str,
+    trade: str,
+    category: str,
+    materials: list[str] | None = None,
+    grades: list[str] | None = None,
+) -> list[str]:
+    blurb = trade_blurb(trade)
+    mat_txt = ", ".join((materials or [])[:4]) or "project-approved materials"
+    grade_txt = ", ".join((grades or [])[:4]) or "specified grades"
     base = [
-        f"Specified for {trade.lower()} packages where {item.lower()} is required on façade and cladding works.",
-        "Selected by grade, finish and dimensions to match project drawings and engineer approval.",
-        "Quoted as an indicative Shebi supply rate; confirm pack, GST, freight and exact make before PO.",
+        f"{item} is a {category.lower()} product under {trade.lower()}, typically used for {blurb['used']}.",
+        f"On drawings it is selected by material ({mat_txt}), grade ({grade_txt}), finish and dimensions to match engineer approval.",
+        f"Specified for {trade.lower()} packages where {item.lower()} is required on façade and cladding works in Mumbai and surrounding projects.",
+        "Quoted as an indicative Shebi supply rate; confirm pack, GST, freight, brand and lead time before purchase order.",
     ]
     if notes:
         first = str(notes).split(".")[0].strip()
         if first and len(first) > 20:
             base.insert(0, first[:220] + ("." if not first.endswith(".") else ""))
-    return base[:4]
+    # de-dupe while preserving order
+    seen = set()
+    out = []
+    for line in base:
+        key = line.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(line)
+    return out[:6]
 
 
-def faqs_for_item(item: str, unit: str) -> list[dict]:
+def faqs_for_item(
+    item: str,
+    unit: str,
+    trade: str,
+    category: str,
+    sku_count: int,
+    materials: list[str] | None = None,
+    grades: list[str] | None = None,
+    finishes: list[str] | None = None,
+) -> list[dict]:
+    blurb = trade_blurb(trade)
+    mats = ", ".join((materials or [])[:5]) or "as specified on drawings"
+    grds = ", ".join((grades or [])[:5]) or "project-approved grades"
+    fins = ", ".join((finishes or [])[:4]) or "mill, HDG, passivated or coated finishes as applicable"
     return [
         {
+            "q": f"What is {item}?",
+            "a": (
+                f"{item} is a commercial supply item in the {category} category under {trade}. "
+                f"It is used for {blurb['used']}. Shebi Enterprises lists {sku_count} selectable "
+                f"variants so planners can match grade, size and finish to the BOQ."
+            ),
+        },
+        {
+            "q": f"Where is {item} used on a project?",
+            "a": (
+                f"Typical use is within {trade.lower()} packages — {blurb['used']}. "
+                f"Exact placement follows the façade consultant or structural engineer’s fixing schedule "
+                f"and approved shop drawings."
+            ),
+        },
+        {
+            "q": f"How do I choose the right {item} variant?",
+            "a": (
+                f"Filter by material ({mats}), grade/quality ({grds}), finish ({fins}) and size fields "
+                f"shown on this page or in the price estimator. Pick the SKU that matches drawings, then "
+                f"confirm make, pack and corrosion class on the formal quote."
+            ),
+        },
+        {
+            "q": f"What materials and grades are available for {item}?",
+            "a": (
+                f"Catalog options commonly include materials such as {mats} and grades such as {grds}. "
+                f"Availability of every combination depends on fabrication and brand; custom sizes can be quoted."
+            ),
+        },
+        {
             "q": f"What is the catalog price for {item}?",
-            "a": "The price shown is an indicative Shebi Enterprises rate for planning. Final quotation depends on quantity, finish, brand and delivery location.",
+            "a": (
+                "The price shown is an indicative Shebi Enterprises rate for planning only. "
+                "Final quotation depends on quantity, finish, brand, destination and current mill/import rates."
+            ),
         },
         {
             "q": f"What unit is {item} sold in?",
-            "a": f"Catalog unit is typically {unit}. Pack sizes and landed freight are confirmed on quote.",
+            "a": (
+                f"Catalog unit is typically {unit}. Carton, bundle or running-metre packs and landed freight "
+                f"are confirmed when you request a quote."
+            ),
+        },
+        {
+            "q": "Does the price include GST, freight and installation?",
+            "a": (
+                "No. Catalog figures are indicative supply rates. GST, packing, freight, scaffolding and "
+                "installation labour are confirmed separately on the project quotation."
+            ),
         },
         {
             "q": "Are these rates fixed tender rates?",
-            "a": "No. Catalog prices are indicative for planning. Use Request Quote for a project-specific offer.",
+            "a": (
+                "No. Catalog prices are indicative for BOQ planning. Use Request Quote or share estimator "
+                "output for a project-specific offer valid for a stated period."
+            ),
+        },
+        {
+            "q": f"Can Shebi fabricate or customize {item}?",
+            "a": (
+                "Yes for many bracket, plate and metalwork items. Share drawings, hole slots, bend radius, "
+                "finish and quantity. Use the MS fabrication builder for common L/Z/plate shapes, or request "
+                "a custom quote for special assemblies."
+            ),
+        },
+        {
+            "q": "How do I get a formal quote for this product?",
+            "a": (
+                "Add the selected SKU in the price estimator, or open Request Quote with drawings/BOQ lines. "
+                "Shebi Enterprises (Mumbai) will confirm rate, lead time, GST and delivery."
+            ),
+        },
+    ]
+
+
+def faqs_for_trade(trade: str, count: int, category_names: list[str]) -> list[dict]:
+    blurb = trade_blurb(trade)
+    cats = ", ".join(category_names[:6]) or "the listed categories"
+    return [
+        {
+            "q": f"What does the {trade} catalog cover?",
+            "a": (
+                f"{blurb['description']} This hub lists {count:,} SKUs across categories such as {cats}, "
+                f"with indicative Shebi pricing for planning."
+            ),
+        },
+        {
+            "q": f"Where are {trade.lower()} products used?",
+            "a": (
+                f"They are used for {blurb['used']}. Select a category or product guide to match "
+                f"materials and sizes to your drawings."
+            ),
+        },
+        {
+            "q": f"How should I pick products inside {trade}?",
+            "a": (
+                "Open a product guide, filter grade/size/finish, then add the SKU in the estimator "
+                "or send the shortlist for a formal quote. Do not use catalog rates as locked tender rates."
+            ),
+        },
+        {
+            "q": "Are Shebi catalog rates inclusive of GST and freight?",
+            "a": (
+                "No. Rates are indicative supply prices. GST, freight, packing and installation are "
+                "confirmed on the project quotation."
+            ),
+        },
+        {
+            "q": f"Can I get bulk or project pricing for {trade.lower()}?",
+            "a": (
+                "Yes. Share BOQ quantities, delivery location and preferred brands. Shebi Enterprises "
+                "issues a formal offer with validity, lead time and commercial terms."
+            ),
+        },
+        {
+            "q": "Does Shebi supply only in Mumbai?",
+            "a": (
+                "Shebi Enterprises is based in Mumbai and supplies façade and cladding materials to "
+                "projects across India, subject to logistics and lead time on quote."
+            ),
+        },
+    ]
+
+
+def faqs_for_category(trade: str, category: str, count: int, item_names: list[str]) -> list[dict]:
+    blurb = trade_blurb(trade)
+    items_txt = ", ".join(item_names[:8]) or "the product guides listed above"
+    return [
+        {
+            "q": f"What is included under {category}?",
+            "a": (
+                f"This {trade} category groups {count:,} SKUs such as {items_txt}. "
+                f"Each product guide explains use, variants and indicative pricing."
+            ),
+        },
+        {
+            "q": f"Where is {category.lower()} used?",
+            "a": (
+                f"Within {trade.lower()} packages — typically for {blurb['used']}. "
+                f"Choose the product that matches the fixing schedule or BOQ description."
+            ),
+        },
+        {
+            "q": f"How do I compare options in {category}?",
+            "a": (
+                "Open each product guide to filter material, grade and size, or add candidates in the "
+                "price estimator to build an indicative package total."
+            ),
+        },
+        {
+            "q": "Are category prices the final project rates?",
+            "a": (
+                "No. Prices on these pages are indicative for planning. Request a formal quote for "
+                "quantity breaks, brand and delivery."
+            ),
+        },
+        {
+            "q": f"Can Shebi help shortlist {category.lower()} for my façade?",
+            "a": (
+                "Yes. Share drawings, stone/ACP/glazing system notes and preferred corrosion class. "
+                "We will recommend SKUs and issue a commercial offer."
+            ),
+        },
+    ]
+
+
+def faqs_for_system(name: str, description: str, component_names: list[str]) -> list[dict]:
+    comps = ", ".join(component_names[:8]) or "the listed components"
+    return [
+        {
+            "q": f"What is the {name} library?",
+            "a": f"{description} Typical components include {comps}.",
+        },
+        {
+            "q": f"How do I use {name} for BOQ planning?",
+            "a": (
+                "Review indicative component rates, then open related product guides or the estimator "
+                "to select exact SKUs and quantities for your package."
+            ),
+        },
+        {
+            "q": "Do system rates include installation?",
+            "a": (
+                "No. Figures are indicative supply rates for planning. Installation, scaffolding, "
+                "GST and freight are quoted separately."
+            ),
+        },
+        {
+            "q": f"Can Shebi supply a full {name} package?",
+            "a": (
+                "Yes. Share system drawings, brands and quantities. Shebi Enterprises can quote panels, "
+                "subframe, hardware and consumables as a coordinated package."
+            ),
+        },
+        {
+            "q": "Are these rates locked for tender?",
+            "a": (
+                "Catalog/system rates are indicative only. Formal quotations state validity, taxes "
+                "and commercial conditions."
+            ),
         },
     ]
 
@@ -257,30 +535,7 @@ def main():
                 if len(bag_set) < 40:
                     bag_set.add(str(v))
 
-    trades = []
-    for trade, count in sorted(trade_counts.items(), key=lambda x: -x[1]):
-        trades.append(
-            {
-                "name": trade,
-                "slug": slugify(trade),
-                "count": count,
-                "description": f"Supply and indicative pricing for {trade.lower()} used on Shebi cladding, glazing and façade projects.",
-            }
-        )
-
-    categories = []
-    for trade, cats in sorted(cat_map.items()):
-        for category, count in sorted(cats.items(), key=lambda x: -x[1]):
-            categories.append(
-                {
-                    "trade": trade,
-                    "tradeSlug": slugify(trade),
-                    "name": category,
-                    "slug": slugify(category),
-                    "count": count,
-                }
-            )
-
+    # Item list first so trade/category FAQs can reference product names
     items = []
     for agg in item_map.values():
         lo = min(agg["mins"]) if agg["mins"] else None
@@ -288,6 +543,9 @@ def main():
         hi = max(agg["maxs"]) if agg["maxs"] else None
         if mid is not None:
             mid = round(mid, 2)
+        materials = sorted(agg["materials"])
+        grades = sorted(agg["grades"])
+        finishes = sorted(agg["finishes"])
         items.append(
             {
                 "item": agg["item"],
@@ -308,17 +566,70 @@ def main():
                     "status": "indicative",
                 },
                 "specOptions": {
-                    "materials": sorted(agg["materials"]),
-                    "grades": sorted(agg["grades"]),
-                    "finishes": sorted(agg["finishes"]),
+                    "materials": materials,
+                    "grades": grades,
+                    "finishes": finishes,
                     "diameters": sorted(agg["diameters"]),
                 },
-                "useCases": use_cases_from_notes(agg["notes"], agg["item"], agg["trade"]),
-                "faqs": faqs_for_item(agg["item"], agg["unit"]),
+                "useCases": use_cases_from_notes(
+                    agg["notes"],
+                    agg["item"],
+                    agg["trade"],
+                    agg["category"],
+                    materials,
+                    grades,
+                ),
+                "faqs": faqs_for_item(
+                    agg["item"],
+                    agg["unit"],
+                    agg["trade"],
+                    agg["category"],
+                    agg["skuCount"],
+                    materials,
+                    grades,
+                    finishes,
+                ),
                 "path": f"/{agg['tradeSlug']}/{agg['categorySlug']}/{agg['itemSlug']}/",
             }
         )
     items.sort(key=lambda x: (x["trade"], x["category"], x["item"]))
+
+    trades = []
+    for trade, count in sorted(trade_counts.items(), key=lambda x: -x[1]):
+        cat_names = sorted(cat_map[trade].keys())
+        blurb = trade_blurb(trade)
+        trades.append(
+            {
+                "name": trade,
+                "slug": slugify(trade),
+                "count": count,
+                "description": blurb["description"],
+                "faqs": faqs_for_trade(trade, count, cat_names),
+            }
+        )
+
+    categories = []
+    for trade, cats in sorted(cat_map.items()):
+        for category, count in sorted(cats.items(), key=lambda x: -x[1]):
+            item_names = [
+                i["item"]
+                for i in items
+                if i["trade"] == trade and i["category"] == category
+            ]
+            blurb = trade_blurb(trade)
+            categories.append(
+                {
+                    "trade": trade,
+                    "tradeSlug": slugify(trade),
+                    "name": category,
+                    "slug": slugify(category),
+                    "count": count,
+                    "description": (
+                        f"{category} products for {trade.lower()} — used for {blurb['used']}."
+                    ),
+                    "faqs": faqs_for_category(trade, category, count, item_names),
+                }
+            )
 
     # Split SKUs by trade for lighter client loads
     by_trade = defaultdict(list)
@@ -494,24 +805,42 @@ def main():
             )
         return out
 
+    acp_components = system_rows(acp_rows, "acp", "ACP Systems")
+    glazing_components = system_rows(glazing_rows, "glazing", "Glazing Systems")
+    stone_components = system_rows(stone_rows, "stone", "Stone Cladding Systems")
     systems = {
         "acp": {
             "slug": "acp",
             "name": "ACP Systems",
             "description": "Aluminium composite panel components, subframe and accessories for façade packages.",
-            "components": system_rows(acp_rows, "acp", "ACP Systems"),
+            "components": acp_components,
+            "faqs": faqs_for_system(
+                "ACP Systems",
+                "Aluminium composite panel components, subframe and accessories for façade packages.",
+                [c["component"] for c in acp_components if c.get("component")],
+            ),
         },
         "glazing": {
             "slug": "glazing",
             "name": "Glazing Systems",
             "description": "Curtain wall, glass build-ups, hardware and sealants for glazing packages.",
-            "components": system_rows(glazing_rows, "glazing", "Glazing Systems"),
+            "components": glazing_components,
+            "faqs": faqs_for_system(
+                "Glazing Systems",
+                "Curtain wall, glass build-ups, hardware and sealants for glazing packages.",
+                [c["component"] for c in glazing_components if c.get("component")],
+            ),
         },
         "stone": {
             "slug": "stone",
             "name": "Stone Cladding Systems",
             "description": "Kerf clamps, brackets, anchors and consumables for stone dry and wet cladding.",
-            "components": system_rows(stone_rows, "stone", "Stone Cladding Systems"),
+            "components": stone_components,
+            "faqs": faqs_for_system(
+                "Stone Cladding Systems",
+                "Kerf clamps, brackets, anchors and consumables for stone dry and wet cladding.",
+                [c["component"] for c in stone_components if c.get("component")],
+            ),
         },
     }
 

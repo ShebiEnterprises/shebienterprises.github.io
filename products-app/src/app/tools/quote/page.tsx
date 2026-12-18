@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { FaqSection } from "@/components/FaqSection";
 import { QuoteForm } from "@/components/QuoteForm";
+import { QUOTE_FAQS } from "@/lib/pageFaqs";
 import { productOg } from "@/lib/seo";
 
 export const metadata = productOg({
@@ -26,6 +28,11 @@ export default function QuotePage() {
         </p>
       </section>
       <QuoteForm />
+      <FaqSection
+        title="Quote request FAQs"
+        intro="What to send, how pricing works, and what a formal Shebi offer includes."
+        faqs={QUOTE_FAQS}
+      />
     </>
   );
 }
