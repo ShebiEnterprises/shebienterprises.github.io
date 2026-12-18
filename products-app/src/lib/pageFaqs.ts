@@ -33,6 +33,10 @@ export const ESTIMATOR_FAQS: FaqItem[] = [
     a: "Search a product, configure material, grade, size and other options, set quantity, then add the SKU to your estimate. Layer wastage, freight and GST for an indicative package total.",
   },
   {
+    q: "Can I add custom MS fabrication in the estimator?",
+    a: "Yes. Switch to Custom MS fabrication, size blank, thickness, holes, bends and weld length, then click Add custom fab to estimate. The piece rate joins your catalog lines in one package total.",
+  },
+  {
     q: "Why must I select grade and size?",
     a: "Many items have multiple commercial variants with different rates. Selecting quality and dimensions ensures the line uses the matching SKU price, not a generic average.",
   },
@@ -41,8 +45,8 @@ export const ESTIMATOR_FAQS: FaqItem[] = [
     a: "No. It is a planning total. Use Request Quote with your estimator lines or drawings for a commercial offer.",
   },
   {
-    q: "Can I mix products from different trades?",
-    a: "Yes. Add fasteners, brackets, ACP, stone and other items in one estimate to sketch a coordinated façade package.",
+    q: "Can I mix catalog products and custom fab?",
+    a: "Yes. Add fasteners, brackets, ACP, stone and other catalog SKUs together with custom L/Z/plate fabrications in one estimate.",
   },
   {
     q: "Do wastage and freight percentages apply to every project?",

@@ -2,6 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import {
+  MsFabBuilder,
+  type FabEstimateLine,
+  type FabTemplate,
+} from "@/components/MsFabBuilder";
 import { inr } from "@/lib/format";
 import { loadItemSkus } from "@/lib/skuClient";
 import {
@@ -24,13 +29,18 @@ type Line = {
   unit: string;
   price: number;
   qty: number;
+  source: "catalog" | "custom-fab";
 };
+
+type Mode = "catalog" | "custom-fab";
 
 type Props = {
   items: CatalogItem[];
+  fabTemplates: FabTemplate[];
 };
 
-export function EstimatorTool({ items }: Props) {
+export function EstimatorTool({ items, fabTemplates }: Props) {
+  const [mode, setMode] = useState<Mode>("catalog");
   const [q, setQ] = useState("");
   const [lines, setLines] = useState<Line[]>([]);
   const [wastage, setWastage] = useState(5);
@@ -121,14 +131,19 @@ export function EstimatorTool({ items }: Props) {
   }, [filtered, skuPick]);
 
   function openItem(item: CatalogItem) {
+    setMode("catalog");
     setActiveItem(item);
-    // Scroll configurator into view on mobile
     requestAnimationFrame(() => {
       document.getElementById("estimator-config")?.scrollIntoView({
         behavior: "smooth",
         block: "nearest",
       });
     });
+  }
+
+  function switchMode(next: Mode) {
+    setMode(next);
+    if (next === "custom-fab") setActiveItem(null);
   }
 
   function updateSpec(key: SpecKey, value: string) {
@@ -161,8 +176,32 @@ export function EstimatorTool({ items }: Props) {
         unit: activeSku.unit || activeItem.unit,
         price,
         qty: Math.max(1, qty),
+        source: "catalog",
       },
     ]);
+  }
+
+  function addFabLine(line: FabEstimateLine) {
+    setLines((prev) => [
+      ...prev,
+      {
+        id: `fab-${line.assemblyType}-${Date.now()}`,
+        itemPath: "/tools/ms-fabrication/",
+        itemLabel: `Custom fab · ${line.assemblyType}`,
+        skuId: "CUSTOM-FAB",
+        specsLabel: `${line.material} ${line.grade} · ${line.specsLabel}`.trim(),
+        unit: line.unit,
+        price: line.price,
+        qty: line.qty,
+        source: "custom-fab",
+      },
+    ]);
+    requestAnimationFrame(() => {
+      document.getElementById("estimator-lines")?.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
+    });
   }
 
   const material = lines.reduce((s, l) => s + l.price * l.qty, 0);
@@ -179,62 +218,114 @@ export function EstimatorTool({ items }: Props) {
 
   return (
     <div className="panel estimator">
-      <div className="form-grid">
-        <label className="field" style={{ gridColumn: "1 / -1" }}>
-          <span>Search products</span>
-          <input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="e.g. Z bracket, ACP panel, chemical anchor…"
-          />
-        </label>
+      <div className="estimator-modes" role="tablist" aria-label="Estimator source">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === "catalog"}
+          className={`estimator-modes__btn ${mode === "catalog" ? "is-active" : ""}`}
+          onClick={() => switchMode("catalog")}
+        >
+          Catalog products
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === "custom-fab"}
+          className={`estimator-modes__btn ${mode === "custom-fab" ? "is-active" : ""}`}
+          onClick={() => switchMode("custom-fab")}
+        >
+          Custom MS fabrication
+        </button>
       </div>
 
-      <p className="muted" style={{ marginTop: 0 }}>
-        Pick a product, then choose grade, size and other options before adding it
-        to the estimate. Prices update with the selected variant.
-      </p>
+      {mode === "catalog" && (
+        <>
+          <div className="form-grid">
+            <label className="field" style={{ gridColumn: "1 / -1" }}>
+              <span>Search products</span>
+              <input
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="e.g. Z bracket, ACP panel, chemical anchor…"
+              />
+            </label>
+          </div>
 
-      <div className="item-grid" style={{ marginBottom: "0.75rem" }}>
-        {visibleMatches.map((item) => {
-          const selected = activeItem?.path === item.path;
-          return (
-            <button
-              key={item.path}
-              type="button"
-              className={`item-card ${selected ? "is-selected" : ""}`}
-              onClick={() => openItem(item)}
-              style={{ textAlign: "left", cursor: "pointer" }}
-            >
-              <div className="item-card__meta">
-                <span>{item.trade}</span>
-                <span>{item.skuCount} variants</span>
-              </div>
-              <h3>{item.item}</h3>
-              <p>
-                From {inr(item.pricing.shebiPrice)} / {item.unit}
-              </p>
-            </button>
-          );
-        })}
-      </div>
-
-      {visible < matches.length && (
-        <div className="pager" style={{ marginBottom: "1.25rem" }}>
-          <p className="muted">
-            Showing {visibleMatches.length} of {matches.length} products
+          <p className="muted" style={{ marginTop: 0 }}>
+            Pick a product, then choose grade, size and other options before adding it
+            to the estimate. Prices update with the selected variant.
           </p>
-          <button
-            type="button"
-            className="pager__btn"
-            onClick={() => setVisible((n) => n + 24)}
-          >
-            Load more
-          </button>
+
+          <div className="item-grid" style={{ marginBottom: "0.75rem" }}>
+            {visibleMatches.map((item) => {
+              const selected = activeItem?.path === item.path;
+              return (
+                <button
+                  key={item.path}
+                  type="button"
+                  className={`item-card ${selected ? "is-selected" : ""}`}
+                  onClick={() => openItem(item)}
+                  style={{ textAlign: "left", cursor: "pointer" }}
+                >
+                  <div className="item-card__meta">
+                    <span>{item.trade}</span>
+                    <span>{item.skuCount} variants</span>
+                  </div>
+                  <h3>{item.item}</h3>
+                  <p>
+                    From {inr(item.pricing.shebiPrice)} / {item.unit}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+
+          {visible < matches.length && (
+            <div className="pager" style={{ marginBottom: "1.25rem" }}>
+              <p className="muted">
+                Showing {visibleMatches.length} of {matches.length} products
+              </p>
+              <button
+                type="button"
+                className="pager__btn"
+                onClick={() => setVisible((n) => n + 24)}
+              >
+                Load more
+              </button>
+            </div>
+          )}
+        </>
+      )}
+
+      {mode === "custom-fab" && (
+        <div id="estimator-config" className="estimator-config reveal">
+          <div className="estimator-config__head">
+            <div>
+              <p className="eyebrow">Custom fabrication</p>
+              <h2>MS / SS fabrication calculator</h2>
+              <p className="muted">
+                Size blanks, holes, bends and welds for L/Z/plate-style parts, then add the
+                indicative piece rate to this package estimate.
+              </p>
+            </div>
+          </div>
+          {fabTemplates.length > 0 ? (
+            <MsFabBuilder
+              templates={fabTemplates}
+              embedded
+              onAddToEstimate={addFabLine}
+            />
+          ) : (
+            <p className="muted">
+              Fabrication templates are unavailable.{" "}
+              <Link href="/tools/ms-fabrication/">Open the standalone builder</Link>.
+            </p>
+          )}
         </div>
       )}
 
-      {activeItem && (
+      {mode === "catalog" && activeItem && (
         <div id="estimator-config" className="estimator-config reveal">
           <div className="estimator-config__head">
             <div>
@@ -387,7 +478,7 @@ export function EstimatorTool({ items }: Props) {
         </label>
       </div>
 
-      <div className="table-wrap">
+      <div id="estimator-lines" className="table-wrap">
         <table className="data-table">
           <thead>
             <tr>
@@ -403,8 +494,8 @@ export function EstimatorTool({ items }: Props) {
             {lines.length === 0 && (
               <tr>
                 <td colSpan={6}>
-                  Configure a product variant above, then add it to build an indicative
-                  estimate.
+                  Add catalog SKUs or a custom MS fabrication line above to build an
+                  indicative estimate.
                 </td>
               </tr>
             )}
@@ -412,7 +503,9 @@ export function EstimatorTool({ items }: Props) {
               <tr key={l.id}>
                 <td>
                   <strong>{l.itemLabel}</strong>
-                  <div className="muted">{l.skuId}</div>
+                  <div className="muted">
+                    {l.source === "custom-fab" ? "Custom fab" : l.skuId}
+                  </div>
                 </td>
                 <td>{l.specsLabel}</td>
                 <td>
