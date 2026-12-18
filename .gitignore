@@ -1,1 +1,6 @@
 __pycache__/
+products-app/node_modules/
+products-app/.next/
+products-app/out/
+products-app/data/skus.json
+.DS_Store

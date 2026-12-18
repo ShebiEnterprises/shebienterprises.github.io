@@ -1,0 +1,92 @@
+export type Pricing = {
+  marketMin: number | null;
+  marketAvg: number | null;
+  marketMax: number | null;
+  shebiPrice: number | null;
+  currency: string;
+  confidence?: string;
+  status?: string;
+};
+
+export type Trade = {
+  name: string;
+  slug: string;
+  count: number;
+  description: string;
+};
+
+export type Category = {
+  trade: string;
+  tradeSlug: string;
+  name: string;
+  slug: string;
+  count: number;
+};
+
+export type CatalogItem = {
+  item: string;
+  itemSlug: string;
+  trade: string;
+  tradeSlug: string;
+  category: string;
+  categorySlug: string;
+  unit: string;
+  skuCount: number;
+  pricing: Pricing;
+  specOptions: {
+    materials: string[];
+    grades: string[];
+    finishes: string[];
+    diameters: string[];
+  };
+  useCases: string[];
+  faqs: { q: string; a: string }[];
+  path: string;
+};
+
+export type Sku = {
+  skuId: string;
+  trade: string;
+  tradeSlug: string;
+  category: string;
+  categorySlug: string;
+  item: string;
+  itemSlug: string;
+  specs: Record<string, string | number | null | undefined>;
+  unit: string;
+  pricing: Pricing;
+  brand?: string | null;
+  notes?: string | null;
+  imageAlt?: string;
+  active?: boolean;
+};
+
+export type Meta = {
+  generatedAt: string;
+  source: string;
+  currency: string;
+  marginRule: string;
+  marginFactor: number;
+  skuCount: number;
+  itemCount: number;
+  tradeCount: number;
+  disclaimer: string;
+  siteBase: string;
+};
+
+export type SystemPack = {
+  slug: string;
+  name: string;
+  description: string;
+  components: {
+    system: string;
+    systemSlug: string;
+    component: string;
+    variants?: string;
+    brands?: string;
+    unit?: string;
+    requiredSpec?: string;
+    pricing: Pricing;
+    notes?: string;
+  }[];
+};

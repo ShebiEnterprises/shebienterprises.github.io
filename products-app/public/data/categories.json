@@ -1,0 +1,142 @@
+[
+  {
+    "trade": "ACP",
+    "tradeSlug": "acp",
+    "name": "Accessories & consumables",
+    "slug": "accessories-consumables",
+    "count": 120
+  },
+  {
+    "trade": "ACP",
+    "tradeSlug": "acp",
+    "name": "Panels & subframe",
+    "slug": "panels-subframe",
+    "count": 59
+  },
+  {
+    "trade": "Anchors",
+    "tradeSlug": "anchors",
+    "name": "Mechanical anchors",
+    "slug": "mechanical-anchors",
+    "count": 160
+  },
+  {
+    "trade": "Anchors",
+    "tradeSlug": "anchors",
+    "name": "Chemical anchoring",
+    "slug": "chemical-anchoring",
+    "count": 30
+  },
+  {
+    "trade": "Brackets",
+    "tradeSlug": "brackets",
+    "name": "Façade / stone brackets",
+    "slug": "facade-stone-brackets",
+    "count": 2240
+  },
+  {
+    "trade": "Consumables",
+    "tradeSlug": "consumables",
+    "name": "Sealants & adhesives",
+    "slug": "sealants-adhesives",
+    "count": 90
+  },
+  {
+    "trade": "Fasteners",
+    "tradeSlug": "fasteners",
+    "name": "Carbon steel / coated",
+    "slug": "carbon-steel-coated",
+    "count": 1660
+  },
+  {
+    "trade": "Fasteners",
+    "tradeSlug": "fasteners",
+    "name": "Bolts & screws",
+    "slug": "bolts-screws",
+    "count": 830
+  },
+  {
+    "trade": "Fasteners",
+    "tradeSlug": "fasteners",
+    "name": "Blind rivets",
+    "slug": "blind-rivets",
+    "count": 486
+  },
+  {
+    "trade": "Fasteners",
+    "tradeSlug": "fasteners",
+    "name": "Self drilling / tapping screws",
+    "slug": "self-drilling-tapping-screws",
+    "count": 384
+  },
+  {
+    "trade": "Fasteners",
+    "tradeSlug": "fasteners",
+    "name": "Threaded rods",
+    "slug": "threaded-rods",
+    "count": 96
+  },
+  {
+    "trade": "Fasteners",
+    "tradeSlug": "fasteners",
+    "name": "Nuts",
+    "slug": "nuts",
+    "count": 80
+  },
+  {
+    "trade": "Fasteners",
+    "tradeSlug": "fasteners",
+    "name": "Washers",
+    "slug": "washers",
+    "count": 64
+  },
+  {
+    "trade": "Finishes & access",
+    "tradeSlug": "finishes-access",
+    "name": "Services / consumables",
+    "slug": "services-consumables",
+    "count": 12
+  },
+  {
+    "trade": "Fixings",
+    "tradeSlug": "fixings",
+    "name": "Special fasteners",
+    "slug": "special-fasteners",
+    "count": 216
+  },
+  {
+    "trade": "Glazing",
+    "tradeSlug": "glazing",
+    "name": "Hardware & accessories",
+    "slug": "hardware-accessories",
+    "count": 175
+  },
+  {
+    "trade": "Glazing",
+    "tradeSlug": "glazing",
+    "name": "Glass types",
+    "slug": "glass-types",
+    "count": 144
+  },
+  {
+    "trade": "Metalwork",
+    "tradeSlug": "metalwork",
+    "name": "Profiles & sections",
+    "slug": "profiles-sections",
+    "count": 192
+  },
+  {
+    "trade": "Stone cladding",
+    "tradeSlug": "stone-cladding",
+    "name": "Natural stone",
+    "slug": "natural-stone",
+    "count": 360
+  },
+  {
+    "trade": "Stone cladding",
+    "tradeSlug": "stone-cladding",
+    "name": "Mechanical fixing",
+    "slug": "mechanical-fixing",
+    "count": 264
+  }
+]

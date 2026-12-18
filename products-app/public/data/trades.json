@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Fasteners",
+    "slug": "fasteners",
+    "count": 3600,
+    "description": "Supply and indicative pricing for fasteners used on Shebi cladding, glazing and façade projects."
+  },
+  {
+    "name": "Brackets",
+    "slug": "brackets",
+    "count": 2240,
+    "description": "Supply and indicative pricing for brackets used on Shebi cladding, glazing and façade projects."
+  },
+  {
+    "name": "Stone cladding",
+    "slug": "stone-cladding",
+    "count": 624,
+    "description": "Supply and indicative pricing for stone cladding used on Shebi cladding, glazing and façade projects."
+  },
+  {
+    "name": "Glazing",
+    "slug": "glazing",
+    "count": 319,
+    "description": "Supply and indicative pricing for glazing used on Shebi cladding, glazing and façade projects."
+  },
+  {
+    "name": "Fixings",
+    "slug": "fixings",
+    "count": 216,
+    "description": "Supply and indicative pricing for fixings used on Shebi cladding, glazing and façade projects."
+  },
+  {
+    "name": "Metalwork",
+    "slug": "metalwork",
+    "count": 192,
+    "description": "Supply and indicative pricing for metalwork used on Shebi cladding, glazing and façade projects."
+  },
+  {
+    "name": "Anchors",
+    "slug": "anchors",
+    "count": 190,
+    "description": "Supply and indicative pricing for anchors used on Shebi cladding, glazing and façade projects."
+  },
+  {
+    "name": "ACP",
+    "slug": "acp",
+    "count": 179,
+    "description": "Supply and indicative pricing for acp used on Shebi cladding, glazing and façade projects."
+  },
+  {
+    "name": "Consumables",
+    "slug": "consumables",
+    "count": 90,
+    "description": "Supply and indicative pricing for consumables used on Shebi cladding, glazing and façade projects."
+  },
+  {
+    "name": "Finishes & access",
+    "slug": "finishes-access",
+    "count": 12,
+    "description": "Supply and indicative pricing for finishes & access used on Shebi cladding, glazing and façade projects."
+  }
+]

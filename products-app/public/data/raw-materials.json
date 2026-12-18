@@ -1,0 +1,152 @@
+[
+  {
+    "material": "MS HR plate",
+    "grade": "E250/E350A",
+    "form": "HR sheet/plate",
+    "size": "3-12mm sheet / 6-12mm plate",
+    "pricing": {
+      "marketMin": 47.0,
+      "marketAvg": 53.5,
+      "marketMax": 60.0,
+      "shebiPrice": 78.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "useInCalculator": "Use average as starting value; replace with supplier quote"
+  },
+  {
+    "material": "SS304 / 304L",
+    "grade": "ASTM A240 / EN 10088",
+    "form": "Sheet/plate",
+    "size": "0.5-3mm observed",
+    "pricing": {
+      "marketMin": 175.0,
+      "marketAvg": 200.0,
+      "marketMax": 229.0,
+      "shebiPrice": 297.7,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "useInCalculator": "Raw sheet stock rate; no fabrication"
+  },
+  {
+    "material": "SS316",
+    "grade": "ASTM A240",
+    "form": "Sheet/plate",
+    "size": "Thickness varies",
+    "pricing": {
+      "marketMin": 260.0,
+      "marketAvg": 310.0,
+      "marketMax": 360.0,
+      "shebiPrice": 468.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "useInCalculator": "Do not treat as published price"
+  },
+  {
+    "material": "Aluminium",
+    "grade": "6063",
+    "form": "Plate",
+    "size": "5-40mm examples",
+    "pricing": {
+      "marketMin": 300.0,
+      "marketAvg": 350.0,
+      "marketMax": 380.0,
+      "shebiPrice": 494.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "useInCalculator": "Raw plate stock rate"
+  },
+  {
+    "material": "Aluminium",
+    "grade": "6063",
+    "form": "Extrusion/channel",
+    "size": "1-2mm profiles",
+    "pricing": {
+      "marketMin": 240.0,
+      "marketAvg": 360.0,
+      "marketMax": 460.0,
+      "shebiPrice": 598.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "useInCalculator": "Use exact kg/m for section cost"
+  },
+  {
+    "material": "EPDM",
+    "grade": "Profile compound",
+    "form": "Extruded profile",
+    "size": "section-specific",
+    "pricing": {
+      "marketMin": 45.0,
+      "marketAvg": 90.0,
+      "marketMax": 150.0,
+      "shebiPrice": 195.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "useInCalculator": "Need kg/m to calculate metre rate"
+  },
+  {
+    "material": "MS HR plate / sheet",
+    "grade": "IS 2062 E250/E350",
+    "form": "HR sheet / plate",
+    "size": "1.2-12mm",
+    "pricing": {
+      "marketMin": 47.0,
+      "marketAvg": 56.0,
+      "marketMax": 68.0,
+      "shebiPrice": 88.4,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "useInCalculator": "Use grade/thickness-specific supplier quote for purchase."
+  },
+  {
+    "material": "MS structural sections",
+    "grade": "IS 2062 E250",
+    "form": "Angles / channels / beams",
+    "size": "40x40 angle to ISMC/ISMB sections",
+    "pricing": {
+      "marketMin": 45.0,
+      "marketAvg": 54.0,
+      "marketMax": 68.0,
+      "shebiPrice": 88.4,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "useInCalculator": "Rate per kg; calculate section weight from standard tables."
+  },
+  {
+    "material": "MS hollow sections",
+    "grade": "IS 4923 YST 210/240",
+    "form": "SHS / RHS / tubes",
+    "size": "25x25 to 100x100; 2-4mm",
+    "pricing": {
+      "marketMin": 55.0,
+      "marketAvg": 62.0,
+      "marketMax": 80.0,
+      "shebiPrice": 104.0,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "useInCalculator": "Confirm actual kg/m, grade and wall thickness."
+  },
+  {
+    "material": "MS flats / rounds",
+    "grade": "IS 2062 / commercial",
+    "form": "Flat bars / round bars",
+    "size": "25x5, 40x6, 50x6; Ø10-12",
+    "pricing": {
+      "marketMin": 52.0,
+      "marketAvg": 57.0,
+      "marketMax": 65.0,
+      "shebiPrice": 84.5,
+      "currency": "INR",
+      "status": "indicative"
+    },
+    "useInCalculator": "Use as material budget benchmark; verify exact stock."
+  }
+]
