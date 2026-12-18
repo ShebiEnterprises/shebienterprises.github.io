@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { PriceBand } from "./PriceBand";
 import type { CatalogItem } from "@/lib/types";
 
 type Props = {
@@ -87,7 +86,6 @@ export function CatalogSearch({ items, trades }: Props) {
             </div>
             <h3>{item.item}</h3>
             <p>{item.category}</p>
-            <PriceBand pricing={item.pricing} compact />
           </Link>
         ))}
       </div>

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import { PriceBand } from "@/components/PriceBand";
 import { absoluteUrl, getSystems } from "@/lib/data";
 import { inr } from "@/lib/format";
 
@@ -92,18 +91,6 @@ export default async function SystemPage({
               ))}
             </tbody>
           </table>
-        </div>
-      </section>
-      <section className="section">
-        <h2>Component pricing</h2>
-        <div className="item-grid">
-          {pack.components.slice(0, 6).map((c) => (
-            <div key={c.component} className="item-card">
-              <h3>{c.component}</h3>
-              <p>{c.variants}</p>
-              <PriceBand pricing={c.pricing} compact />
-            </div>
-          ))}
         </div>
       </section>
     </>
