@@ -23,7 +23,8 @@ export default function EstimatorPage() {
         <p className="eyebrow">Interactive tool</p>
         <h1>Price estimator</h1>
         <p>
-          Add products, set quantities, then layer wastage, freight and GST for an
+          Choose a product, pick grade, size and other commercial options with live
+          pricing, set quantities, then layer wastage, freight and GST for an
           indicative package total.
         </p>
       </section>
