@@ -70,19 +70,19 @@ export const metadata: Metadata = {
   manifest: `${SITE_URL}/manifest.webmanifest`,
   icons: {
     icon: [
-      { url: `${SITE_URL}/favicon.ico`, sizes: "any" },
-      { url: `${SITE_URL}/favicon.svg`, type: "image/svg+xml" },
-      { url: `${SITE_URL}/icons/icon-32.png`, sizes: "32x32", type: "image/png" },
-      { url: `${SITE_URL}/icons/icon-192.png`, sizes: "192x192", type: "image/png" },
+      { url: "/products/favicon.ico", sizes: "any" },
+      { url: "/products/favicon.svg", type: "image/svg+xml" },
+      { url: "/products/icons/icon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/products/icons/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
     apple: [
       {
-        url: `${SITE_URL}/apple-touch-icon.png`,
+        url: "/products/apple-touch-icon.png",
         sizes: "180x180",
         type: "image/png",
       },
     ],
-    shortcut: [`${SITE_URL}/favicon.ico`],
+    shortcut: ["/products/favicon.ico"],
   },
   openGraph: {
     type: "website",
