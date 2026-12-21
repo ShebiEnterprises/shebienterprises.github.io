@@ -1246,6 +1246,16 @@ p {
   background: linear-gradient(180deg, #f7f5f1 0%, #efebe3 100%);
 }
 
+.products-tools-section .btn-outline {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.products-tools-section .btn-outline:hover {
+  background: var(--primary);
+  color: var(--white);
+}
+
 .products-tools-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

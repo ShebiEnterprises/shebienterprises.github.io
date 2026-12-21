@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CatalogSearch } from "@/components/CatalogSearch";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
-import { getItems, getMeta, getTrades, absoluteUrl } from "@/lib/data";
+import { getCategories, getItems, getMeta, getTrades, absoluteUrl } from "@/lib/data";
 import { HOME_FAQS } from "@/lib/pageFaqs";
 import { productOg } from "@/lib/seo";
 
@@ -14,10 +14,64 @@ export const metadata: Metadata = productOg({
   path: "/",
 });
 
+const FEATURED_CATEGORIES: Array<{
+  tradeSlug: string;
+  slug: string;
+  blurb: string;
+}> = [
+  {
+    tradeSlug: "brackets",
+    slug: "facade-stone-brackets",
+    blurb: "L, Z, T and adjustable brackets for stone, ACP and curtain-wall support.",
+  },
+  {
+    tradeSlug: "fasteners",
+    slug: "bolts-screws",
+    blurb: "Hex bolts, Allen screws and machine screws for façade joints and frames.",
+  },
+  {
+    tradeSlug: "stone-cladding",
+    slug: "natural-stone",
+    blurb: "Granite, marble and limestone supply options for dry and wet cladding.",
+  },
+  {
+    tradeSlug: "glazing",
+    slug: "glass-types",
+    blurb: "Float, toughened, laminated and IGU glass for curtain wall packages.",
+  },
+  {
+    tradeSlug: "fixings",
+    slug: "special-fasteners",
+    blurb: "Specialist connectors that transfer cladding loads into structure.",
+  },
+  {
+    tradeSlug: "metalwork",
+    slug: "profiles-sections",
+    blurb: "MS, SS, aluminium and GI sections, plates and tubes for subframes.",
+  },
+  {
+    tradeSlug: "anchors",
+    slug: "mechanical-anchors",
+    blurb: "Expansion and undercut anchors for fixing brackets into concrete.",
+  },
+  {
+    tradeSlug: "acp",
+    slug: "panels-subframe",
+    blurb: "ACP sheets, solid aluminium and subframe members for cassette façades.",
+  },
+];
+
 export default function HomePage() {
   const trades = getTrades();
   const items = getItems();
   const meta = getMeta();
+  const categories = getCategories();
+  const featuredCategories = FEATURED_CATEGORIES.map((featured) => {
+    const category = categories.find(
+      (c) => c.tradeSlug === featured.tradeSlug && c.slug === featured.slug,
+    );
+    return category ? { ...category, blurb: featured.blurb } : null;
+  }).filter((c): c is NonNullable<typeof c> => Boolean(c));
 
   return (
     <>
@@ -71,7 +125,7 @@ export default function HomePage() {
       <section className="section">
         <h2>Browse by trade</h2>
         <p>Supplier-facing hubs for planning BOQs and package estimates.</p>
-        <div className="trade-grid">
+        <div className="trade-grid trade-grid--wide">
           {trades.map((t) => (
             <Link key={t.slug} href={`/${t.slug}/`} className="trade-card">
               <div className="trade-card__meta">
@@ -86,7 +140,29 @@ export default function HomePage() {
       </section>
 
       <section className="section">
+        <h2>Popular categories</h2>
+        <p>High-volume product groups used in façade BOQs, from brackets and fasteners to glass, stone and ACP.</p>
+        <div className="trade-grid">
+          {featuredCategories.map((c) => (
+            <Link
+              key={`${c.tradeSlug}/${c.slug}`}
+              href={`/${c.tradeSlug}/${c.slug}/`}
+              className="trade-card"
+            >
+              <div className="trade-card__meta">
+                <span>{c.trade}</span>
+                <span>{c.count.toLocaleString("en-IN")} SKUs</span>
+              </div>
+              <h3>{c.name}</h3>
+              <p>{c.blurb}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
         <h2>Systems &amp; tools</h2>
+        <p>Package hubs, estimators and quote tools for supply planning and fabrication.</p>
         <div className="tool-grid">
           <Link href="/systems/acp/" className="tool-card">
             <h3>ACP systems</h3>
@@ -107,6 +183,18 @@ export default function HomePage() {
           <Link href="/export-import/" className="tool-card">
             <h3>Export &amp; import</h3>
             <p>Documents, clearance certificates and Incoterms for overseas buyers.</p>
+          </Link>
+          <Link href="/tools/estimator/" className="tool-card">
+            <h3>Price estimator</h3>
+            <p>Add SKUs, quantities, wastage, freight and GST for a package total.</p>
+          </Link>
+          <Link href="/tools/quote/" className="tool-card">
+            <h3>Custom quote</h3>
+            <p>Send a BOQ or shortlist for a formal Shebi supply offer.</p>
+          </Link>
+          <Link href="/tools/quote/?intent=drawing" className="tool-card">
+            <h3>Drawing fabrication</h3>
+            <p>Share shop drawings for custom brackets, plates and metalwork.</p>
           </Link>
         </div>
       </section>
