@@ -6,7 +6,7 @@
     "dev": "next dev --turbopack",
     "prebuild": "python3.11 scripts/generate-catalog-data.py || python3 scripts/generate-catalog-data.py",
     "build": "next build",
-    "export:pages": "rm -rf ../products && mkdir -p ../products && cp -R out/* ../products/",
+    "export:pages": "rm -rf ../products && mkdir -p ../products && cp -R out/* ../products/ && touch ../.nojekyll",
     "build:site": "npm run build && npm run export:pages",
     "generate:data": "python3.11 scripts/generate-catalog-data.py || python3 scripts/generate-catalog-data.py",
     "start": "next start",
