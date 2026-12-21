@@ -62,6 +62,9 @@ export default function HomePage() {
           <Link href="/export-import/" className="btn btn-ghost">
             International export
           </Link>
+          <Link href="/tools/quote/?intent=drawing" className="btn btn-ghost">
+            Custom drawing fabrication
+          </Link>
         </div>
       </section>
 
@@ -104,6 +107,22 @@ export default function HomePage() {
           <Link href="/export-import/" className="tool-card">
             <h3>Export &amp; import</h3>
             <p>Documents, clearance certificates and Incoterms for overseas buyers.</p>
+          </Link>
+        </div>
+      </section>
+
+      <section className="section">
+        <h2>International export</h2>
+        <p>
+          Shebi supplies façade materials and fabricated parts for overseas projects.
+          Review documents, clearance certificates and Incoterms before you ship.
+        </p>
+        <div className="catalog-hero__actions">
+          <Link href="/export-import/" className="btn btn-primary">
+            Open international export guide
+          </Link>
+          <Link href="/tools/quote/" className="btn btn-ghost">
+            Request an export quote
           </Link>
         </div>
       </section>

@@ -26,9 +26,9 @@ export default function EstimatorPage() {
         <p className="eyebrow">Interactive tool</p>
         <h1>Price estimator</h1>
         <p>
-          Add catalog products with grade and size options, or size a custom MS/SS
-          fabrication, then layer wastage, freight and GST for an indicative package
-          total.
+          Add every catalog product with grade, size and hole size, or size a custom
+          MS/SS fabrication, then layer wastage, freight and GST for an indicative
+          package total. Connect with the team if you need drawing-based fabrication.
         </p>
       </section>
       <EstimatorTool items={items} fabTemplates={fabTemplates} />

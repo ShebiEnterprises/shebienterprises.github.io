@@ -755,6 +755,26 @@ a {
   cursor: not-allowed;
 }
 
+.fab-preview__tool.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+.fab-drawing-cta {
+  margin-top: 1rem;
+  padding: 1rem;
+}
+
+.fab-drawing-cta p {
+  margin: 0.35rem 0 0.75rem;
+  color: var(--muted);
+}
+
+.estimator-fab__preview {
+  margin-bottom: 1rem;
+}
+
 .fab-preview__tool-hint {
   flex: 1;
   min-width: 10rem;

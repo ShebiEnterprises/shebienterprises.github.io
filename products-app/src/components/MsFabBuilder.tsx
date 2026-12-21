@@ -3,7 +3,14 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
-import { defaultFabHoles, type FabHole } from "@/lib/fabPreview";
+import {
+  defaultFabHoles,
+  defaultFormedDims,
+  detectFabShape,
+  developedBlankMm,
+  dimLabels,
+  type FabHole,
+} from "@/lib/fabPreview";
 import { inr, shebiFromMax } from "@/lib/format";
 
 const FabShapePreview = dynamic(
@@ -80,12 +87,17 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
     templates[0];
 
   const defaults = useMemo(() => base?.defaults || {}, [base]);
-  const [lengthMm, setLengthMm] = useState(n(defaults.blankLengthMm, 150));
-  const [widthMm, setWidthMm] = useState(n(defaults.blankWidthMm, 100));
-  const [thicknessMm, setThicknessMm] = useState(n(defaults.thicknessMm, 5));
+  const formed0 = defaultFormedDims(uniqueTypes[0] || "");
+  const [lengthMm, setLengthMm] = useState(formed0.lengthMm);
+  const [widthMm, setWidthMm] = useState(formed0.widthMm);
+  const [thicknessMm, setThicknessMm] = useState(
+    n(defaults.thicknessMm, formed0.thicknessMm),
+  );
+  const [bracketWidthMm, setBracketWidthMm] = useState(formed0.bracketWidthMm);
+  const [holeDiaMm, setHoleDiaMm] = useState(n(defaults.holeDiaMm, formed0.holeDiaMm));
   const [extraPct, setExtraPct] = useState(n(defaults.extraAreaPct, 0.1));
   const [fabHoles, setFabHoles] = useState<FabHole[]>(() =>
-    defaultFabHoles(n(defaults.holeCount, 2), uniqueTypes[0] || ""),
+    defaultFabHoles(formed0.holeCount, uniqueTypes[0] || ""),
   );
   const holes = fabHoles.length;
   const [bends, setBends] = useState(n(defaults.bendCount, 2));
@@ -95,6 +107,7 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
   const [pulseKey, setPulseKey] = useState(0);
   const [justAdded, setJustAdded] = useState(false);
   const density = n(base?.densityKgM3, 7850);
+  const labels = dimLabels(detectFabShape(assemblyType));
 
   useEffect(() => {
     const opts = templates.filter((t) => t.assemblyType === assemblyType);
@@ -105,7 +118,19 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
 
   useEffect(() => {
     setPulseKey((k) => k + 1);
-  }, [lengthMm, widthMm, thicknessMm, holes, bends, weldMm, assemblyType, materialKey, fabHoles]);
+  }, [
+    lengthMm,
+    widthMm,
+    thicknessMm,
+    bracketWidthMm,
+    holes,
+    holeDiaMm,
+    bends,
+    weldMm,
+    assemblyType,
+    materialKey,
+    fabHoles,
+  ]);
 
   function setHoleCount(count: number) {
     const next = Math.max(0, Math.min(12, Math.round(count)));
@@ -119,14 +144,22 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
 
   const result = useMemo(() => {
     const extra = extraPct > 1 ? extraPct / 100 : extraPct;
-    const areaM2 = (lengthMm / 1000) * (widthMm / 1000) * (1 + extra);
+    const blank = developedBlankMm(
+      detectFabShape(assemblyType),
+      lengthMm,
+      widthMm,
+      thicknessMm,
+      bracketWidthMm,
+    );
+    const areaM2 = (blank.lengthMm / 1000) * (blank.widthMm / 1000) * (1 + extra);
     const weight = areaM2 * (thicknessMm / 1000) * density;
     const wastage = n(defaults.wastagePct, 0.08);
     const wastageFactor = wastage > 1 ? wastage / 100 : wastage;
     const material = weight * rateKg * (1 + wastageFactor);
     const cutting = n(defaults.cuttingInrPc, 12);
     const bending = n(defaults.bendingInrPc, 15) * Math.max(1, bends / 2);
-    const drilling = n(defaults.drillingInrPc, 8) * Math.max(1, holes / 2);
+    const holeFactor = Math.max(0.7, holeDiaMm / 10);
+    const drilling = n(defaults.drillingInrPc, 8) * Math.max(1, holes / 2) * holeFactor;
     const welding = n(defaults.weldingInrPc, 20) * Math.max(0.5, weldMm / 80);
     const grinding = n(defaults.grindingInrPc, 8);
     const coating = n(defaults.coatingInrPc, 12);
@@ -170,7 +203,10 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
     widthMm,
     thicknessMm,
     extraPct,
+    assemblyType,
+    bracketWidthMm,
     holes,
+    holeDiaMm,
     bends,
     weldMm,
     qty,
@@ -192,11 +228,14 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
     const t = templates.find((x) => x.assemblyType === type);
     if (!t) return;
     const nd = t.defaults;
-    setLengthMm(n(nd.blankLengthMm, 150));
-    setWidthMm(n(nd.blankWidthMm, 100));
-    setThicknessMm(n(nd.thicknessMm, 5));
+    const formed = defaultFormedDims(type);
+    setLengthMm(formed.lengthMm);
+    setWidthMm(formed.widthMm);
+    setThicknessMm(n(nd.thicknessMm, formed.thicknessMm));
+    setBracketWidthMm(formed.bracketWidthMm);
+    setHoleDiaMm(n(nd.holeDiaMm, formed.holeDiaMm));
     setExtraPct(n(nd.extraAreaPct, 0.1));
-    setFabHoles(defaultFabHoles(n(nd.holeCount, 2), type));
+    setFabHoles(defaultFabHoles(formed.holeCount, type));
     setBends(n(nd.bendCount, 2));
     setWeldMm(n(nd.weldLengthMm, 80));
     setQty(n(nd.qty, 10));
@@ -213,8 +252,8 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
   function addLine() {
     if (!onAddToEstimate || result.shebi == null) return;
     const specsLabel = [
-      `${lengthMm}×${widthMm}×${thicknessMm} mm`,
-      `${holes} holes`,
+      `${lengthMm}×${widthMm}×${bracketWidthMm}×${thicknessMm} mm`,
+      `${holes} holes Ø${holeDiaMm} mm`,
       `${bends} bends`,
       weldMm > 0 ? `${weldMm} mm weld` : null,
       `~${result.weight.toFixed(2)} kg`,
@@ -293,11 +332,11 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
       <div className={embedded ? "form-grid" : "fab-sliders"}>
         <label className="field fab-slider">
           <span>
-            Blank L <strong>{lengthMm} mm</strong>
+            {labels.length} <strong>{lengthMm} mm</strong>
           </span>
           <input
             type="range"
-            min={40}
+            min={30}
             max={400}
             step={5}
             value={lengthMm}
@@ -309,12 +348,12 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
         </label>
         <label className="field fab-slider">
           <span>
-            Blank W <strong>{widthMm} mm</strong>
+            {labels.width} <strong>{widthMm} mm</strong>
           </span>
           <input
             type="range"
-            min={40}
-            max={300}
+            min={30}
+            max={400}
             step={5}
             value={widthMm}
             onChange={(e) => setWidthMm(+e.target.value)}
@@ -343,6 +382,21 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
             />
           )}
         </label>
+        {detectFabShape(assemblyType) !== "plate" && (
+          <label className="field fab-slider">
+            <span>
+              {labels.span} <strong>{bracketWidthMm} mm</strong>
+            </span>
+            <input
+              type="range"
+              min={30}
+              max={200}
+              step={5}
+              value={bracketWidthMm}
+              onChange={(e) => setBracketWidthMm(+e.target.value)}
+            />
+          </label>
+        )}
         <label className="field fab-slider">
           <span>
             Holes <strong>{holes}</strong>
@@ -354,6 +408,19 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
             step={1}
             value={holes}
             onChange={(e) => setHoleCount(+e.target.value)}
+          />
+        </label>
+        <label className="field fab-slider">
+          <span>
+            Hole size <strong>Ø {holeDiaMm} mm</strong>
+          </span>
+          <input
+            type="range"
+            min={6}
+            max={28}
+            step={1}
+            value={holeDiaMm}
+            onChange={(e) => setHoleDiaMm(+e.target.value)}
           />
         </label>
         <label className="field fab-slider">
@@ -376,7 +443,7 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
           <input
             type="range"
             min={0}
-            max={400}
+            max={500}
             step={10}
             value={weldMm}
             onChange={(e) => setWeldMm(+e.target.value)}
@@ -474,30 +541,65 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
               {justAdded ? "Added to estimate ✓" : "Add custom fab to estimate"}
             </button>
             {!embedded && (
-              <Link className="btn btn-ghost" href="/tools/quote/">
-                Request fabrication quote
+              <Link className="btn btn-ghost" href="/tools/quote/?intent=drawing">
+                Send drawing for custom fab
               </Link>
             )}
           </div>
         ) : (
           <div className="catalog-hero__actions" style={{ marginTop: "0.85rem" }}>
-            <Link className="btn btn-primary" href="/tools/quote/">
-              Request fabrication quote
+            <Link className="btn btn-primary" href="/tools/quote/?intent=drawing">
+              Send drawing for custom fab
             </Link>
             <Link className="btn btn-ghost" href="/tools/estimator/">
               Add in package estimator
             </Link>
+            <a className="btn btn-ghost" href="tel:+919321598252">
+              Call the fabrication team
+            </a>
           </div>
         )}
       </div>
     </div>
   );
 
+  const preview = (
+    <FabShapePreview
+      assemblyType={assemblyType}
+      lengthMm={lengthMm}
+      widthMm={widthMm}
+      thicknessMm={thicknessMm}
+      bracketWidthMm={bracketWidthMm}
+      holeDiaMm={holeDiaMm}
+      holes={fabHoles}
+      bends={bends}
+      weldMm={weldMm}
+      onLengthChange={setLengthMm}
+      onWidthChange={setWidthMm}
+      onThicknessChange={setThicknessMm}
+      onBracketWidthChange={setBracketWidthMm}
+      onHolesChange={setFabHoles}
+    />
+  );
+
   if (embedded) {
     return (
       <div className="estimator-fab">
+        <div className="estimator-fab__preview">
+          <p className="eyebrow">3D part preview</p>
+          {preview}
+          <p className="fab-playground__hint">
+            Click + Hole to add a hole immediately, or Punch on face and click the steel.
+            Drag holes to place them. Hole diameter is included in the piece rate.
+          </p>
+        </div>
         {controls}
         {summary}
+        <p className="muted" style={{ marginTop: "0.85rem" }}>
+          Need fabrication from your shop drawing?{" "}
+          <Link href="/tools/quote/?intent=drawing">Connect with the team</Link> or call{" "}
+          <a href="tel:+919321598252">+91 93215 98252</a>.
+        </p>
       </div>
     );
   }
@@ -508,22 +610,29 @@ export function MsFabBuilder({ templates, onAddToEstimate, embedded = false }: P
         <div className="fab-playground__visual">
           <p className="eyebrow">Live shop floor preview</p>
           <h2 className="fab-playground__title">{assemblyType || "Custom part"}</h2>
-          <FabShapePreview
-            assemblyType={assemblyType}
-            lengthMm={lengthMm}
-            widthMm={widthMm}
-            thicknessMm={thicknessMm}
-            holes={fabHoles}
-            bends={bends}
-            weldMm={weldMm}
-            onLengthChange={setLengthMm}
-            onWidthChange={setWidthMm}
-            onThicknessChange={setThicknessMm}
-            onHolesChange={setFabHoles}
-          />
+          {preview}
           <p className="fab-playground__hint">
-            Orbit with the mouse · drag gold knobs to size · drag holes to place · use + Hole to punch another.
+            Orbit empty space · drag gold knobs to size · click + Hole to add · drag holes
+            to place. Typical facade L-brackets are about 40-75 mm wide with Ø8-12 mm holes.
           </p>
+          <div className="fab-drawing-cta panel">
+            <p className="eyebrow">Custom drawing fabrication</p>
+            <p>
+              Have a shop drawing, hole schedule or non-standard assembly? Send it to the
+              Shebi team for a workshop quote.
+            </p>
+            <div className="catalog-hero__actions">
+              <Link className="btn btn-primary" href="/tools/quote/?intent=drawing">
+                Connect with the team
+              </Link>
+              <a className="btn btn-ghost" href="mailto:info@shebienterprises.com?subject=Custom%20drawing%20fabrication">
+                Email drawings
+              </a>
+              <a className="btn btn-ghost" href="tel:+919321598252">
+                Call +91 93215 98252
+              </a>
+            </div>
+          </div>
         </div>
         <div className="fab-playground__controls panel">
           <p className="eyebrow">Dial in the part</p>

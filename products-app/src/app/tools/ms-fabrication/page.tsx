@@ -26,8 +26,8 @@ export default function MsFabPage() {
         <p className="eyebrow">Shebi Enterprises · Workshop tool</p>
         <h1>Shape it. Price it. Quote it.</h1>
         <p>
-          Pick an L, Z or plate, orbit the 3D blank, drag gold knobs to size it,
-          place holes by hand, and watch the indicative piece rate update live.
+          Pick an L, Z, chair or plate, orbit the 3D blank, drag gold knobs to size it,
+          punch holes at the chosen diameter, or send a shop drawing to the team.
         </p>
         <div className="catalog-hero__actions">
           <a href="#fab-builder" className="btn btn-primary">
