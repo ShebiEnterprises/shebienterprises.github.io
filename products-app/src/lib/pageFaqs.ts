@@ -15,7 +15,11 @@ export const HOME_FAQS: FaqItem[] = [
   },
   {
     q: "What is the MS fabrication builder for?",
-    a: "It sizes custom MS/SS brackets and plates (blanks, holes, bends, welds) and calculates an indicative piece price before you request a formal fabrication quote.",
+    a: "It sizes custom MS/SS brackets and plates (blanks, bracket width, holes, hole diameter, bends, welds) and calculates an indicative piece price before you request a formal fabrication quote.",
+  },
+  {
+    q: "Do you export products internationally?",
+    a: "Yes. Open the international export guide for documents, clearance certificates and Incoterms, then request a formal export quote.",
   },
   {
     q: "Where does Shebi Enterprises supply from?",
@@ -30,11 +34,11 @@ export const HOME_FAQS: FaqItem[] = [
 export const ESTIMATOR_FAQS: FaqItem[] = [
   {
     q: "How does the price estimator work?",
-    a: "Search a product, configure material, grade, size and other options, set quantity, then add the SKU to your estimate. Layer wastage, freight and GST for an indicative package total.",
+    a: "Search the full catalog, configure every available option including diameter / hole size, grade and dimensions, set quantity, then add the SKU to your estimate. Layer wastage, freight and GST for an indicative package total.",
   },
   {
     q: "Can I add custom MS fabrication in the estimator?",
-    a: "Yes. Switch to Custom MS fabrication, size blank, thickness, holes, bends and weld length, then click Add custom fab to estimate. The piece rate joins your catalog lines in one package total.",
+    a: "Yes. Switch to Custom MS fabrication, size blank, thickness, hole count, hole diameter, bends and weld length, then click Add custom fab to estimate. The piece rate joins your catalog lines in one package total.",
   },
   {
     q: "Why must I select grade and size?",
@@ -80,11 +84,11 @@ export const QUOTE_FAQS: FaqItem[] = [
 export const MS_FAB_FAQS: FaqItem[] = [
   {
     q: "What can I design in the MS fabrication builder?",
-    a: "Common L, Z and plate-style fabrications in MS or stainless options - drag blank size, thickness, holes, bends and weld length while a live steel preview updates, then read the indicative cost.",
+    a: "Common L, Z, chair and plate fabrications in MS or stainless options - drag blank size, bracket width, thickness, holes, hole diameter, bends and weld length while a live 3D preview updates, then read the indicative cost.",
   },
   {
     q: "How does the live preview work?",
-    a: "Choosing an assembly and moving the sliders redraws an L, Z or plate blank with hole punches, bend marks and weld indication so you can feel the part before requesting a quote.",
+    a: "Choosing an assembly and moving the sliders redraws a 3D L, Z, chair or plate with punched holes sized to the selected diameter. Click + Hole to add a hole immediately, or Punch on face and click the steel. Drag an existing hole to move it.",
   },
   {
     q: "Is the builder price a workshop quotation?",

@@ -11,7 +11,10 @@ import { inr } from "@/lib/format";
 import { loadItemSkus } from "@/lib/skuClient";
 import {
   activeSpecFields,
+  defaultHoleSize,
   formatSkuSpecs,
+  holeSizeOptionsForThickness,
+  itemNeedsHoleSize,
   optionsForField,
   pickDefaultSelection,
   resolveSku,
@@ -46,7 +49,6 @@ export function EstimatorTool({ items, fabTemplates }: Props) {
   const [wastage, setWastage] = useState(5);
   const [freight, setFreight] = useState(3);
   const [gst, setGst] = useState(18);
-  const [visible, setVisible] = useState(12);
 
   const [activeItem, setActiveItem] = useState<CatalogItem | null>(null);
   const [skus, setSkus] = useState<Sku[]>([]);
@@ -55,10 +57,7 @@ export function EstimatorTool({ items, fabTemplates }: Props) {
   const [selection, setSelection] = useState<SpecSelection>({});
   const [qty, setQty] = useState(10);
   const [skuPick, setSkuPick] = useState<string | null>(null);
-
-  useEffect(() => {
-    setVisible(12);
-  }, [q]);
+  const [holeSize, setHoleSize] = useState("Ø10 mm");
 
   useEffect(() => {
     if (!activeItem) {
@@ -82,6 +81,7 @@ export function EstimatorTool({ items, fabTemplates }: Props) {
         setSelection(defaults);
         const resolved = resolveSku(rows, defaults);
         setSkuPick(resolved?.skuId ?? null);
+        setHoleSize(defaultHoleSize(defaults.thickness));
         setQty(10);
       })
       .catch(() => {
@@ -105,8 +105,9 @@ export function EstimatorTool({ items, fabTemplates }: Props) {
     );
   }, [items, q]);
 
-  const visibleMatches = matches.slice(0, visible);
   const fields = useMemo(() => activeSpecFields(skus), [skus]);
+  const needsHoleSize = itemNeedsHoleSize(skus);
+  const holeSizeOptions = holeSizeOptionsForThickness(selection.thickness);
   const filtered = useMemo(() => {
     let rows = skus;
     for (const { key } of fields) {
@@ -129,6 +130,13 @@ export function EstimatorTool({ items, fabTemplates }: Props) {
       setSkuPick(filtered[0].skuId);
     }
   }, [filtered, skuPick]);
+
+  useEffect(() => {
+    if (!needsHoleSize) return;
+    if (!holeSizeOptions.includes(holeSize)) {
+      setHoleSize(defaultHoleSize(selection.thickness));
+    }
+  }, [needsHoleSize, holeSizeOptions, holeSize, selection.thickness]);
 
   function openItem(item: CatalogItem) {
     setMode("catalog");
@@ -172,7 +180,12 @@ export function EstimatorTool({ items, fabTemplates }: Props) {
         itemPath: activeItem.path,
         itemLabel: `${activeItem.item} (${activeItem.trade})`,
         skuId: activeSku.skuId,
-        specsLabel: formatSkuSpecs(activeSku) || "Standard variant",
+        specsLabel: [
+          formatSkuSpecs(activeSku) || "Standard variant",
+          needsHoleSize ? `hole ${holeSize}` : null,
+        ]
+          .filter(Boolean)
+          .join(" · "),
         unit: activeSku.unit || activeItem.unit,
         price,
         qty: Math.max(1, qty),
@@ -253,12 +266,13 @@ export function EstimatorTool({ items, fabTemplates }: Props) {
           </div>
 
           <p className="muted" style={{ marginTop: 0 }}>
-            Pick a product, then choose grade, size and other options before adding it
-            to the estimate. Prices update with the selected variant.
+            All catalog products are listed. Pick one, then choose every available option
+            including diameter / hole size, grade and dimensions before adding it to the
+            estimate.
           </p>
 
           <div className="item-grid" style={{ marginBottom: "0.75rem" }}>
-            {visibleMatches.map((item) => {
+            {matches.map((item) => {
               const selected = activeItem?.path === item.path;
               return (
                 <button
@@ -281,20 +295,6 @@ export function EstimatorTool({ items, fabTemplates }: Props) {
             })}
           </div>
 
-          {visible < matches.length && (
-            <div className="pager" style={{ marginBottom: "1.25rem" }}>
-              <p className="muted">
-                Showing {visibleMatches.length} of {matches.length} products
-              </p>
-              <button
-                type="button"
-                className="pager__btn"
-                onClick={() => setVisible((n) => n + 24)}
-              >
-                Load more
-              </button>
-            </div>
-          )}
         </>
       )}
 
@@ -305,8 +305,8 @@ export function EstimatorTool({ items, fabTemplates }: Props) {
               <p className="eyebrow">Custom fabrication</p>
               <h2>MS / SS fabrication calculator</h2>
               <p className="muted">
-                Size blanks, holes, bends and welds for L/Z/plate-style parts, then add the
-                indicative piece rate to this package estimate.
+                Size blanks, bracket width, hole count and hole diameter, bends and welds,
+                then add the indicative piece rate to this package estimate.
               </p>
             </div>
           </div>
@@ -353,7 +353,7 @@ export function EstimatorTool({ items, fabTemplates }: Props) {
               <div className="sku-explorer__filters">
                 {fields.map(({ key, label }) => {
                   const opts = optionsForField(skus, selection, key);
-                  if (opts.length <= 1 && !selection[key]) return null;
+                  if (opts.length === 0) return null;
                   return (
                     <label key={key} className="field">
                       <span>{label}</span>
@@ -370,6 +370,25 @@ export function EstimatorTool({ items, fabTemplates }: Props) {
                     </label>
                   );
                 })}
+                {needsHoleSize && (
+                  <label className="field">
+                    <span>Hole size</span>
+                    <select
+                      value={
+                        holeSizeOptions.includes(holeSize)
+                          ? holeSize
+                          : holeSizeOptions[0]
+                      }
+                      onChange={(e) => setHoleSize(e.target.value)}
+                    >
+                      {holeSizeOptions.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
                 <label className="field">
                   <span>Quantity ({activeItem.unit})</span>
                   <input
@@ -390,7 +409,7 @@ export function EstimatorTool({ items, fabTemplates }: Props) {
                     value={activeSku?.skuId || ""}
                     onChange={(e) => setSkuPick(e.target.value)}
                   >
-                    {filtered.slice(0, 80).map((s) => (
+                    {filtered.map((s) => (
                       <option key={s.skuId} value={s.skuId}>
                         {s.skuId} · {formatSkuSpecs(s) || "variant"} ·{" "}
                         {inr(s.pricing.shebiPrice)}
@@ -405,7 +424,14 @@ export function EstimatorTool({ items, fabTemplates }: Props) {
                   <div>
                     <p className="eyebrow">Selected SKU</p>
                     <h3>{activeSku.skuId}</h3>
-                    <p>{formatSkuSpecs(activeSku) || "Standard commercial variant"}</p>
+                    <p>
+                      {[
+                        formatSkuSpecs(activeSku) || "Standard commercial variant",
+                        needsHoleSize ? `hole ${holeSize}` : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
                     {activeSku.brand && (
                       <p className="muted">Brand: {activeSku.brand}</p>
                     )}
@@ -565,6 +591,9 @@ export function EstimatorTool({ items, fabTemplates }: Props) {
           <p className="muted">Not a formal quotation. Confirm before tender.</p>
           <Link className="btn btn-primary" href="/tools/quote/">
             Request formal quote
+          </Link>
+          <Link className="btn btn-ghost" href="/tools/quote/?intent=drawing">
+            Connect for drawing fabrication
           </Link>
         </div>
       </div>

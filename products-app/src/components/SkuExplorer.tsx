@@ -4,7 +4,10 @@ import { useEffect, useMemo, useState } from "react";
 import { inr } from "@/lib/format";
 import {
   activeSpecFields,
+  defaultHoleSize,
   formatSkuSpecs,
+  holeSizeOptionsForThickness,
+  itemNeedsHoleSize,
   optionsForField,
   pickDefaultSelection,
   type SpecKey,
@@ -28,6 +31,11 @@ export function SkuExplorer({ skus, unit }: Props) {
   const [qty, setQty] = useState(100);
   const [selected, setSelected] = useState<string | null>(skus[0]?.skuId ?? null);
   const [page, setPage] = useState(1);
+  const needsHoleSize = itemNeedsHoleSize(skus);
+  const holeSizeOptions = holeSizeOptionsForThickness(selection.thickness);
+  const [holeSize, setHoleSize] = useState(() =>
+    defaultHoleSize(pickDefaultSelection(skus).thickness),
+  );
 
   const filtered = useMemo(() => {
     let rows = skus;
@@ -55,6 +63,13 @@ export function SkuExplorer({ skus, unit }: Props) {
       setSelected(filtered[0].skuId);
     }
   }, [filtered, selected]);
+
+  useEffect(() => {
+    if (!needsHoleSize) return;
+    if (!holeSizeOptions.includes(holeSize)) {
+      setHoleSize(defaultHoleSize(selection.thickness));
+    }
+  }, [needsHoleSize, holeSizeOptions, holeSize, selection.thickness]);
 
   const pageRows = useMemo(() => {
     const start = (page - 1) * PAGE_SIZE;
@@ -116,6 +131,23 @@ export function SkuExplorer({ skus, unit }: Props) {
             </label>
           );
         })}
+        {needsHoleSize && (
+          <label className="field">
+            <span>Hole size</span>
+            <select
+              value={
+                holeSizeOptions.includes(holeSize) ? holeSize : holeSizeOptions[0]
+              }
+              onChange={(e) => setHoleSize(e.target.value)}
+            >
+              {holeSizeOptions.map((opt) => (
+                <option key={opt} value={opt}>
+                  {opt}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <label className="field">
           <span>Qty ({unit})</span>
           <input
@@ -132,7 +164,11 @@ export function SkuExplorer({ skus, unit }: Props) {
           <div>
             <p className="eyebrow">Selected SKU</p>
             <h3>{active.skuId}</h3>
-            <p>{formatSkuSpecs(active)}</p>
+            <p>
+              {[formatSkuSpecs(active), needsHoleSize ? `hole ${holeSize}` : null]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
           </div>
           <div>
             <PriceBand pricing={active.pricing} />

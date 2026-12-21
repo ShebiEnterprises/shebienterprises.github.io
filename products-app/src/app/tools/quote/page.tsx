@@ -24,7 +24,8 @@ export default function QuotePage() {
         <h1>Request an exact quote</h1>
         <p>
           Catalog prices are indicative. Send drawings, BOQ lines or estimator output
-          for a formal offer including freight and lead time. For overseas shipments,
+          for a formal offer including freight and lead time. For custom drawing-based
+          fabrication, use this form or call the workshop team. For overseas shipments,
           see the{" "}
           <Link href="/export-import/">export &amp; import document guide</Link>.
         </p>
